@@ -2186,3 +2186,29 @@ section, .tools-strip { scroll-margin-top: 80px; }
 .call-expect-light { justify-content: flex-start; margin: 0 0 20px; }
 .call-expect-light li { color: var(--gray-700); }
 @media (max-width: 768px) { .call-expect-light { align-items: flex-start; } }
+
+/* ==================== PROOF STRIP (about) ==================== */
+.proof-strip { padding: 56px 40px; border-top: 1px solid var(--gray-100); }
+.proof-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.proof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 36px; }
+.proof-n { display: block; font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--navy-900); line-height: 1.1; }
+.proof-l { display: block; font-size: 0.82rem; color: var(--gray-500); margin-top: 6px; }
+.proof-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 44px; margin-bottom: 26px; }
+.proof-logos img { height: 24px; width: auto; opacity: 0.75; filter: grayscale(1); transition: opacity .2s, filter .2s; }
+.proof-logos img:hover { opacity: 1; filter: none; }
+.proof-link { font-size: 0.9rem; font-weight: 600; color: var(--navy-600); text-decoration: none; }
+.proof-link:hover { color: var(--gold-dark); }
+
+/* Testimonial in the contact sidebar */
+.contact-quote { margin: 4px 0 0; }
+.contact-quote blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--navy-900); line-height: 1.5; }
+.contact-quote figcaption { font-size: 0.78rem; color: var(--gray-500); margin: 10px 0 12px; }
+.contact-quote a { font-size: 0.85rem; font-weight: 600; color: var(--navy-600); text-decoration: none; }
+.contact-quote a:hover { color: var(--gold-dark); }
+
+@media (max-width: 768px) {
+  .proof-strip { padding: 44px 24px; }
+  .proof-stats { grid-template-columns: 1fr; gap: 18px; }
+  .proof-logos { gap: 16px 28px; }
+  .proof-logos img { height: 20px; }
+}
