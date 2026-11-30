@@ -2212,3 +2212,18 @@ section, .tools-strip { scroll-margin-top: 80px; }
   .proof-logos { gap: 16px 28px; }
   .proof-logos img { height: 20px; }
 }
+
+/* ==================== BEYOND ANALYTICS ==================== */
+.beyond-inner { max-width: 980px; margin: 0 auto; }
+.beyond-intro { max-width: 640px; margin: 0 auto 36px !important; }
+.beyond-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: left; margin-bottom: 28px; }
+.beyond-col { background: rgba(255,255,255,0.6); border: 1px solid var(--accent); border-radius: 12px; padding: 28px 26px; }
+.beyond-col h3 { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 16px; }
+.beyond-list { list-style: none; }
+.beyond-list li { padding: 12px 0; border-top: 1px solid var(--accent); }
+.beyond-list li:first-child { border-top: 0; padding-top: 0; }
+.beyond-list strong { display: block; font-size: 0.95rem; color: var(--navy-900); margin-bottom: 3px; }
+.beyond-list span { display: block; font-size: 0.86rem; color: var(--gray-500); line-height: 1.6; }
+.beyond-note { font-size: 0.8rem !important; font-style: italic; margin: 14px 0 0 !important; }
+@media (max-width: 768px) { .beyond-cols { grid-template-columns: 1fr; gap: 18px; } .beyond-col { padding: 22px 20px; } }
+.beyond .section-label::after { margin-left: auto; margin-right: auto; }
