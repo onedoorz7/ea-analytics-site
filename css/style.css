@@ -2227,3 +2227,6 @@ section, .tools-strip { scroll-margin-top: 80px; }
 .beyond-note { font-size: 0.8rem !important; font-style: italic; margin: 14px 0 0 !important; }
 @media (max-width: 768px) { .beyond-cols { grid-template-columns: 1fr; gap: 18px; } .beyond-col { padding: 22px 20px; } }
 .beyond .section-label::after { margin-left: auto; margin-right: auto; }
+
+/* Language switch in nav */
+.nav-lang { font-size: 0.8rem; opacity: 0.8; }
