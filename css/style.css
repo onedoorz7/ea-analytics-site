@@ -1210,7 +1210,7 @@ body {
 @media (max-width: 768px) {
   .nav { padding: 14px 20px; }
   .nav-hamburger { display: flex; }
-  .hero { padding: 100px 24px 48px; min-height: auto; }
+  .hero { padding: 100px 24px 90px; min-height: auto; }
   .hero h1 { font-size: 2.4rem; margin-bottom: 16px; }
   .hero-badge { margin-bottom: 20px; }
   .hero-sub { font-size: 1rem; margin-bottom: 32px; }
@@ -1993,7 +1993,7 @@ section, .tools-strip { scroll-margin-top: 80px; }
   font-size: 0.95rem;
   text-decoration: none;
   box-shadow: 0 8px 30px rgba(6, 10, 30, 0.35);
-  transform: translateY(120%);
+  transform: translateY(calc(100% + 48px));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   display: none;
 }
@@ -2203,3 +2203,61 @@ section, .tools-strip { scroll-margin-top: 80px; }
 
 /* Language switch in nav */
 .nav-lang { font-size: 0.8rem; opacity: 0.8; }
+
+/* ============================================================
+   POLISH PASS (2026-11-30)
+   Wrapping, alignment and tap-target fixes from a full visual
+   review at 320 to 1440px. Kept together so each can be traced.
+   ============================================================ */
+
+/* Wrapping: no single word stranded on its own line.
+   Browsers without text-wrap keep the old breaks. */
+.section-title, .faq-q, .footer-cta h2, .page-hero p, .hero-sub,
+.engage-list li, .contact-method p { text-wrap: balance; }
+.section-title > span { display: block; }
+.open-door-title { line-height: 1.3; }
+.open-door-title .nb { display: inline-block; text-wrap: balance; }
+@media (max-width: 359px) { /* too narrow to hold the last phrase on one line */
+  .open-door-title { text-wrap: balance; }
+  .open-door-title .nb { display: inline; }
+}
+.section-subtitle, .beyond-intro, .founder-text p { text-wrap: pretty; }
+.nw { white-space: nowrap; } /* a hyphenated term or a Hebrew prefix plus Latin word stays whole */
+.engage .section-subtitle { max-width: 640px; }
+@media (max-width: 430px) { .hero h1 { font-size: clamp(1.9rem, 9.6vw, 2.5rem); } }
+@media (max-width: 768px) { .footer-cta h2 { line-height: 1.25; } }
+@media (max-width: 350px) { .footer-cta .hero-cta { padding-left: 22px; padding-right: 22px; } }
+
+/* Alignment */
+.hero-proof { align-items: flex-start; }
+.hp-sep { align-self: center; }
+.how .step-num { background: #192153; } /* opaque twin of the gold tint: the dashed line stops at the circle */
+.outcomes .outcome-card { display: flex; flex-direction: column; }
+.outcomes .oc-viz { margin-top: auto; padding-top: 18px; }
+.outcome-card, .deep-dive-card { overflow: hidden; } /* hover bar follows the rounded corners */
+.engage-featured:hover { border-color: var(--gold); }
+
+/* Tablet: stack what does not fit side by side */
+@media (max-width: 900px) {
+  .engage-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer { flex-direction: column; gap: 8px; text-align: center; }
+  .footer-links { justify-content: center; flex-wrap: wrap; gap: 0 20px; }
+  .footer-links a { padding: 10px 0; }
+}
+
+/* Tap targets: at least 40px tall without moving anything */
+.t-dot { width: 40px; height: 40px; padding: 16px; }
+.t-dots { gap: 0; margin-top: 8px; }
+.t-case-link { margin: 0 0 -10px; padding: 10px 0; }
+.contact-method a, .open-door-link { position: relative; } /* invisible pad: bigger tap area, focus ring stays tight */
+.contact-method a::after { content: ""; position: absolute; inset: -14px -12px -12px 0; }
+.open-door-link::after { content: ""; position: absolute; inset: -9px -10px; }
+.engage-link { align-self: flex-start; padding: 10px 0; margin-bottom: -10px; }
+.engage-list { margin-bottom: 12px; }
+.founder-more { display: inline-block; padding: 9px 0; margin: -9px 0; }
+
+/* Contact form: the empty select reads as empty, one focus ring */
+.form-select { min-height: 48px; }
+.form-select:has(option[value=""]:checked) { color: #757575; }
+.form-select option { color: var(--gray-900); }
+.form-input:focus-visible, .form-textarea:focus-visible { outline: 2px solid transparent; border-color: var(--gold-dark); } /* transparent outline still shows in high-contrast mode */

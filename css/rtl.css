@@ -37,3 +37,12 @@ html[dir="rtl"] .hero-sub { font-size: 1.12rem; }
 html[dir="rtl"] .testimonial-context,
 html[dir="rtl"] .beyond-note,
 html[dir="rtl"] .hero h1 em { font-style: normal; }
+
+/* Carousel runs left to right, so its dots do too */
+html[dir="rtl"] .t-dots { direction: ltr; }
+/* Hero numbers: one clean column on phones, like the English page */
+@media (max-width: 640px) { html[dir="rtl"] .hero-proof { flex-direction: column; align-items: center; } }
+/* Step connector draws from step 1, which sits on the right */
+html[dir="rtl"] .steps-grid::before { transform-origin: right center; }
+/* Keep "email, LinkedIn" in source order inside the Hebrew line */
+html[dir="rtl"] .alt-contact a { unicode-bidi: isolate; }
