@@ -1,6 +1,6 @@
 # EA Analytics
 
-> EA Analytics is Elisha Amir's data and analytics consultancy for B2B startups (seed to Series B). It builds lead scoring, pipeline attribution, forecasts and marketing ROI analysis from the CRM and marketing data a company already has. Based in Tel Aviv, working with teams in Israel, the US and Europe.
+> EA Analytics is Elisha Amir's RevOps and data analytics consultancy for B2B startups (seed to Series B). It sets up the RevOps foundation (clean CRM data, funnel and lifecycle, lead routing, pipeline reporting) and builds lead scoring, pipeline attribution, forecasts and marketing ROI analysis from the CRM and marketing data a company already has. Based in Tel Aviv, working with teams in Israel, the US and Europe.
 
 Elisha works directly with founders and GTM teams, with no handoffs or juniors. Background: 7+ years in data and product analytics, ex-Riskified, MBA. Works with Salesforce, HubSpot, Google Analytics, Looker, Tableau, Snowflake, Databricks and spreadsheets.
 
