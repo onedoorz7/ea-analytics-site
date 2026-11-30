@@ -73,6 +73,22 @@
         </div>
 
         <div class="form-group">
+          <label for="source">How did you hear about me?</label>
+          <select id="source" name="heard_about" class="form-input form-select">
+            <option value="">Choose one (optional)</option>
+            <option>Referral from someone I know</option>
+            <option>LinkedIn</option>
+            <option>Google or AI search</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="referrer-group" hidden>
+          <label for="referrer">Who referred you? (optional)</label>
+          <input type="text" id="referrer" name="referred_by" class="form-input" placeholder="So I can thank them">
+        </div>
+
+        <div class="form-group">
           <label for="message">What can I help with?</label>
           <textarea id="message" name="message" class="form-textarea" required placeholder="e.g. We're a Series A SaaS company looking to improve our lead scoring and pipeline visibility."></textarea>
         </div>
@@ -114,6 +130,11 @@
   <span class="section-label">Book Directly</span>
   <h2 style="font-family:'Playfair Display',Georgia,serif;color:var(--navy-900);font-size:1.7rem;margin:8px 0 6px;">Pick a slot, right here</h2>
   <p style="color:var(--gray-500);font-size:0.92rem;margin-bottom:18px;">Free 30-minute data audit call. No prep needed.</p>
+  <ul class="call-expect call-expect-light" aria-label="What to expect on the call">
+    <li>You talk to me, not a sales rep</li>
+    <li>Bring questions, not slides</li>
+    <li>Leave knowing where the opportunities are</li>
+  </ul>
   <div class="scheduler-wrap">
     <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Gqh_BvU7b4NWWKbxxgNDhAt0voSSIy-ksCFa4AXZrbtObxFe27t6Ak53ahV2veR9nheMti-Ld?gv=true"
       title="Book a discovery call with Elisha" loading="lazy" width="100%" height="640" style="border:0;border-radius:12px;background:#fff;"></iframe>
@@ -138,6 +159,13 @@
 
 <!-- SUCCESS STATE -->
 <script>
+  (function () {
+    var src = document.getElementById('source');
+    var grp = document.getElementById('referrer-group');
+    if (src && grp) src.addEventListener('change', function () {
+      grp.hidden = src.selectedIndex !== 1;
+    });
+  })();
   (function () {
     var params = new URLSearchParams(window.location.search);
     if (params.get('sent') === 'true') {
