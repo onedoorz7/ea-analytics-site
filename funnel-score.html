@@ -259,6 +259,7 @@
     document.getElementById('quiz').style.display = 'none';
     var res = document.getElementById('result');
     res.classList.add('show');
+    if (window.eaTrack) window.eaTrack('quiz-complete');
     for (var i = 0; i < qp.children.length; i++) qp.children[i].classList.add('done');
 
     var tier, sub;
@@ -330,6 +331,7 @@
     }).then(function (r) {
       if (r.ok) {
         document.getElementById('result-capture').innerHTML = '<p class="rc-lead">Sent. You will hear from me within a day.</p>';
+        if (window.eaTrack) window.eaTrack('quiz-email');
       } else { throw new Error(); }
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'Send my pointers';
@@ -351,6 +353,7 @@
 })();
 </script>
 
+<script src="/js/track.js" defer></script>
 <script data-goatcounter="https://ea-analytics.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 </body>
