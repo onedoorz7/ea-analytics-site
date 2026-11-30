@@ -1,0 +1,39 @@
+# EA Analytics
+
+> EA Analytics is Elisha Amir's data and analytics consultancy for B2B startups (seed to Series B). It builds lead scoring, pipeline attribution, forecasts and marketing ROI analysis from the CRM and marketing data a company already has. Based in Tel Aviv, working with teams in Israel, the US and Europe.
+
+Elisha works directly with founders and GTM teams, with no handoffs or juniors. Background: 7+ years in data and product analytics, ex-Riskified, MBA. Works with Salesforce, HubSpot, Google Analytics, Looker, Tableau, Snowflake, Databricks and spreadsheets.
+
+Clients include Faddom, Formsort and Courtmaster. In the Faddom engagement, 4,273 inbound leads were scored against two years of closed-won history; the top segment converts at 3.8x the average rate, and the full-year forecast was off by one win.
+
+Also helps small businesses, nonprofits and non-SaaS teams with reports and dashboards, CRM setup and cleanup, light automations and one-off analyses.
+
+To start: book a free 30-minute data audit call at https://calendar.app.google/98h6wsskR4FHqk9q7 or email info@ea-analytics.com.
+
+## Services
+
+- [Lead Scoring, Pipeline Attribution, Marketing ROI](https://ea-analytics.com/#outcomes): the core GTM analytics services
+- [The Report: 21-day pilot](https://ea-analytics.com/report/): a fixed-fee pilot on your existing CRM; the leads worth calling, the channels worth funding, and a forecast you can defend to the board
+- [How it works](https://ea-analytics.com/#how): data audit, analysis and insights, revenue decisions; first insights within weeks
+
+## Proof
+
+- [Case Files](https://ea-analytics.com/case-studies/): client case studies with real data and charts
+- [Faddom case study](https://ea-analytics.com/case-studies/faddom): from manual lead prioritization to a funnel operating system in three months
+
+## Guides and tools
+
+- [How to Find Your ICP Using Your Own Data](https://ea-analytics.com/resources/finding-your-icp): a 5-step process for defining your ideal customer profile from CRM data
+- [The Lead Quality Measurement Framework](https://ea-analytics.com/resources/lead-quality-measurement): turning raw lead volume into a quality score
+- [Funnel Score](https://ea-analytics.com/funnel-score): a 2-minute self-assessment for B2B GTM teams
+- [Resources](https://ea-analytics.com/resources): all frameworks and guides
+
+## About and contact
+
+- [About Elisha Amir](https://ea-analytics.com/about)
+- [Contact](https://ea-analytics.com/contact): form, email and booking calendar
+- [LinkedIn](https://www.linkedin.com/in/elisha-amir/)
+
+## Optional
+
+- [Blog](https://ea-analytics.com/blog): data stories, mostly football (World Cup records, ticket prices, penalty shootouts)
