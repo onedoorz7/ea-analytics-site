@@ -2,7 +2,7 @@
 
 > EA Analytics is Elisha Amir's RevOps and data analytics consultancy for B2B startups (seed to Series B). It sets up the RevOps foundation (clean CRM data, funnel and lifecycle, lead routing, pipeline reporting) and builds lead scoring, pipeline attribution, forecasts and marketing ROI analysis from the CRM and marketing data a company already has. Based in Tel Aviv, working with teams in Israel, the US and Europe.
 
-Elisha works directly with founders and GTM teams, with no handoffs or juniors. Background: 7+ years in data and product analytics, ex-Riskified, MBA. Works with Salesforce, HubSpot, Google Analytics, Looker, Tableau, Snowflake, Databricks and spreadsheets.
+Elisha works directly with founders and GTM teams. Background: 7+ years in data and product analytics, ex-Riskified, MBA. Works with Salesforce, HubSpot, Google Analytics, Looker, Tableau, Snowflake, Databricks and spreadsheets.
 
 Clients include Faddom, Formsort and Courtmaster. In the Faddom engagement, 4,273 inbound leads were scored against two years of closed-won history; the top segment converts at 3.8x the average rate, and the full-year forecast was off by one win.
 
@@ -19,7 +19,7 @@ To start: book a free 30-minute data audit call at https://calendar.app.google/9
 
 ## Proof
 
-- [Case Files](https://ea-analytics.com/case-studies/): client case studies with real data and charts
+- [Case Files](https://ea-analytics.com/case-studies/): client case studies with data and charts
 - [Faddom case study](https://ea-analytics.com/case-studies/faddom): from manual lead prioritization to a funnel operating system in three months
 
 ## Guides and tools

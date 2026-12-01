@@ -177,7 +177,7 @@
           <input type="email" id="rc-email" placeholder="you@company.com" autocomplete="email" aria-label="Your email">
           <button id="rc-send" type="button">Send my pointers</button>
         </div>
-        <p class="rc-note" id="rc-note">No newsletter, no sequence. One reply from me.</p>
+        <p class="rc-note" id="rc-note">One reply from me, personally.</p>
       </div>
       <button class="result-restart" id="restart">Retake the assessment</button>
     </div>
@@ -208,13 +208,13 @@
       focus: "Getting your CRM into analyzable shape. Clean data is where every other answer starts." },
     { q: "Can you name your best-converting lead segment, from data?",
       opts: ["No idea", "We have a gut feel", "Roughly, from a report", "Yes, with numbers behind it"],
-      focus: "Mining closed-won history for your real ICP. This is usually the single biggest finding." },
+      focus: "Mining closed-won history for your ICP. This is usually the single biggest finding." },
     { q: "How do reps decide which lead to work first?",
-      opts: ["First come, first served", "Rep's judgment", "Basic rules (title, size)", "A scoring model on real conversion data"],
+      opts: ["First come, first served", "Rep's judgment", "Basic rules (title, size)", "A scoring model on conversion data"],
       focus: "Lead scoring built from your own conversions, so reps stop treating every lead the same." },
-    { q: "Do you know which channels produce customers, not just leads?",
+    { q: "Do you know which channels produce customers?",
       opts: ["Not really", "Last-click guesses", "Partially, for some channels", "Yes, tracked by cohort"],
-      focus: "Cohort-based channel attribution: grading campaigns by what closes, not what clicks." },
+      focus: "Cohort-based channel attribution: grading campaigns by what closes." },
     { q: "How is next quarter's pipeline forecast made?",
       opts: ["It isn't", "Gut feel", "Stage-weighted spreadsheet", "A model that includes deal quality"],
       focus: "A forecast built from lead quality and deal signals, so the number means something." },
@@ -268,8 +268,8 @@
       tier = "Flying blind. But sitting on gold.";
       sub = "Your team is making calls without the data it already owns. The good news: this is where audits find the biggest, fastest wins.";
     } else if (score <= 70) {
-      tier = "Dashboards, not decisions.";
-      sub = "You measure activity, but the money questions (which leads, which channels, what's next quarter) still run on judgment. The raw material for real answers is already in your stack.";
+      tier = "Good dashboards. Next: decisions.";
+      sub = "You measure activity, but the money questions (which leads, which channels, what's next quarter) still run on judgment. The raw material for the answers is already in your stack.";
     } else {
       tier = "Ahead of most.";
       sub = "You run a more data-driven GTM than most teams your size. The value now is pressure-testing your models against fresh closed-won data.";
