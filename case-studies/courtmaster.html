@@ -16,6 +16,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>
+.draft-bar { background: #fff6dd; border: 1px dashed var(--gold); border-radius: 10px; padding: 12px 16px; font-size: 0.82rem; color: var(--gray-700); margin-bottom: 26px; line-height: 1.6; }
+.gap { background: #fff3c4; border-bottom: 1.5px dashed var(--gold-dark); color: #6b5310; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+.case-page ul.case-list { margin: 0 0 16px 20px; color: var(--gray-700); font-size: 0.95rem; line-height: 1.75; }
+.case-page ul.case-list li { margin-bottom: 6px; }
+.case-page .case-kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; margin: 38px 0 -6px; }
+.case-page .case-kicker + h2 { margin-top: 6px; }
 .case-page { max-width: 760px; margin: 0 auto; padding: 60px 24px 80px; }
 .case-page h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--navy-900); font-size: 1.5rem; margin: 38px 0 12px; }
 .case-page p { color: var(--gray-700); font-size: 0.95rem; line-height: 1.75; margin-bottom: 14px; }
@@ -56,25 +62,45 @@
 <section class="page-hero">
   <div class="page-hero-content">
     <img src="../assets/logo-courtmaster.svg?v=2" alt="Courtmaster" style="height:30px;margin-bottom:18px;background:#fff;padding:6px 10px;border-radius:8px;">
-    <h1>Working with Courtmaster</h1>
-    <p>Court booking &amp; club management</p>
+    <h1>The utilization playbook</h1>
+    <p>Courtmaster &middot; Sports-tech, court booking &amp; club management</p>
   </div>
 </section>
 
 <div class="case-page">
-  <!-- DRAFT: not linked from anywhere, noindex. For Elisha + Courtmaster's review before publishing.
-       Only claims already public on ea-analytics.com are included. Add specifics after client sign-off. -->
-  <p class="lede">Courtmaster runs booking and club management for racket-sport venues. My work with the team focuses on product usage and customer analytics: understanding how clubs and players actually use the product, and what that means for the roadmap.</p>
+  <!-- DRAFT: not linked from anywhere, noindex. Highlighted [brackets] are gaps for Elisha to fill or delete.
+       Every other sentence uses only facts already public on ea-analytics.com. Needs the client's sign-off before publishing. -->
+  <div class="draft-bar"><strong>Draft for Elisha.</strong> Yellow brackets are open questions. Fill them, cut them, or tell Claude the answers. Remove this bar and the noindex tag when Courtmaster has signed off.</div>
+  <p class="lede">Courtmaster runs booking and club management for racket-sport venues. I work with the team on product usage and customer analytics, turning booking data into pricing and capacity decisions for clubs and into input for the product roadmap.</p>
 
-  <h2>What the work covers</h2>
-  <p>Product usage and customer analytics: engagement patterns, segment behavior, and the questions a product team needs answered between releases.</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="n"><span class="gap">[#]</span></div><div class="l">bookings analyzed</div></div>
+    <div class="stat-box"><div class="n"><span class="gap">[#]</span></div><div class="l">clubs or courts in the data</div></div>
+    <div class="stat-box"><div class="n"><span class="gap">[% or x]</span></div><div class="l"><span class="gap">[headline change, e.g. off-peak utilization]</span></div></div>
+  </div>
+
+  <p class="case-kicker">The starting point</p>
+  <h2>A lot of booking data, and open questions</h2>
+  <p>Every booking on the platform records which court, when, by whom and at what price. The team wanted to know <span class="gap">[the first question they brought, e.g. which hours sit empty, which clubs grow fastest, what drives players to rebook]</span>.</p>
+
+  <p class="case-kicker">What I did</p>
+  <h2>The utilization playbook</h2>
+  <p>I looked at how clubs and players use the product and where court time goes unused. The analyses covered:</p>
+  <ul class="case-list">
+    <li><span class="gap">[utilization by hour and day, peak and off-peak]</span></li>
+    <li><span class="gap">[club or player segments and how they behave]</span></li>
+    <li><span class="gap">[a product usage question and what it showed]</span></li>
+  </ul>
+  <p>Each one ended with a recommended next step for pricing, capacity or the roadmap.</p>
 
   <div class="big-quote">
     <p>"We come to Elisha with business and product questions and leave with answers and next steps. He turns our data into a real asset."</p>
     <cite>Aliocha Blaise, Co-Founder, Courtmaster</cite>
   </div>
 
-  <p style="color:var(--gray-500);font-size:0.8rem;font-style:italic;">Full case study with numbers coming soon, pending what we're allowed to share. The short version: same method as the <a href="/case-studies/faddom">Faddom engagement</a>, applied to a different data reality.</p>
+  <p class="case-kicker">The result</p>
+  <h2>Pricing and capacity, set by the data</h2>
+  <p><span class="gap">[What changed: a pricing or scheduling change clubs made, a roadmap decision, and the effect with a number if Courtmaster allows it]</span></p>
 
   <div class="case-cta">
     <h2 style="margin-top:0;">Curious what this looks like on your data?</h2>
