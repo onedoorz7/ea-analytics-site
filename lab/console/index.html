@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){try{var t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EA Analytics | RevOps &amp; GTM Analytics for B2B Startups</title>
 <meta name="robots" content="noindex,nofollow">
@@ -18,10 +19,91 @@
 :root{
   --bg:#0b0f1a; --panel:#10162a; --panel2:#141b33; --line:rgba(255,255,255,.07);
   --ink:#e6e8ee; --dim:#9aa1b5; --mute:#5d6582;
-  --kw:#e9bf63; --str:#86d8c4; --num:#f29e7a; --fn:#9fb6ff;
+  --kw:#e9bf63; --str:#86d8c4; --num:#f29e7a; --fn:#9fb6ff; --pykw:#c792ea;
+  --deep:#070a13; --out:#0d1324; --onkw:#16120a; --barbg:rgba(9,12,22,.92); --bar2:#3a4466;
+  --fg:255,255,255; --kwrgb:233,191,99; --strrgb:134,216,196; --logo:brightness(0) invert(1);
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#f3f4f7; --panel:#ffffff; --panel2:#f6f7fa; --line:rgba(20,24,35,.09);
+  --ink:#151a26; --dim:#4c5467; --mute:#868d9e;
+  --kw:#2459d6; --str:#0e8a6d; --num:#e0662b; --fn:#6b46e0; --pykw:#8a3fb0;
+  --deep:#ffffff; --out:#ffffff; --onkw:#ffffff; --barbg:rgba(255,255,255,.94); --bar2:#c3cbe0;
+  --fg:20,24,35; --kwrgb:36,89,214; --strrgb:14,138,109; --logo:brightness(0);
+  --mono:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+.run,.btn.pri{color:var(--onkw)}
+html{transition:background-color .3s}
+body,.bar,.rec,.eg,.plan,.term,.sh,.nb,.sc,.who,.kpis>div{transition:background-color .3s,color .3s,border-color .3s}
+.mode{display:flex;align-items:center;margin:9px 0;padding:3px;border:1px solid rgba(var(--fg),.14);border-radius:8px;gap:2px}
+.mode button{font:500 12px var(--mono);color:var(--dim);background:transparent;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.mode button span{opacity:.8;margin-right:3px}
+.mode button[aria-pressed="true"]{background:var(--kw);color:var(--onkw)}
+.mode button:hover:not([aria-pressed="true"]){color:var(--ink)}
+.fk::before{display:none}
+.dash-only{display:none}
+.crumbs{font:500 13px var(--sans);color:var(--mute);margin-bottom:10px}
+.crumbs span{color:var(--str)}
+/* ===== DASHBOARD VIEW (light) ===== */
+[data-theme="light"] .dash-only{display:block}
+[data-theme="light"] .sbar .dash-only{display:inline}
+[data-theme="light"] .code-only{display:none}
+[data-theme="light"] .gut,[data-theme="light"] .hq,[data-theme="light"] .status,[data-theme="light"] .small,[data-theme="light"] .nb-in,[data-theme="light"] .vz-code,[data-theme="light"] #tq,[data-theme="light"] .term-top,[data-theme="light"] .nb-out .lab,[data-theme="light"] .vz-out .lab,[data-theme="light"] .sc-out .lab,[data-theme="light"] .au-out .lab,[data-theme="light"] .rec .idx,[data-theme="light"] .final .caret,[data-theme="light"] .sc-note,[data-theme="light"] .vz .cap{display:none}
+[data-theme="light"] .cell{grid-template-columns:1fr;padding-top:56px}
+[data-theme="light"] .hero{min-height:auto;padding-top:40px}
+[data-theme="light"] .js .hres,[data-theme="light"] .hres{opacity:1;transform:none}
+[data-theme="light"] h1{letter-spacing:-.035em;font-weight:800;max-width:none}
+[data-theme="light"] h2.h{letter-spacing:-.025em}
+[data-theme="light"] .prompt{font-size:0;line-height:1;margin-bottom:14px}
+[data-theme="light"] .prompt *{display:none}
+[data-theme="light"] .prompt::before{content:attr(data-dash);display:inline-block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-left:12px;border-left:3px solid var(--kw)}
+[data-theme="light"] .out{margin-top:0}
+[data-theme="light"] .rec,[data-theme="light"] .eg,[data-theme="light"] .plan,[data-theme="light"] .term,[data-theme="light"] .sh,[data-theme="light"] .nb,[data-theme="light"] .sc,[data-theme="light"] .vz,[data-theme="light"] .au,[data-theme="light"] .who,[data-theme="light"] .kpis,[data-theme="light"] .ls,[data-theme="light"] .tbl{box-shadow:0 1px 2px rgba(20,24,35,.05),0 6px 20px -8px rgba(20,24,35,.10);border-color:rgba(20,24,35,.07)}
+[data-theme="light"] .tbl{background:var(--panel);border-radius:10px;overflow:hidden}
+[data-theme="light"] .tbl td:first-child{text-transform:capitalize}
+[data-theme="light"] .kpis{gap:14px;border:0;overflow:visible;box-shadow:none}
+[data-theme="light"] .kpis>div{border:1px solid rgba(20,24,35,.07);border-radius:10px;box-shadow:0 1px 2px rgba(20,24,35,.05),0 6px 20px -8px rgba(20,24,35,.10)}
+[data-theme="light"] .kpis .k{text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+[data-theme="light"] .kpis>div:first-child .v{color:var(--kw)}
+[data-theme="light"] .kpis .v{color:var(--ink)}
+[data-theme="light"] #to{display:block;margin-top:0}
+[data-theme="light"] .term-b{padding-top:14px}
+[data-theme="light"] .tr{opacity:1;transform:none}
+[data-theme="light"] .tr .bar i{width:var(--w)}
+[data-theme="light"] .tr.hd{text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+[data-theme="light"] .plot{opacity:1}
+[data-theme="light"] .pl .tk i{width:var(--w)}
+[data-theme="light"] .pl .tk em{opacity:1}
+[data-theme="light"] .plot h4{font-weight:600;color:var(--ink);font-size:14px}
+[data-theme="light"] .sh-log .me::before{content:"Q: "}
+[data-theme="light"] .sh-in label{font-size:0}
+[data-theme="light"] .sh-in label::before{content:"⌕";font-size:18px}
+[data-theme="light"] .sh-in{border-top:1px solid var(--line);padding-top:14px}
+[data-theme="light"] .plan .n2,[data-theme="light"] .plan .n3{padding-left:0}
+[data-theme="light"] .plan .arrow{color:var(--onkw);background:var(--kw);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:11px}
+/* code with inputs becomes a filter panel */
+[data-theme="light"] .sc-code,[data-theme="light"] .au-code{font-size:0;line-height:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start;white-space:normal}
+[data-theme="light"] .sc-code::before,[data-theme="light"] .au-code::before{content:"Filters";grid-column:1/-1;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+[data-theme="light"] .au-code::before{content:"Your funnel"}
+[data-theme="light"] .sc-code>span:not(.fk),[data-theme="light"] .au-code>span:not(.fk){display:none}
+[data-theme="light"] .fk{display:flex;flex-direction:column;gap:6px;font-size:14px}
+[data-theme="light"] .fk::before{content:attr(data-k);display:block;font:500 12.5px var(--sans);color:var(--dim)}
+[data-theme="light"] .fk select,[data-theme="light"] .fk input{font:500 15px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid rgba(20,24,35,.14);border-radius:7px;padding:9px 12px;width:100%;text-align:left}
+[data-theme="light"] .fk select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+[data-theme="light"] .score b{font-weight:800}
+[data-theme="light"] .why li b{font-weight:700}
+[data-theme="light"] .sbar{background:#fff}
+[data-theme="light"] .nb-out{grid-template-columns:1fr}
+[data-theme="light"] .plot{padding-left:26px}
+[data-theme="light"] .stack .cm{display:none}
+[data-theme="light"] .tabs a{font-size:0}
+[data-theme="light"] .tabs a::before{content:attr(data-d);font:500 13.5px var(--sans)}
+[data-theme="light"] .tabs a.on{box-shadow:inset 0 -2px 0 var(--kw);background:transparent}
+[data-theme="light"] .tabs a{border-right:0}
+@media (max-width:640px){[data-theme="light"] .sc-code,[data-theme="light"] .au-code{grid-template-columns:1fr}[data-theme="light"] .cell{padding-top:44px}.mode button{padding:6px 8px}.mode button span{display:none}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{font-variant-ligatures:none;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -30,7 +112,7 @@ a{color:inherit}
 .mono{font-family:var(--mono)}
 
 /* ---------- top bar: editor tabs ---------- */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:stretch;justify-content:space-between;height:52px;background:rgba(9,12,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:stretch;justify-content:space-between;height:52px;background:var(--barbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;padding:0 20px;font-family:var(--mono);font-weight:800;font-size:15px;text-decoration:none;border-right:1px solid var(--line)}
 .brand i{width:9px;height:9px;border-radius:2px;background:var(--kw);display:inline-block}
 .tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
@@ -38,7 +120,7 @@ a{color:inherit}
 .tabs a{display:flex;align-items:center;padding:0 18px;font-family:var(--mono);font-size:12.5px;color:var(--dim);text-decoration:none;border-right:1px solid var(--line);white-space:nowrap;transition:color .2s,background .2s}
 .tabs a:hover,.tabs a.on{color:var(--ink);background:var(--panel)}
 .tabs a.on{box-shadow:inset 0 -2px 0 var(--kw)}
-.run{display:flex;align-items:center;gap:8px;margin:9px 14px;padding:0 16px;border-radius:6px;background:var(--kw);color:#16120a;font-family:var(--mono);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;transition:filter .2s}
+.run{display:flex;align-items:center;gap:8px;margin:9px 14px;padding:0 16px;border-radius:6px;background:var(--kw);color:var(--onkw);font-family:var(--mono);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;transition:filter .2s}
 .run:hover{filter:brightness(1.08)}
 .run svg{width:10px;height:10px}
 
@@ -68,9 +150,9 @@ h1 em{font-style:normal;color:var(--kw)}
 .sub{font-size:clamp(16px,1.5vw,19px);color:var(--dim);max-width:560px;margin:22px 0 32px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:8px;font-family:var(--mono);font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s,filter .2s,background .2s}
-.btn.pri{background:var(--kw);color:#16120a}
+.btn.pri{background:var(--kw);color:var(--onkw)}
 .btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.sec{border:1px solid rgba(255,255,255,.18);color:var(--ink)}
+.btn.sec{border:1px solid rgba(var(--fg),.18);color:var(--ink)}
 .btn.sec:hover{background:var(--panel2)}
 .small{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:820px}
@@ -89,7 +171,7 @@ h1 em{font-style:normal;color:var(--kw)}
 .rec .meta span{color:var(--str)}
 .rec a{color:var(--kw);text-decoration:none;font-size:12px;margin-top:10px}
 .rec a:hover{text-decoration:underline}
-.rec img{height:22px;width:auto;filter:brightness(0) invert(1);opacity:.75;margin-bottom:14px;align-self:flex-start}
+.rec img{height:22px;width:auto;filter:var(--logo);opacity:.75;margin-bottom:14px;align-self:flex-start}
 
 /* stack line */
 .stack{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:26px;line-height:2}
@@ -97,15 +179,15 @@ h1 em{font-style:normal;color:var(--kw)}
 
 /* ---------- services as table ---------- */
 .tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px}
-.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:11px;text-transform:lowercase;padding:0 14px 10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:11px;text-transform:lowercase;padding:0 14px 10px;border-bottom:1px solid rgba(var(--fg),.14)}
 .tbl td{padding:20px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl td:first-child{color:var(--kw);font-weight:700;white-space:nowrap}
 .tbl td:nth-child(2){font-family:var(--sans);font-size:15.5px;color:var(--ink);max-width:420px}
 .tbl tr{transition:background .2s}
-.tbl tbody tr:hover{background:rgba(255,255,255,.02)}
+.tbl tbody tr:hover{background:rgba(var(--fg),.02)}
 .spark{color:var(--str);white-space:pre;font-size:12.5px;line-height:1.5}
 .spark .g{color:var(--kw)}
-.tbl .revops td:first-child::after{content:"core";margin-left:10px;font-size:10px;font-weight:500;color:#16120a;background:var(--str);padding:2px 6px;border-radius:4px;vertical-align:2px}
+.tbl .revops td:first-child::after{content:"core";margin-left:10px;font-size:10px;font-weight:500;color:var(--onkw);background:var(--str);padding:2px 6px;border-radius:4px;vertical-align:2px}
 
 /* ---------- plan ---------- */
 .plan{font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px 28px}
@@ -120,7 +202,7 @@ h1 em{font-style:normal;color:var(--kw)}
 /* ---------- engagements ---------- */
 .eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .eg{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--panel);display:flex;flex-direction:column}
-.eg.hot{border-color:rgba(233,191,99,.5);background:linear-gradient(180deg,rgba(233,191,99,.07),var(--panel) 60%)}
+.eg.hot{border-color:rgba(var(--kwrgb),.5);background:linear-gradient(180deg,rgba(var(--kwrgb),.07),var(--panel) 60%)}
 .eg .tag{font-family:var(--mono);font-size:11.5px;color:var(--str)}
 .eg h3{font-family:var(--mono);font-size:19px;margin:10px 0 10px;letter-spacing:-.01em}
 .eg p{color:var(--dim);font-size:15px}
@@ -130,9 +212,9 @@ h1 em{font-style:normal;color:var(--kw)}
 .eg a:hover{text-decoration:underline}
 
 /* ---------- evidence terminal ---------- */
-.term{background:#070a13;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.term{background:var(--deep);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .term-top{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--mute)}
-.term-top i{width:9px;height:9px;border-radius:50%;background:#2a3150;display:inline-block}
+.term-top i{width:9px;height:9px;border-radius:50%;background:var(--bar2);display:inline-block}
 .term-top i:first-child{background:var(--kw)}
 .term-top span{margin-left:8px}
 .term-b{padding:22px 24px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.8}
@@ -143,7 +225,7 @@ h1 em{font-style:normal;color:var(--kw)}
 .tr.in{opacity:1;transform:none}
 .tr.hd{color:var(--mute);font-size:11px}
 .tr.hot{color:var(--kw);font-weight:700}
-.tr .bar{align-self:center;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.tr .bar{align-self:center;height:8px;background:rgba(var(--fg),.08);border-radius:4px;overflow:hidden}
 .tr .bar i{display:block;height:100%;width:0;background:var(--kw);border-radius:4px;transition:width 1s cubic-bezier(.22,1,.36,1)}
 .tr.in .bar i{width:var(--w)}
 .tf{margin-top:14px;color:var(--mute);font-size:12px}.tf em{font-style:normal;color:var(--kw)}
@@ -204,7 +286,7 @@ footer a:hover{color:var(--ink)}
 
 
 /* ---------- interactive shell ---------- */
-.sh{background:#070a13;border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:14px;line-height:1.7;overflow:hidden}
+.sh{background:var(--deep);border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:14px;line-height:1.7;overflow:hidden}
 .sh-log{padding:18px 22px 6px;max-height:420px;overflow-y:auto;scrollbar-width:thin}
 .sh-log .ln{white-space:pre-wrap;word-break:break-word}
 .sh-log .me{color:var(--ink)}.sh-log .me::before{content:"ea=> ";color:var(--kw)}
@@ -218,7 +300,7 @@ footer a:hover{color:var(--ink)}
 .sh-in input::placeholder{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 14px;border-top:1px solid var(--line);background:var(--panel)}
 .chips span{font-size:11.5px;color:var(--mute);align-self:center;margin-right:2px}
-.chips button{font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+.chips button{font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid rgba(var(--fg),.16);border-radius:6px;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s}
 .chips button:hover{border-color:var(--kw);color:var(--kw)}
 .mini{width:100%;border-collapse:collapse;margin:4px 0 2px}
 .mini td{padding:3px 14px 3px 0;vertical-align:top}
@@ -230,8 +312,8 @@ footer a:hover{color:var(--ink)}
 .nb-in .lab,.nb-out .lab{font-family:var(--mono);font-size:12px;padding:18px 0 0 16px}
 .nb-in .lab{color:var(--fn)}.nb-out .lab{color:var(--num)}
 .nb-code{font-family:var(--mono);font-size:13.5px;line-height:1.8;padding:16px 20px 16px 0;white-space:pre-wrap;color:var(--ink);min-height:8.5em}
-.nb-code .kw{color:#c792ea}.nb-code .str{color:var(--str)}.nb-code .num{color:var(--num)}.nb-code .cm{color:var(--mute)}.nb-code .fn{color:var(--fn)}
-.nb-out{display:grid;grid-template-columns:70px 1fr;background:#0d1324}
+.nb-code .kw{color:var(--pykw)}.nb-code .str{color:var(--str)}.nb-code .num{color:var(--num)}.nb-code .cm{color:var(--mute)}.nb-code .fn{color:var(--fn)}
+.nb-out{display:grid;grid-template-columns:70px 1fr;background:var(--out)}
 .plot{padding:22px 26px 22px 0;opacity:0;transition:opacity .5s}
 .plot.on{opacity:1}
 .plot h4{font:500 12.5px var(--mono);color:var(--dim);margin-bottom:34px}
@@ -239,7 +321,7 @@ footer a:hover{color:var(--ink)}
 .pl .nm{font:12.5px var(--mono);color:var(--dim);text-align:right}
 .pl .nm.g{color:var(--kw)}
 .pl .tk{position:relative;height:26px}
-.pl .tk i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:#3a4466;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.pl .tk i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:var(--bar2);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
 .pl .tk i.g{background:var(--kw)}
 .pl .tk em{position:absolute;top:4px;font:600 12px var(--mono);font-style:normal;color:var(--ink);opacity:0;transition:opacity .4s .9s;white-space:nowrap}
 .plot.on .pl .tk em{opacity:1}
@@ -252,15 +334,15 @@ footer a:hover{color:var(--ink)}
 /* ---------- scorer ---------- */
 .sc{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .sc-code{font-family:var(--mono);font-size:14px;line-height:2.05;padding:22px 24px;white-space:pre-wrap;border-right:1px solid var(--line)}
-.sc-code .kw{color:#c792ea}.sc-code .fn{color:var(--fn)}.sc-code .cm{color:var(--mute)}
-.sc-code select{font:inherit;color:var(--str);background:rgba(134,216,196,.08);border:1px dashed rgba(134,216,196,.45);border-radius:5px;padding:1px 4px;cursor:pointer;appearance:none;-webkit-appearance:none}
-.sc-code select:hover,.sc-code select:focus{outline:0;border-style:solid;background:rgba(134,216,196,.16)}
-.sc-out{padding:22px 24px;background:#0d1324;display:flex;flex-direction:column}
+.sc-code .kw{color:var(--pykw)}.sc-code .fn{color:var(--fn)}.sc-code .cm{color:var(--mute)}
+.sc-code select{font:inherit;color:var(--str);background:rgba(var(--strrgb),.08);border:1px dashed rgba(var(--strrgb),.45);border-radius:5px;padding:1px 4px;cursor:pointer;appearance:none;-webkit-appearance:none}
+.sc-code select:hover,.sc-code select:focus{outline:0;border-style:solid;background:rgba(var(--strrgb),.16)}
+.sc-out{padding:22px 24px;background:var(--out);display:flex;flex-direction:column}
 .sc-out .lab{font:12px var(--mono);color:var(--num)}
 .score{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
 .score b{font:800 64px/1 var(--mono);letter-spacing:-.04em;color:var(--ink);transition:color .3s}
 .score span{font:12px var(--mono);color:var(--mute)}
-.meter{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter{height:8px;border-radius:4px;background:rgba(var(--fg),.08);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--kw);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1),background .3s}
 .tier{font:700 15px var(--mono);margin:14px 0 14px}
 .tier small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:2px}
@@ -272,10 +354,10 @@ footer a:hover{color:var(--ink)}
 .sc-note{font:11.5px var(--mono);color:var(--mute);margin-top:auto;padding-top:14px}
 
 /* ---------- status bar ---------- */
-.sbar{position:fixed;left:0;right:0;bottom:0;z-index:15;height:28px;display:flex;align-items:center;gap:22px;padding:0 16px;background:#070a13;border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--mute)}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:15;height:28px;display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--deep);border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--mute)}
 .sbar .ok{color:var(--str)}.sbar .ok::before{content:"● "}
 .sbar #sb-cell{color:var(--dim)}
-.sbar kbd{font:inherit;color:var(--kw);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:0 5px}
+.sbar kbd{font:inherit;color:var(--kw);border:1px solid rgba(var(--fg),.14);border-radius:4px;padding:0 5px}
 .sbar .r{margin-left:auto}
 body{padding-bottom:28px}
 
@@ -299,6 +381,49 @@ body{padding-bottom:28px}
   .sbar{display:none}body{padding-bottom:0}
   .sh-in input{font-size:16px}
 }
+
+/* ---------- generic viz cell ---------- */
+.vz{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vz-code{font-family:var(--mono);font-size:13.5px;line-height:1.8;padding:16px 22px;white-space:pre-wrap;border-bottom:1px solid var(--line);color:var(--ink)}
+.vz-code .kw{color:var(--pykw)}.vz-code .fn{color:var(--fn)}.vz-code .str{color:var(--str)}.vz-code .cm{color:var(--mute)}.vz-code .num{color:var(--num)}.vz-code .sk{color:var(--kw)}
+.vz-out{background:var(--out);padding:20px 22px 18px}
+.vz-out .lab{font:12px var(--mono);color:var(--num)}
+.vz svg{display:block;width:100%;height:auto;overflow:visible}
+.vz .cap{font:11.5px var(--mono);color:var(--mute);margin-top:10px}
+.vz .cap b{color:var(--kw);font-weight:600}
+.sk-node rect{fill:var(--panel2);stroke:rgba(var(--fg),.18)}
+.sk-node text{font:600 12.5px var(--mono);fill:var(--ink)}
+.sk-node .sub{font:400 11px var(--mono);fill:var(--mute)}
+.sk-link{fill:none;stroke:rgba(var(--fg),.10)}
+.sk-link.hot{stroke:rgba(var(--kwrgb),.38)}
+.sk-dot{fill:var(--dim)}.sk-dot.hot{fill:var(--kw)}
+.fc-band{fill:rgba(var(--strrgb),.12)}
+.fc-plan{fill:none;stroke:var(--str);stroke-width:2;stroke-dasharray:6 6}
+.fc-act{fill:none;stroke:var(--kw);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fc-grid line{stroke:rgba(var(--fg),.07)}
+.fc-grid text,.fc-ax{font:11px var(--mono);fill:var(--mute)}
+.fc-tag{font:600 13px var(--mono);fill:var(--kw)}
+.fc-end{fill:var(--kw);stroke:var(--out);stroke-width:3}
+
+/* ---------- mini audit ---------- */
+.au{display:grid;grid-template-columns:1.1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.au-code{font-family:var(--mono);font-size:14px;line-height:2.15;padding:22px 24px;white-space:pre-wrap;border-right:1px solid var(--line)}
+.au-code .kw{color:var(--pykw)}.au-code .fn{color:var(--fn)}.au-code .cm{color:var(--mute)}
+.au-code input{font:inherit;color:var(--num);background:rgba(var(--fg),.05);border:1px dashed rgba(var(--fg),.25);border-radius:5px;padding:0 6px;width:7.5ch;text-align:right;-moz-appearance:textfield}
+.au-code input::-webkit-outer-spin-button,.au-code input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.au-code input:focus{outline:0;border-style:solid;border-color:var(--kw)}
+.au-out{background:var(--out);padding:22px 24px;display:flex;flex-direction:column;gap:4px}
+.au-out .lab{font:12px var(--mono);color:var(--num)}
+.au-kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:13px var(--mono);color:var(--dim);margin:8px 0 6px}
+.au-kv b{color:var(--ink);font-weight:600;text-align:right}
+.au-big{font:800 40px/1.1 var(--mono);letter-spacing:-.03em;color:var(--kw);margin-top:2px}
+.au-big small{font:400 12px var(--mono);color:var(--mute);letter-spacing:0;margin-left:6px}
+.au-lift{font:13px var(--mono);color:var(--str);margin:4px 0 12px}
+.au-look{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--ink)}
+.au-look span{display:block;font:12px var(--mono);color:var(--mute);margin-bottom:4px}
+.au-cta{margin-top:16px;align-self:flex-start}
+@media (max-width:900px){.au{grid-template-columns:1fr}.au-code{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.vz-code{font-size:11.5px;padding:12px 14px}.vz-out{padding:14px}.au-code{font-size:12.5px;padding:16px 14px}.au-out{padding:16px 14px}.au-big{font-size:32px}.au-code input{font-size:16px;width:6.5ch}}
 
 @media (max-width:900px){
   .recs,.eng{grid-template-columns:1fr}
@@ -343,14 +468,15 @@ body{padding-bottom:28px}
 <header class="bar">
   <a class="brand" href="/"><i></i>EA</a>
   <nav class="tabs" aria-label="Sections">
-    <a href="#top" class="on">home.sql</a>
-    <a href="#clients">clients.sql</a>
-    <a href="#services">services.sql</a>
-    <a href="#work">work.sql</a>
-    <a href="/resources">resources/</a>
-    <a href="/about">about.md</a>
-    <a href="/contact">contact.md</a>
+    <a data-d="Overview" href="#top" class="on">home.sql</a>
+    <a data-d="Clients" href="#clients">clients.sql</a>
+    <a data-d="Services" href="#services">services.sql</a>
+    <a data-d="Results" href="#work">work.sql</a>
+    <a data-d="Resources" href="/resources">resources/</a>
+    <a data-d="About" href="/about">about.md</a>
+    <a data-d="Contact" href="/contact">contact.md</a>
   </nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true"><span aria-hidden="true">&lt;/&gt;</span> Code</button><button type="button" data-m="light" aria-pressed="false"><span aria-hidden="true">&#9638;</span> Dashboard</button></div>
   <a class="run" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Book a call</a>
 </header>
 
@@ -363,6 +489,7 @@ body{padding-bottom:28px}
     <div>
       <div class="hq" id="hq" aria-label="SELECT clear decisions FROM your CRM and marketing data, for B2B startups from seed to Series B"></div>
       <div class="hres" id="hres">
+        <div class="crumbs dash-only">EA Analytics &rsaquo; GTM overview &middot; <span>Data source: your CRM</span></div>
         <div class="status">3 rows returned &middot; built from the data you already have</div>
         <h1>RevOps &amp; analytics <em>for GTM&nbsp;teams.</em></h1>
         <p class="sub">Lead scoring, pipeline attribution, forecasts and a CRM your team trusts. For B2B startups, seed to Series&nbsp;B.</p>
@@ -385,7 +512,7 @@ body{padding-bottom:28px}
 <section class="cell" id="ask">
   <div class="gut" aria-hidden="true"><b>[ ]</b></div>
   <div>
-    <div class="prompt"><span class="cm">-- your turn. This console is live: type a command or click one</span></div>
+    <div class="prompt" data-dash="Ask the data"><span class="cm">-- your turn. This console is live: type a command or click one</span></div>
     <div class="out">
       <div class="sh rv" id="sh">
         <div class="sh-log" id="sh-log" aria-live="polite">
@@ -402,7 +529,7 @@ body{padding-bottom:28px}
 <section class="cell" id="clients">
   <div class="gut" aria-hidden="true"><b>[2]</b></div>
   <div>
-    <div class="prompt"><span class="kw">SELECT</span> quote, name, company <span class="kw">FROM</span> clients <span class="kw">WHERE</span> stopped_guessing = <span class="kw">TRUE</span>;</div>
+    <div class="prompt" data-dash="Client feedback"><span class="kw">SELECT</span> quote, name, company <span class="kw">FROM</span> clients <span class="kw">WHERE</span> stopped_guessing = <span class="kw">TRUE</span>;</div>
     <div class="out">
       <div class="recs">
         <article class="rec rv">
@@ -434,21 +561,21 @@ body{padding-bottom:28px}
 <section class="cell" id="services">
   <div class="gut" aria-hidden="true"><b>[3]</b></div>
   <div>
-    <div class="prompt"><span class="kw">DESCRIBE</span> services;</div>
+    <div class="prompt" data-dash="Services"><span class="kw">DESCRIBE</span> services;</div>
     <div class="out">
       <h2 class="h rv">Your GTM team has the data.<br>I turn it into growth decisions.</h2>
       <table class="tbl rv" style="margin-top:28px">
         <thead><tr><th>service</th><th>what you get</th><th>looks like</th></tr></thead>
         <tbody>
-          <tr class="revops"><td>revops</td><td>Clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts.</td><td><div class="spark">lead &rarr; mql &rarr; sql &rarr; <span class="g">won</span></div></td></tr>
-          <tr><td>lead_scoring</td><td>Know which leads to prioritize. Scoring models built from your own conversion data.</td><td><div class="spark"><span class="g">██████████</span> 92
+          <tr class="revops"><td data-alt="RevOps">revops</td><td>Clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts.</td><td><div class="spark">lead &rarr; mql &rarr; sql &rarr; <span class="g">won</span></div></td></tr>
+          <tr><td data-alt="Lead scoring">lead_scoring</td><td>Know which leads to prioritize. Scoring models built from your own conversion data.</td><td><div class="spark"><span class="g">██████████</span> 92
 ███████▌   71
 █████▋     55</div></td></tr>
-          <tr><td>attribution</td><td>See which marketing activities drive pipeline and revenue.</td><td><div class="spark">ads     ─╮
+          <tr><td data-alt="Attribution">attribution</td><td>See which marketing activities drive pipeline and revenue.</td><td><div class="spark">ads     ─╮
 <span class="g">events  ─┼──▶ pipeline</span>
 content ─╯</div></td></tr>
-          <tr><td>marketing_roi</td><td>Know where every dollar goes and which channels deserve more investment.</td><td><div class="spark">▁▂▂▄▅<span class="g">█</span>  roi by month</div></td></tr>
-          <tr><td>forecasting</td><td>A forecast you can defend to the board, built from your pipeline history.</td><td><div class="spark">full year: <span class="g">±1 win</span></div></td></tr>
+          <tr><td data-alt="Marketing ROI">marketing_roi</td><td>Know where every dollar goes and which channels deserve more investment.</td><td><div class="spark">▁▂▂▄▅<span class="g">█</span>  roi by month</div></td></tr>
+          <tr><td data-alt="Forecasting">forecasting</td><td>A forecast you can defend to the board, built from your pipeline history.</td><td><div class="spark">full year: <span class="g">±1 win</span></div></td></tr>
         </tbody>
       </table>
     </div>
@@ -459,7 +586,7 @@ content ─╯</div></td></tr>
 <section class="cell" id="how">
   <div class="gut" aria-hidden="true"><b>[4]</b></div>
   <div>
-    <div class="prompt"><span class="kw">EXPLAIN</span> how_it_works;</div>
+    <div class="prompt" data-dash="How it works"><span class="kw">EXPLAIN</span> how_it_works;</div>
     <div class="out">
       <h2 class="h rv">From messy data to clear decisions. In three steps.</h2>
       <p class="lead rv">First insights delivered within weeks.</p>
@@ -476,7 +603,7 @@ content ─╯</div></td></tr>
 <section class="cell" id="engage">
   <div class="gut" aria-hidden="true"><b>[5]</b></div>
   <div>
-    <div class="prompt"><span class="kw">SELECT</span> * <span class="kw">FROM</span> ways_to_start <span class="kw">ORDER BY</span> commitment <span class="kw">ASC</span>;</div>
+    <div class="prompt" data-dash="Ways to start"><span class="kw">SELECT</span> * <span class="kw">FROM</span> ways_to_start <span class="kw">ORDER BY</span> commitment <span class="kw">ASC</span>;</div>
     <div class="out">
       <h2 class="h rv">Start small. Keep going only if it pays off.</h2>
       <p class="lead rv">Three ways in. Most teams start with the free call and decide from there.</p>
@@ -511,7 +638,7 @@ content ─╯</div></td></tr>
 <section class="cell" id="work">
   <div class="gut" aria-hidden="true"><b>[6]</b></div>
   <div>
-    <div class="prompt"><span class="cm">-- replay of client work: two years of inbound leads, scored against closed-won history</span></div>
+    <div class="prompt" data-dash="Faddom lead scoring: conversion by tier"><span class="cm">-- replay of client work: two years of inbound leads, scored against closed-won history</span></div>
     <div class="out">
       <div class="term rv">
         <div class="term-top"><i></i><i></i><i></i><span>faddom_leads.sql</span></div>
@@ -535,10 +662,10 @@ content ─╯</div></td></tr>
             <h4>conversion lift vs average, by tier &middot; 4,273 leads</h4>
             <div class="pl">
               <div class="avg"><span>average = 1.0x</span></div>
-              <span class="nm g">Prime ICP</span><div class="tk"><i class="g" data-w="94.3"></i><em style="left:calc(94.3% - 44px);color:#16120a">3.8x</em></div>
-              <span class="nm">Strong ICP</span><div class="tk"><i data-w="38.8"></i><em style="left:calc(38.8% + 8px)">1.5x</em></div>
-              <span class="nm">ACP</span><div class="tk"><i data-w="4.4"></i><em style="left:calc(4.4% + 8px)">0.2x</em></div>
-              <span class="nm">Out of scope</span><div class="tk"><i data-w="0.4"></i><em style="left:calc(0.4% + 8px)">0.0x</em></div>
+              <span class="nm g">Prime ICP</span><div class="tk"><i class="g" data-w="94.3" style="--w:94.3%"></i><em style="left:calc(94.3% - 44px);color:var(--onkw)">3.8x</em></div>
+              <span class="nm">Strong ICP</span><div class="tk"><i data-w="38.8" style="--w:38.8%"></i><em style="left:calc(38.8% + 8px)">1.5x</em></div>
+              <span class="nm">ACP</span><div class="tk"><i data-w="4.4" style="--w:4.4%"></i><em style="left:calc(4.4% + 8px)">0.2x</em></div>
+              <span class="nm">Out of scope</span><div class="tk"><i data-w="0.4" style="--w:0.4%"></i><em style="left:calc(0.4% + 8px)">0.0x</em></div>
             </div>
             <div class="axis"><span></span><div><span>0</span><span>1x</span><span>2x</span><span>3x</span><span>4x</span></div></div>
           </div>
@@ -552,16 +679,16 @@ content ─╯</div></td></tr>
 <section class="cell" id="score">
   <div class="gut" aria-hidden="true"><b>[ ]</b></div>
   <div>
-    <div class="prompt"><span class="cm">-- what a lead score feels like. Change any value in the code and the score updates</span></div>
+    <div class="prompt" data-dash="Lead score explorer"><span class="cm">-- what a lead score feels like. Change any value in the code and the score updates</span></div>
     <div class="out">
       <div class="sc rv">
 <div class="sc-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">score_lead</span>
 
 <span class="fn">score_lead</span>(
-    company_size = <select id="f-size" aria-label="Company size"><option value="0">"1-10"</option><option value="12">"11-50"</option><option value="22" selected>"51-200"</option><option value="16">"201-1000"</option><option value="4">"1000+"</option></select>,
-    source       = <select id="f-src" aria-label="Lead source"><option value="26">"referral"</option><option value="14" selected>"webinar"</option><option value="8">"paid_search"</option><option value="-6">"cold_list"</option></select>,
-    title        = <select id="f-role" aria-label="Job title"><option value="20">"Founder"</option><option value="18" selected>"VP Sales"</option><option value="10">"Marketing Mgr"</option><option value="-4">"Intern"</option></select>,
-    saw_pricing  = <select id="f-price" aria-label="Visited pricing page"><option value="16">True</option><option value="0" selected>False</option></select>,
+    company_size = <span class="fk" data-k="Company size"><select id="f-size" aria-label="Company size"><option value="0" data-alt="1-10">"1-10"</option><option value="12" data-alt="11-50">"11-50"</option><option value="22" selected data-alt="51-200">"51-200"</option><option value="16" data-alt="201-1000">"201-1000"</option><option value="4" data-alt="1000+">"1000+"</option></select></span>,
+    source       = <span class="fk" data-k="Lead source"><select id="f-src" aria-label="Lead source"><option value="26" data-alt="Referral">"referral"</option><option value="14" selected data-alt="Webinar">"webinar"</option><option value="8" data-alt="Paid search">"paid_search"</option><option value="-6" data-alt="Cold list">"cold_list"</option></select></span>,
+    title        = <span class="fk" data-k="Job title"><select id="f-role" aria-label="Job title"><option value="20" data-alt="Founder">"Founder"</option><option value="18" selected data-alt="VP Sales">"VP Sales"</option><option value="10" data-alt="Marketing Mgr">"Marketing Mgr"</option><option value="-4" data-alt="Intern">"Intern"</option></select></span>,
+    saw_pricing  = <span class="fk" data-k="Visited pricing"><select id="f-price" aria-label="Visited pricing page"><option value="16" data-alt="Yes">True</option><option value="0" selected data-alt="No">False</option></select></span>,
 )</div>
         <div class="sc-out">
           <span class="lab">Out[8]:</span>
@@ -576,11 +703,82 @@ content ─╯</div></td></tr>
   </div>
 </section>
 
+<!-- ATTRIBUTION -->
+<section class="cell" id="attr">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Pipeline attribution"><span class="cm">-- attribution: follow every lead from the channel that found it to the revenue it became</span></div>
+    <div class="out">
+      <h2 class="h rv">See which channels turn into revenue.</h2>
+      <div class="vz rv" id="attr-vz" style="margin-top:24px">
+<div class="vz-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">attribution</span>
+flow = <span class="fn">attribution</span>(crm, model=<span class="str">"first_and_last_touch"</span>)
+flow.<span class="fn">sankey</span>(highlight=<span class="str">"events"</span>)</div>
+        <div class="vz-out"><span class="lab">Out[9]:</span>
+          <svg id="sk" viewBox="0 0 760 300" role="img" aria-label="Sankey diagram: ads, events, content and referrals flow into pipeline and then into revenue. Events carry the largest share to revenue.">
+            <g id="sk-links"></g><g id="sk-dots"></g><g id="sk-nodes"></g>
+          </svg>
+          <p class="cap"># illustrative flow. Built on your CRM, the widths are your own numbers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORECAST -->
+<section class="cell" id="forecast">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Forecast vs actual"><span class="cm">-- forecasting: a number you can defend to the board</span></div>
+    <div class="out">
+      <h2 class="h rv">A full-year forecast that landed within one win.</h2>
+      <div class="vz rv" id="fc-vz" style="margin-top:24px">
+<div class="vz-code">fc = <span class="fn">forecast</span>(pipeline, horizon=<span class="str">"FY"</span>, interval=<span class="num">0.8</span>)
+fc.<span class="fn">plot</span>(actual=<span class="kw">True</span>)  <span class="cm"># dashed: forecast set in January. gold: what closed</span></div>
+        <div class="vz-out"><span class="lab">Out[10]:</span>
+          <svg id="fc" viewBox="0 0 760 280" role="img" aria-label="Cumulative wins over twelve months. The actual line tracks inside the forecast band and finishes one win away from the forecast."></svg>
+          <p class="cap"># illustrative shape. The year-end gap is from client work: <b>&plusmn;1 win</b> on a full-year forecast.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="cell" id="audit">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Quick funnel audit"><span class="cm">-- your numbers. Type your own funnel in and run a 10-second audit</span></div>
+    <div class="out">
+      <h2 class="h rv">What is your funnel worth?</h2>
+      <div class="au rv" style="margin-top:24px">
+<div class="au-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">quick_audit</span>
+
+<span class="fn">quick_audit</span>(
+    leads_per_month = <span class="fk" data-k="Leads per month"><input id="a-leads" type="number" inputmode="numeric" min="1" value="300" aria-label="Leads per month"></span>,
+    lead_to_opp_pct = <span class="fk" data-k="Lead to opportunity %"><input id="a-opp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8" aria-label="Lead to opportunity percent"></span>,
+    win_rate_pct    = <span class="fk" data-k="Win rate %"><input id="a-win" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20" aria-label="Win rate percent"></span>,
+    avg_deal_usd    = <span class="fk" data-k="Average deal ($)"><input id="a-deal" type="number" inputmode="numeric" min="0" step="500" value="15000" aria-label="Average deal size in dollars"></span>,
+)</div>
+        <div class="au-out" aria-live="polite">
+          <span class="lab">Out[11]:</span>
+          <div class="au-kv"><span>opportunities / month</span><b id="a-o1">0</b><span>new deals / month</span><b id="a-o2">0</b></div>
+          <div class="au-big" id="a-rev">$0<small>/ year from inbound</small></div>
+          <div class="au-lift" id="a-lift"></div>
+          <div class="au-look"><span>&gt;&gt; first place I'd look</span><div id="a-look"></div></div>
+          <a class="btn pri au-cta" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">&#9654; Bring these numbers to a call</a>
+        </div>
+      </div>
+      <p class="small"># runs in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</section>
+
 <!-- RESOURCES -->
 <section class="cell" id="reads">
   <div class="gut" aria-hidden="true"><b>[7]</b></div>
   <div>
-    <div class="prompt">ls resources/ <span class="cm">-- deep dives</span></div>
+    <div class="prompt" data-dash="Resources">ls resources/ <span class="cm">-- deep dives</span></div>
     <div class="out ls rv">
       <a href="/resources/finding-your-icp"><span class="ty">guide</span><span class="nm">How to find your ICP using your own data<small>A 5-step process for defining your ideal customer profile from CRM data.</small></span><span class="go">open &rarr;</span></a>
       <a href="/resources#lead-magnet"><span class="ty">framework</span><span class="nm">The ICP lead scoring framework<small>A 6-dimension scoring system that tells your team which leads deserve attention.</small></span><span class="go">open &rarr;</span></a>
@@ -594,13 +792,13 @@ content ─╯</div></td></tr>
 <section class="cell" id="beyond">
   <div class="gut" aria-hidden="true"><b>[8]</b></div>
   <div>
-    <div class="prompt"><span class="kw">SELECT</span> * <span class="kw">FROM</span> beyond_analytics;</div>
+    <div class="prompt" data-dash="Beyond analytics"><span class="kw">SELECT</span> * <span class="kw">FROM</span> beyond_analytics;</div>
     <div class="out">
       <h2 class="h rv">Need more than data? I'll do it, or bring the right person.</h2>
       <p class="lead rv">Data and RevOps is my core work. Around it, I take on a few hands-on projects myself, and I work with specialists I trust and can introduce you to. For startups, small businesses and nonprofits alike.</p>
       <div class="two rv" style="margin-top:28px">
         <div>
-          <h3>-- projects I take on</h3>
+          <h3 data-alt="Projects I take on">-- projects I take on</h3>
           <ul class="kv">
             <li><strong>LinkedIn growth for companies</strong>I run your founder profile and company page: strategy, ICP, content angles, regular posting and growing the right network, with analytics throughout.</li>
             <li><strong>CRM setup and cleanup</strong>HubSpot or Salesforce set up so the data is usable from day one.</li>
@@ -610,14 +808,14 @@ content ─╯</div></td></tr>
           </ul>
         </div>
         <div>
-          <h3>-- specialists I work with</h3>
+          <h3 data-alt="Specialists I work with">-- specialists I work with</h3>
           <ul class="kv">
             <li><strong>Fractional CFO</strong>Financial models, fundraising prep, cash planning and board reporting.</li>
             <li><strong>Fractional CMO</strong>Positioning, demand generation and marketing leadership.</li>
             <li><strong>Developers and product people</strong>Internal tools, integrations and product features.</li>
             <li><strong>Designers</strong>Brand, web and product design.</li>
           </ul>
-          <p class="note">-- I only introduce people I've worked with directly.</p>
+          <p class="note" data-alt="I only introduce people I've worked with directly.">-- I only introduce people I've worked with directly.</p>
         </div>
       </div>
       <a class="tlink" href="/contact">Tell me what you need &rarr;</a>
@@ -629,7 +827,7 @@ content ─╯</div></td></tr>
 <section class="cell" id="faq">
   <div class="gut" aria-hidden="true"><b>[9]</b></div>
   <div>
-    <div class="prompt">\? <span class="cm">-- questions I hear often</span></div>
+    <div class="prompt" data-dash="FAQ">\? <span class="cm">-- questions I hear often</span></div>
     <div class="out rv">
       <details><summary>Is this RevOps or analytics?</summary><p>Both. RevOps is the foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts. The analytics sits on top and tells you where to focus next.</p></details>
       <details><summary>We don't think we have enough data.</summary><p>If you have a CRM and 6+ months of marketing data, you have enough. A quick discovery call will tell us where you stand.</p></details>
@@ -646,7 +844,7 @@ content ─╯</div></td></tr>
 <section class="cell" id="who">
   <div class="gut" aria-hidden="true"><b>[10]</b></div>
   <div>
-    <div class="prompt">whoami</div>
+    <div class="prompt" data-dash="About">whoami</div>
     <div class="out who rv">
       <picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="120" height="120" loading="lazy"></picture>
       <div>
@@ -662,7 +860,7 @@ content ─╯</div></td></tr>
 <section class="cell final">
   <div class="gut" aria-hidden="true"><b>[11]</b></div>
   <div>
-    <div class="prompt"><span class="cm">-- your turn</span></div>
+    <div class="prompt" data-dash="Next step"><span class="cm">-- your turn</span></div>
     <p class="big">Let's look at your GTM <span style="white-space:nowrap">data.<span class="caret" aria-hidden="true"></span></span></p>
     <p class="lead">30-minute call. I'll look at your data and tell you where the opportunities are.</p>
     <div class="ctas" style="margin-top:28px"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">&#9654; Book a free data audit call</a></div>
@@ -723,7 +921,7 @@ content ─╯</div></td></tr>
 </script>
 <script src="/js/track.js" defer></script>
 <script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<div class="sbar" aria-hidden="true"><span class="ok">connected: ea_analytics</span><span id="sb-cell">home.sql</span><span class="hide-m">UTF-8 &middot; SQL &middot; Python 3.12</span><span class="r"><kbd>/</kbd> to type a command</span></div>
+<div class="sbar" aria-hidden="true"><span class="ok code-only">connected: ea_analytics</span><span class="ok dash-only">refreshed just now &middot; source: your CRM</span><span id="sb-cell">home.sql</span><span class="hide-m">UTF-8 &middot; SQL &middot; Python 3.12</span><span class="r"><kbd>/</kbd> to type a command</span></div>
 
 <script>
 (function(){
@@ -739,7 +937,7 @@ content ─╯</div></td></tr>
   function row(cls,html){var d=document.createElement('div');d.className='ln '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
   function tbl(rows){return '<table class="mini">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'}
   var C={
-    help:function(){return tbl([['services','what I do'],['SELECT * FROM case_studies;','client work and results'],['score my lead','try a live lead-scoring model'],['whoami','who you would work with'],['pricing','how engagements work'],['book a call','30 minutes on your data'],['clear','clear the screen']])},
+    help:function(){return tbl([['services','what I do'],['SELECT * FROM case_studies;','client work and results'],['score my lead','try a live lead-scoring model'],['whoami','who you would work with'],['pricing','how engagements work'],['audit my funnel','run your own numbers'],['view dashboard','the same page as a BI dashboard'],['book a call','30 minutes on your data'],['clear','clear the screen']])},
     services:function(){return tbl([['revops','clean CRM, clear funnel, leads scored and routed <b>(core)</b>'],['lead_scoring','which leads to call first'],['attribution','which activities drive pipeline'],['marketing_roi','which channels deserve more budget'],['forecasting','a forecast you can defend to the board']])+'4 rows. <a href="#services">See the full list</a>'},
     cases:function(){return tbl([['Faddom','lead scoring from 2 years of CRM data. Top segment converts at 3.8x. <a href="/case-studies/faddom">open</a>'],['Formsort','recurring analytics on operations and revenue data'],['Courtmaster','product usage and customer analytics']])+'3 rows.'},
     whoami:function(){return '<b>Elisha Amir</b>. Seven years in data, ex-Riskified, MBA. You work with me directly. <a href="/about">more</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>'},
@@ -753,6 +951,8 @@ content ─╯</div></td></tr>
     if(!t)return null;
     if(t==='clear'){log.innerHTML='';return null}
     if(/^(help|\\\?|\?|h)$/.test(t))return C.help();
+    if(/(bg=|theme|light|dark|dashboard|code view|view)/.test(t)){var th=/light|dash/.test(t)?'light':/dark|code/.test(t)?'dark':(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');window.eaSetTheme(th,true);return th==='light'?'Switched to <b>dashboard</b> view. Type <b>view code</b> to come back.':'Back in <b>code</b> view.'}
+    if(/audit|funnel|my numbers/.test(t)){setTimeout(function(){document.getElementById('audit').scrollIntoView({behavior:reduced?'auto':'smooth'})},400);return 'Loading quick_audit() &darr;'}
     if(/coffee/.test(t))return C.coffee();
     if(/sudo/.test(t))return 'Permission granted. '+C.book();
     if(/book|call|hire|meet|calendar/.test(t))return C.book();
@@ -814,9 +1014,105 @@ content ─╯</div></td></tr>
   F.forEach(function(f){document.getElementById(f[0]).addEventListener('change',score)});
   var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){sio.disconnect();score()}},{threshold:.4});sio.observe(document.getElementById('score'));
 
+
+  /* wrap loose code text so the dashboard view can lay out the filters */
+  document.querySelectorAll('.sc-code,.au-code').forEach(function(c){[].slice.call(c.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var sp=document.createElement('span');c.insertBefore(sp,n);sp.appendChild(n)}})});
+  /* ---- theme / view ---- */
+  var mb=[].slice.call(document.querySelectorAll('.mode button'));
+  function setTheme(t,save){document.documentElement.setAttribute('data-theme',t);mb.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===t))});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f3f4f7':'#0b0f1a';if(save)try{localStorage.setItem('ea-theme',t)}catch(e){}document.querySelectorAll('[data-alt]').forEach(function(e){if(e.dataset.code==null)e.dataset.code=e.textContent;e.textContent=t==='light'?e.dataset.alt:e.dataset.code});if(t==='light')document.querySelectorAll('.hres,.plot').forEach(function(x){x.classList.add('in','on')})}
+  setTheme(document.documentElement.getAttribute('data-theme')||'dark');
+  mb.forEach(function(b){b.addEventListener('click',function(){setTheme(b.getAttribute('data-m'),true)})});
+  window.eaSetTheme=setTheme;
+
+  /* ---- sankey ---- */
+  (function(){
+    var svg=document.getElementById('sk');if(!svg)return;
+    var NS='http://www.w3.org/2000/svg';
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var src=[['Ads',0.22],['Events',0.38,1],['Content',0.18],['Referrals',0.22]];
+    var L=[],y=14,H=262,gap=12,tot=H-gap*3;
+    var midY=40,midH=200,endY=80,endH=120;
+    var gL=document.getElementById('sk-links'),gD=document.getElementById('sk-dots'),gN=document.getElementById('sk-nodes');
+    var my=midY,ey=endY;
+    src.forEach(function(c){
+      var h=tot*c[1],mh=midH*c[1],eh=endH*(c[2]?0.52:c[1]*0.62);
+      var x0=120,x1=330,cy0=y+h/2,cy1=my+mh/2;
+      var d='M'+x0+','+cy0+' C'+(x0+110)+','+cy0+' '+(x1-110)+','+cy1+' '+x1+','+cy1;
+      var p=el('path',{d:d,'class':'sk-link'+(c[2]?' hot':''),'stroke-width':Math.max(4,mh)},gL);
+      L.push({p:p,hot:!!c[2],w:mh});
+      var g=el('g',{'class':'sk-node'},gN);
+      el('rect',{x:8,y:y,width:112,height:h,rx:6},g);
+      el('text',{x:18,y:y+h/2+4},g).textContent=c[0];
+      y+=h+gap;my+=mh;
+    });
+    // pipeline -> revenue
+    var mids=[['M450,'+(midY+midH*0.5)+' C540,'+(midY+midH*0.5)+' 560,'+(endY+endH/2)+' 630,'+(endY+endH/2),endH,1]];
+    mids.forEach(function(m){var p=el('path',{d:m[0],'class':'sk-link hot','stroke-width':m[1]},gL);L.push({p:p,hot:true,w:m[1]})});
+    var g2=el('g',{'class':'sk-node'},gN);el('rect',{x:330,y:midY,width:120,height:midH,rx:6},g2);el('text',{x:346,y:midY+midH/2},g2).textContent='Pipeline';el('text',{x:346,y:midY+midH/2+18,'class':'sub'},g2).textContent='opportunities';
+    var g3=el('g',{'class':'sk-node'},gN);el('rect',{x:630,y:endY,width:122,height:endH,rx:6},g3);el('text',{x:646,y:endY+endH/2},g3).textContent='Revenue';el('text',{x:646,y:endY+endH/2+18,'class':'sub'},g3).textContent='closed-won';
+    // particles
+    var dots=[];
+    L.forEach(function(l){var len=l.p.getTotalLength(),n=l.hot?7:3;for(var i=0;i<n;i++)dots.push({l:l,len:len,t:Math.random(),v:(l.hot?.0032:.0024)*(0.8+Math.random()*.4),off:(Math.random()-.5)*l.w*.6,c:el('circle',{r:l.hot?3.2:2.4,'class':'sk-dot'+(l.hot?' hot':'')},gD)})});
+    function place(){dots.forEach(function(d){var pt=d.l.p.getPointAtLength(d.t*d.len);d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y+d.off)})}
+    place();
+    if(reduced)return;
+    var on=false,raf=null;
+    function fr(){if(!on){raf=null;return}dots.forEach(function(d){d.t+=d.v;if(d.t>1)d.t-=1});place();raf=requestAnimationFrame(fr)}
+    new IntersectionObserver(function(es){on=es[0].isIntersecting&&!document.hidden;if(on&&!raf)raf=requestAnimationFrame(fr)}).observe(svg);
+  })();
+
+  /* ---- forecast ---- */
+  (function(){
+    var svg=document.getElementById('fc');if(!svg)return;var NS='http://www.w3.org/2000/svg';
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var X0=46,X1=700,Y0=240,Y1=24,N=12;
+    var plan=[],act=[],acc=[0,3,7,11,14,19,24,28,31,36,41,46,50];
+    for(var i=0;i<=N;i++){plan.push(51*Math.pow(i/N,1.06));act.push(acc[i])}
+    function px(i){return X0+(X1-X0)*i/N}function py(v){return Y0-(Y0-Y1)*v/56}
+    var g=el('g',{'class':'fc-grid'});
+    [0,0.5,1].forEach(function(f){var yy=py(56*f*0.9);el('line',{x1:X0,x2:X1,y1:yy,y2:yy},g)});
+    'JFMAMJJASOND'.split('').forEach(function(m,i){el('text',{x:px(i+1)-3,y:Y0+20,'class':'fc-ax'}).textContent=m});
+    var up=[],dn=[];for(i=0;i<=N;i++){var w=1+5.5*Math.sin(Math.PI*i/N)+ (i/N)*1.2;up.push(px(i)+','+py(plan[i]+w));dn.unshift(px(i)+','+py(Math.max(0,plan[i]-w)))}
+    el('polygon',{points:up.concat(dn).join(' '),'class':'fc-band'});
+    el('polyline',{points:plan.map(function(v,i){return px(i)+','+py(v)}).join(' '),'class':'fc-plan'});
+    var a=el('polyline',{points:act.map(function(v,i){return px(i)+','+py(v)}).join(' '),'class':'fc-act'});
+    var dot=el('circle',{cx:px(N),cy:py(act[N]),r:6,'class':'fc-end',opacity:0});
+    var t1=el('text',{x:px(N)-6,y:py(plan[N])-16,'text-anchor':'end','class':'fc-tag',opacity:0});t1.textContent='forecast vs actual: 1 win apart';
+    el('text',{x:X0-8,y:Y1+4,'text-anchor':'end','class':'fc-ax'}).textContent='wins';
+    var L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=reduced?0:L;
+    function go(){a.style.transition='stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)';a.style.strokeDashoffset=0;setTimeout(function(){dot.setAttribute('opacity',1);t1.setAttribute('opacity',1)},reduced?0:2100)}
+    if(reduced){go();return}
+    var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();go()}},{threshold:.5});io2.observe(svg);
+  })();
+
+  /* ---- quick audit ---- */
+  (function(){
+    var ids=['a-leads','a-opp','a-win','a-deal'],f={};ids.forEach(function(i){f[i]=document.getElementById(i)});
+    if(!f['a-leads'])return;
+    function v(i){var x=parseFloat(f[i].value);return isFinite(x)&&x>=0?x:0}
+    function money(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n)}
+    function run(){
+      var leads=v('a-leads'),opp=Math.min(100,v('a-opp'))/100,win=Math.min(100,v('a-win'))/100,deal=v('a-deal');
+      var o=leads*opp,w=o*win,rev=w*deal*12;
+      document.getElementById('a-o1').textContent=o.toFixed(o<10?1:0);
+      document.getElementById('a-o2').textContent=w.toFixed(w<10?1:0);
+      document.getElementById('a-rev').innerHTML=money(rev)+'<small>/ year from inbound</small>';
+      var plus=leads*Math.min(1,opp+0.02)*win*deal*12-rev;
+      document.getElementById('a-lift').textContent=rev>0?'+2 pts on lead-to-opp = +'+money(plus)+' / year':'';
+      var look;
+      if(leads===0||deal===0)look='Fill in your numbers to see where to start.';
+      else if(opp<0.08)look='Lead quality. Most leads never become opportunities, so scoring and routing come first.';
+      else if(win<0.18)look='Qualification and ICP. Plenty of pipeline, but too little of it closes.';
+      else if(leads<150)look='Channels and attribution. The funnel converts well, so the next lever is more of the right leads.';
+      else look='Forecasting and capacity. The funnel is healthy, so the next win is predicting it and staffing for it.';
+      document.getElementById('a-look').textContent=look;
+    }
+    ids.forEach(function(i){f[i].addEventListener('input',run)});run();
+  })();
+
   /* ---- status bar: current cell ---- */
   var cells=[].slice.call(document.querySelectorAll('section.cell[id], section.hero'));
-  var names={ask:'console',clients:'clients.sql',services:'services.sql',how:'how_it_works.sql',engage:'ways_to_start.sql',work:'faddom_leads.sql + plot.py',score:'score_lead.py',reads:'resources/',beyond:'beyond.sql',faq:'faq.md',who:'whoami'};
+  var names={ask:'console',clients:'clients.sql',services:'services.sql',how:'how_it_works.sql',engage:'ways_to_start.sql',work:'faddom_leads.sql + plot.py',score:'score_lead.py',attr:'attribution.py',forecast:'forecast.py',audit:'quick_audit.py',reads:'resources/',beyond:'beyond.sql',faq:'faq.md',who:'whoami'};
   var sb=document.getElementById('sb-cell');
   addEventListener('scroll',function(){var y=scrollY+innerHeight*.4,c='home.sql';cells.forEach(function(s){if(s.offsetTop<=y)c=names[s.id]||'home.sql'});sb.textContent=c},{passive:true});
 })();
