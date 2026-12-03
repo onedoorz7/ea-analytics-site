@@ -16,6 +16,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>
+.draft-bar { background: #fff6dd; border: 1px dashed var(--gold); border-radius: 10px; padding: 12px 16px; font-size: 0.82rem; color: var(--gray-700); margin-bottom: 26px; line-height: 1.6; }
+.gap { background: #fff3c4; border-bottom: 1.5px dashed var(--gold-dark); color: #6b5310; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+.case-page ul.case-list { margin: 0 0 16px 20px; color: var(--gray-700); font-size: 0.95rem; line-height: 1.75; }
+.case-page ul.case-list li { margin-bottom: 6px; }
+.case-page .case-kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; margin: 38px 0 -6px; }
+.case-page .case-kicker + h2 { margin-top: 6px; }
 .case-page { max-width: 760px; margin: 0 auto; padding: 60px 24px 80px; }
 .case-page h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--navy-900); font-size: 1.5rem; margin: 38px 0 12px; }
 .case-page p { color: var(--gray-700); font-size: 0.95rem; line-height: 1.75; margin-bottom: 14px; }
@@ -56,25 +62,46 @@
 <section class="page-hero">
   <div class="page-hero-content">
     <img src="../assets/logo-formsort.svg" alt="Formsort" style="height:30px;margin-bottom:18px;background:#fff;padding:6px 10px;border-radius:8px;">
-    <h1>Working with Formsort</h1>
-    <p>Healthcare-grade form infrastructure &middot; New York</p>
+    <h1>Decision-ready operations analysis</h1>
+    <p>Formsort &middot; B2B SaaS, form infrastructure &middot; New York</p>
   </div>
 </section>
 
 <div class="case-page">
-  <!-- DRAFT: not linked from anywhere, noindex. For Elisha + Formsort's review before publishing.
-       Only claims already public on ea-analytics.com are included. Add specifics after client sign-off. -->
-  <p class="lede">Formsort builds form infrastructure for companies where every submission matters. My work with the team is ongoing analytics on operations and revenue data: turning open questions into decision-ready answers.</p>
+  <!-- DRAFT: not linked from anywhere, noindex. Highlighted [brackets] are gaps for Elisha to fill or delete.
+       Every other sentence uses only facts already public on ea-analytics.com. Needs the client's sign-off before publishing. -->
+  <div class="draft-bar"><strong>Draft for Elisha.</strong> Yellow brackets are open questions. Fill them, cut them, or tell Claude the answers. Remove this bar and the noindex tag when Formsort has signed off.</div>
+  <p class="lede">Formsort builds form infrastructure for companies where every submission matters. I work with their business operations team as an ongoing RevOps and analytics partner, turning open questions about operations and revenue into decision-ready answers.</p>
 
-  <h2>What the work covers</h2>
-  <p>Recurring analytics engagements on operations and revenue questions: the analyses the team needs answered next, run on the data they already collect.</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="n"><span class="gap">[weeks]</span></div><div class="l">to answer a question before</div></div>
+    <div class="stat-box"><div class="n"><span class="gap">[days]</span></div><div class="l">from question to answer now</div></div>
+    <div class="stat-box"><div class="n"><span class="gap">[#]</span></div><div class="l">analyses delivered so far</div></div>
+  </div>
+
+  <p class="case-kicker">The starting point</p>
+  <h2>Questions the team kept circling</h2>
+  <p>The data to answer them already existed in <span class="gap">[which systems? e.g. CRM, billing, product database]</span>. Connecting it took analyst time the operations team needed for running the business, so questions about <span class="gap">[one or two examples, e.g. which accounts expand, where revenue slips between stages]</span> stayed open for weeks.</p>
+
+  <p class="case-kicker">What I did</p>
+  <h2>A recurring RevOps and analytics rhythm</h2>
+  <p>Each cycle starts with the question the team needs answered next. I pull the data from where it already lives, run the analysis, and hand back a short answer with a recommended next step. Questions so far have included:</p>
+  <ul class="case-list">
+    <li><span class="gap">[question 1 and what the analysis showed]</span></li>
+    <li><span class="gap">[question 2 and what the analysis showed]</span></li>
+    <li><span class="gap">[question 3, optional]</span></li>
+  </ul>
+  <p>The work runs <span class="gap">[cadence, e.g. weekly or monthly]</span> on <span class="gap">[tools, e.g. SQL, Python, Looker]</span>.</p>
 
   <div class="big-quote">
     <p>"Elisha plugs into our data and gets to answers fast. Questions we'd been circling for weeks come back as clear, decision-ready analysis."</p>
     <cite>Yael Weinreich, Director of Business Operations, Formsort</cite>
   </div>
 
-  <p style="color:var(--gray-500);font-size:0.8rem;font-style:italic;">Full case study with numbers coming soon, pending what we're allowed to share. The short version: same method as the <a href="/case-studies/faddom">Faddom engagement</a>, applied to a different data reality.</p>
+  <p class="case-kicker">The result</p>
+  <h2>Decisions made on the numbers</h2>
+  <p><span class="gap">[One decision the team made from an analysis, and the result with a number if Formsort allows it]</span></p>
+  <p>The method is the same one behind the <a href="/case-studies/faddom">Faddom engagement</a>, applied to a different set of questions and data.</p>
 
   <div class="case-cta">
     <h2 style="margin-top:0;">Curious what this looks like on your data?</h2>
