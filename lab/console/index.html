@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-variant-ligatures:none;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 .kw{color:var(--kw)}.str{color:var(--str)}.num{color:var(--num)}.cm{color:var(--mute)}.fn{color:var(--fn)}
 .mono{font-family:var(--mono)}
@@ -202,6 +202,104 @@ footer a:hover{color:var(--ink)}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
+
+/* ---------- interactive shell ---------- */
+.sh{background:#070a13;border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:14px;line-height:1.7;overflow:hidden}
+.sh-log{padding:18px 22px 6px;max-height:420px;overflow-y:auto;scrollbar-width:thin}
+.sh-log .ln{white-space:pre-wrap;word-break:break-word}
+.sh-log .me{color:var(--ink)}.sh-log .me::before{content:"ea=> ";color:var(--kw)}
+.sh-log .o{color:var(--dim);margin:2px 0 12px}
+.sh-log .o b{color:var(--ink);font-weight:500}
+.sh-log .o a{color:var(--kw)}
+.sh-log .err{color:var(--num)}
+.sh-in{display:flex;align-items:center;gap:8px;padding:10px 22px 16px}
+.sh-in label{color:var(--kw)}
+.sh-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--kw)}
+.sh-in input::placeholder{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.chips span{font-size:11.5px;color:var(--mute);align-self:center;margin-right:2px}
+.chips button{font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+.chips button:hover{border-color:var(--kw);color:var(--kw)}
+.mini{width:100%;border-collapse:collapse;margin:4px 0 2px}
+.mini td{padding:3px 14px 3px 0;vertical-align:top}
+.mini td:first-child{color:var(--kw);white-space:nowrap}
+
+/* ---------- notebook cells (python) ---------- */
+.nb{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.nb-in{display:grid;grid-template-columns:70px 1fr;border-bottom:1px solid var(--line)}
+.nb-in .lab,.nb-out .lab{font-family:var(--mono);font-size:12px;padding:18px 0 0 16px}
+.nb-in .lab{color:var(--fn)}.nb-out .lab{color:var(--num)}
+.nb-code{font-family:var(--mono);font-size:13.5px;line-height:1.8;padding:16px 20px 16px 0;white-space:pre-wrap;color:var(--ink);min-height:8.5em}
+.nb-code .kw{color:#c792ea}.nb-code .str{color:var(--str)}.nb-code .num{color:var(--num)}.nb-code .cm{color:var(--mute)}.nb-code .fn{color:var(--fn)}
+.nb-out{display:grid;grid-template-columns:70px 1fr;background:#0d1324}
+.plot{padding:22px 26px 22px 0;opacity:0;transition:opacity .5s}
+.plot.on{opacity:1}
+.plot h4{font:500 12.5px var(--mono);color:var(--dim);margin-bottom:34px}
+.pl{position:relative;display:grid;grid-template-columns:110px 1fr;gap:12px 14px;align-items:center}
+.pl .nm{font:12.5px var(--mono);color:var(--dim);text-align:right}
+.pl .nm.g{color:var(--kw)}
+.pl .tk{position:relative;height:26px}
+.pl .tk i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:#3a4466;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.pl .tk i.g{background:var(--kw)}
+.pl .tk em{position:absolute;top:4px;font:600 12px var(--mono);font-style:normal;color:var(--ink);opacity:0;transition:opacity .4s .9s;white-space:nowrap}
+.plot.on .pl .tk em{opacity:1}
+.avg{position:absolute;top:-8px;bottom:-8px;left:calc(110px + 14px + (100% - 124px) * .25);border-left:2px dashed var(--str);opacity:0;transition:opacity .5s .6s}
+.avg span{position:absolute;top:-22px;left:6px;font:11px var(--mono);color:var(--str);white-space:nowrap}
+.plot.on .avg{opacity:1}
+.axis{display:grid;grid-template-columns:110px 1fr;gap:14px;margin-top:30px;font:11px var(--mono);color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+
+/* ---------- scorer ---------- */
+.sc{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sc-code{font-family:var(--mono);font-size:14px;line-height:2.05;padding:22px 24px;white-space:pre-wrap;border-right:1px solid var(--line)}
+.sc-code .kw{color:#c792ea}.sc-code .fn{color:var(--fn)}.sc-code .cm{color:var(--mute)}
+.sc-code select{font:inherit;color:var(--str);background:rgba(134,216,196,.08);border:1px dashed rgba(134,216,196,.45);border-radius:5px;padding:1px 4px;cursor:pointer;appearance:none;-webkit-appearance:none}
+.sc-code select:hover,.sc-code select:focus{outline:0;border-style:solid;background:rgba(134,216,196,.16)}
+.sc-out{padding:22px 24px;background:#0d1324;display:flex;flex-direction:column}
+.sc-out .lab{font:12px var(--mono);color:var(--num)}
+.score{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+.score b{font:800 64px/1 var(--mono);letter-spacing:-.04em;color:var(--ink);transition:color .3s}
+.score span{font:12px var(--mono);color:var(--mute)}
+.meter{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--kw);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1),background .3s}
+.tier{font:700 15px var(--mono);margin:14px 0 14px}
+.tier small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:2px}
+.why{list-style:none;font:12.5px var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.why li{display:grid;grid-template-columns:1fr 44px 70px;gap:8px;align-items:center;padding:3px 0}
+.why li b{font-weight:600;text-align:right}
+.why .p{color:var(--str)}.why .n{color:var(--num)}
+.why .br{height:5px;border-radius:3px;background:currentColor;opacity:.7;transition:width .5s}
+.sc-note{font:11.5px var(--mono);color:var(--mute);margin-top:auto;padding-top:14px}
+
+/* ---------- status bar ---------- */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:15;height:28px;display:flex;align-items:center;gap:22px;padding:0 16px;background:#070a13;border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--mute)}
+.sbar .ok{color:var(--str)}.sbar .ok::before{content:"● "}
+.sbar #sb-cell{color:var(--dim)}
+.sbar kbd{font:inherit;color:var(--kw);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:0 5px}
+.sbar .r{margin-left:auto}
+body{padding-bottom:28px}
+
+@media (max-width:900px){
+  .sc{grid-template-columns:1fr}
+  .sc-code{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .sh{font-size:12.5px}.sh-log{padding:14px 14px 4px}.sh-in{padding:8px 14px 14px}.chips{padding:10px 14px 12px}
+  .nb-in,.nb-out{grid-template-columns:1fr}
+  .nb-in .lab,.nb-out .lab{padding:12px 14px 0}
+  .nb-code{padding:8px 14px 14px;font-size:11.5px}
+  .plot{padding:14px}
+  .pl{grid-template-columns:78px 1fr;gap:10px 8px}
+  .pl .nm{font-size:11px}
+  .avg{left:calc(78px + 8px + (100% - 86px) * .25)}
+  .axis{grid-template-columns:78px 1fr;gap:8px}
+  .sc-code{font-size:12.5px;padding:16px 14px;line-height:2.1}
+  .sc-out{padding:16px 14px}
+  .score b{font-size:52px}
+  .sbar{display:none}body{padding-bottom:0}
+  .sh-in input{font-size:16px}
+}
+
 @media (max-width:900px){
   .recs,.eng{grid-template-columns:1fr}
   .two{grid-template-columns:1fr;gap:8px}
@@ -278,6 +376,23 @@ footer a:hover{color:var(--ink)}
           <div><span class="k">leads_scored</span><div class="v">4,273</div><div class="l">leads analyzed in one engagement</div></div>
           <div><span class="k">forecast_error</span><div class="v">&plusmn;1</div><div class="l">wins off on a full-year forecast</div></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SHELL -->
+<section class="cell" id="ask">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt"><span class="cm">-- your turn. This console is live: type a command or click one</span></div>
+    <div class="out">
+      <div class="sh rv" id="sh">
+        <div class="sh-log" id="sh-log" aria-live="polite">
+          <div class="ln o">Connected to <b>ea_analytics</b>. Type <b>help</b> to see what you can ask.</div>
+        </div>
+        <form class="sh-in" id="sh-form" autocomplete="off"><label for="sh-input">ea=&gt;</label><input id="sh-input" type="text" spellcheck="false" placeholder="try: SELECT * FROM case_studies;" aria-label="Type a command"></form>
+        <div class="chips"><span>try:</span><button type="button" data-cmd="help">help</button><button type="button" data-cmd="SELECT * FROM case_studies;">SELECT * FROM case_studies;</button><button type="button" data-cmd="score my lead">score my lead</button><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="book a call">book a call</button></div>
       </div>
     </div>
   </div>
@@ -413,6 +528,50 @@ content ─╯</div></td></tr>
         </div>
       </div>
       <p class="ev-links rv">Faddom's sales team now works the score instead of the queue. <a href="/case-studies/faddom">Read the case</a> &middot; <a href="/report/">See the full report</a></p>
+      <div class="nb rv" id="nb1" style="margin-top:34px">
+        <div class="nb-in"><span class="lab">In [7]:</span><div class="nb-code" id="pyq"></div></div>
+        <div class="nb-out"><span class="lab">Out[7]:</span>
+          <div class="plot" id="plot1">
+            <h4>conversion lift vs average, by tier &middot; 4,273 leads</h4>
+            <div class="pl">
+              <div class="avg"><span>average = 1.0x</span></div>
+              <span class="nm g">Prime ICP</span><div class="tk"><i class="g" data-w="94.3"></i><em style="left:calc(94.3% - 44px);color:#16120a">3.8x</em></div>
+              <span class="nm">Strong ICP</span><div class="tk"><i data-w="38.8"></i><em style="left:calc(38.8% + 8px)">1.5x</em></div>
+              <span class="nm">ACP</span><div class="tk"><i data-w="4.4"></i><em style="left:calc(4.4% + 8px)">0.2x</em></div>
+              <span class="nm">Out of scope</span><div class="tk"><i data-w="0.4"></i><em style="left:calc(0.4% + 8px)">0.0x</em></div>
+            </div>
+            <div class="axis"><span></span><div><span>0</span><span>1x</span><span>2x</span><span>3x</span><span>4x</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORER -->
+<section class="cell" id="score">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt"><span class="cm">-- what a lead score feels like. Change any value in the code and the score updates</span></div>
+    <div class="out">
+      <div class="sc rv">
+<div class="sc-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">score_lead</span>
+
+<span class="fn">score_lead</span>(
+    company_size = <select id="f-size" aria-label="Company size"><option value="0">"1-10"</option><option value="12">"11-50"</option><option value="22" selected>"51-200"</option><option value="16">"201-1000"</option><option value="4">"1000+"</option></select>,
+    source       = <select id="f-src" aria-label="Lead source"><option value="26">"referral"</option><option value="14" selected>"webinar"</option><option value="8">"paid_search"</option><option value="-6">"cold_list"</option></select>,
+    title        = <select id="f-role" aria-label="Job title"><option value="20">"Founder"</option><option value="18" selected>"VP Sales"</option><option value="10">"Marketing Mgr"</option><option value="-4">"Intern"</option></select>,
+    saw_pricing  = <select id="f-price" aria-label="Visited pricing page"><option value="16">True</option><option value="0" selected>False</option></select>,
+)</div>
+        <div class="sc-out">
+          <span class="lab">Out[8]:</span>
+          <div class="score"><b id="sc-n">0</b><span>/ 100</span></div>
+          <div class="meter"><i id="sc-m"></i></div>
+          <div class="tier" id="sc-t">&nbsp;</div>
+          <ul class="why" id="sc-why"></ul>
+          <p class="sc-note"># a toy model for this page. Yours is trained on your own closed-won history.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -564,5 +723,103 @@ content ─╯</div></td></tr>
 </script>
 <script src="/js/track.js" defer></script>
 <script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<div class="sbar" aria-hidden="true"><span class="ok">connected: ea_analytics</span><span id="sb-cell">home.sql</span><span class="hide-m">UTF-8 &middot; SQL &middot; Python 3.12</span><span class="r"><kbd>/</kbd> to type a command</span></div>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BOOK='https://calendar.app.google/98h6wsskR4FHqk9q7';
+  // number the cells
+  document.querySelectorAll('section.cell .gut b').forEach(function(b,i){b.textContent='['+(i+2)+']'});
+
+  /* ---- interactive shell ---- */
+  var log=document.getElementById('sh-log'), form=document.getElementById('sh-form'), inp=document.getElementById('sh-input');
+  var hist=[],hi=0;
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function row(cls,html){var d=document.createElement('div');d.className='ln '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function tbl(rows){return '<table class="mini">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'}
+  var C={
+    help:function(){return tbl([['services','what I do'],['SELECT * FROM case_studies;','client work and results'],['score my lead','try a live lead-scoring model'],['whoami','who you would work with'],['pricing','how engagements work'],['book a call','30 minutes on your data'],['clear','clear the screen']])},
+    services:function(){return tbl([['revops','clean CRM, clear funnel, leads scored and routed <b>(core)</b>'],['lead_scoring','which leads to call first'],['attribution','which activities drive pipeline'],['marketing_roi','which channels deserve more budget'],['forecasting','a forecast you can defend to the board']])+'4 rows. <a href="#services">See the full list</a>'},
+    cases:function(){return tbl([['Faddom','lead scoring from 2 years of CRM data. Top segment converts at 3.8x. <a href="/case-studies/faddom">open</a>'],['Formsort','recurring analytics on operations and revenue data'],['Courtmaster','product usage and customer analytics']])+'3 rows.'},
+    whoami:function(){return '<b>Elisha Amir</b>. Seven years in data, ex-Riskified, MBA. You work with me directly. <a href="/about">more</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>'},
+    pricing:function(){return tbl([['data audit call','free, 30 minutes'],['report pilot','fixed fee, 21 days'],['ongoing partner','monthly, flexible']])+'<a href="/report/">See what the pilot includes</a>'},
+    book:function(){return 'Opening a slot is one click away: <a href="'+BOOK+'" target="_blank" rel="noopener">&#9654; book a free data audit call</a>'},
+    score:function(){setTimeout(function(){document.getElementById('score').scrollIntoView({behavior:reduced?'auto':'smooth'})},400);return 'Loading score_lead() &darr;'},
+    coffee:function(){return '1 row: <b>espresso, double</b>. Happy to talk data over one. <a href="'+BOOK+'" target="_blank" rel="noopener">book a call</a>'}
+  };
+  function route(q){
+    var t=q.toLowerCase().trim().replace(/;$/,'');
+    if(!t)return null;
+    if(t==='clear'){log.innerHTML='';return null}
+    if(/^(help|\\\?|\?|h)$/.test(t))return C.help();
+    if(/coffee/.test(t))return C.coffee();
+    if(/sudo/.test(t))return 'Permission granted. '+C.book();
+    if(/book|call|hire|meet|calendar/.test(t))return C.book();
+    if(/score/.test(t))return C.score();
+    if(/case|client|result|faddom|formsort|courtmaster/.test(t))return C.cases();
+    if(/service|revops|what do you do|\\d/.test(t))return C.services();
+    if(/whoami|who|about|elisha/.test(t))return C.whoami();
+    if(/pric|cost|fee|engage/.test(t))return C.pricing();
+    if(/^select|^from|^with/.test(t))return '<span class="err">ERROR: relation not found.</span> Try <b>SELECT * FROM case_studies;</b> or <b>help</b>';
+    if(/^(import|print|df|pd\.)/.test(t))return 'Python is further down the page &darr; <a href="#work">In [7]</a>';
+    return '<span class="err">'+esc(t.split(' ')[0])+': command not found.</span> Type <b>help</b>';
+  }
+  function run(q){
+    row('me',esc(q));
+    var out=route(q); if(out)row('o',out);
+    if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:'console-cmd / '+q.slice(0,40),title:'console',event:true})}catch(e){}
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value;if(!q.trim())return;hist.push(q);hi=hist.length;inp.value='';run(q)});
+  inp.addEventListener('keydown',function(e){if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi];e.preventDefault()}else if(e.key==='ArrowDown'&&hi<hist.length){inp.value=hist[++hi]||''}});
+  document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
+    var q=b.getAttribute('data-cmd');
+    if(reduced){run(q);return}
+    inp.value='';var i=0;(function t(){if(i<q.length){inp.value+=q[i++];setTimeout(t,22)}else{setTimeout(function(){inp.value='';run(q)},160)}})();
+  })});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();document.getElementById('ask').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});inp.focus({preventScroll:true})}
+  });
+
+  /* ---- python cell + plot ---- */
+  var PY=[['import','kw'],[' pandas '],['as','kw'],[' pd\n'],['df','fn'],[' = pd.'],['read_sql','fn'],['(query, crm)\n'],['avg','fn'],[' = df.wins.'],['sum','fn'],['() / df.leads.'],['sum','fn'],['()\n'],['lift','fn'],[' = (df.wins / df.leads) / avg\n'],['lift.plot.','fn'],['barh','fn'],['(color=['],["'gold'",'str'],[', '],["'slate'",'str'],['], xlim=('],['0','num'],[', '],['4','num'],['))  '],['# same 4,273 leads','cm']];
+  var pyq=document.getElementById('pyq'), plot=document.getElementById('plot1');
+  function showPlot(){plot.classList.add('on');plot.querySelectorAll('.tk i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})}
+  function typeIt(el,segs,cb){
+    var c=document.createElement('span');c.className='caret';el.appendChild(c);var si=0,ci=0,n;
+    (function tick(){if(si>=segs.length){c.remove();setTimeout(cb,250);return}var s=segs[si];
+      if(ci===0){n=s[1]?document.createElement('span'):document.createTextNode('');if(s[1])n.className=s[1];el.insertBefore(n,c)}
+      n.textContent+=s[0][ci++];if(ci>=s[0].length){si++;ci=0}setTimeout(tick,12)})();
+  }
+  if(reduced){pyq.innerHTML=PY.map(function(s){return s[1]?'<span class="'+s[1]+'">'+esc(s[0])+'</span>':esc(s[0])}).join('');showPlot()}
+  else{var pio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;pio.disconnect();typeIt(pyq,PY,showPlot)},{threshold:.45});pio.observe(document.getElementById('nb1'))}
+
+  /* ---- scorer ---- */
+  var F=[['f-size','company size'],['f-src','source'],['f-role','title'],['f-price','saw pricing']];
+  var nEl=document.getElementById('sc-n'),mEl=document.getElementById('sc-m'),tEl=document.getElementById('sc-t'),why=document.getElementById('sc-why');
+  var cur=0;
+  function score(){
+    var base=10,tot=base,parts=[];
+    F.forEach(function(f){var v=+document.getElementById(f[0]).value;tot+=v;parts.push([f[1],v])});
+    tot=Math.max(1,Math.min(99,tot));
+    var tier=tot>=75?['Prime ICP','call today','var(--kw)']:tot>=55?['Strong ICP','call this week','var(--str)']:tot>=35?['ACP','nurture with content','var(--fn)']:['Out of scope','no sales time','var(--num)'];
+    tEl.innerHTML='<span style="color:'+tier[2]+'">&rarr; '+tier[0]+'</span><small>'+tier[1]+'</small>';
+    mEl.style.width=tot+'%';mEl.style.background=tier[2];
+    why.innerHTML='<li><span>baseline</span><b>'+base+'</b><span></span></li>'+parts.map(function(p){var c=p[1]>=0?'p':'n';return '<li class="'+c+'"><span>'+p[0]+'</span><b>'+(p[1]>=0?'+':'')+p[1]+'</b><span class="br" style="width:'+Math.abs(p[1])*2.6+'px"></span></li>'}).join('');
+    var from=cur,to=tot,t0=null;cur=tot;
+    if(reduced){nEl.textContent=to;return}
+    (function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/450);nEl.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(performance.now());
+    requestAnimationFrame(function(){});
+  }
+  F.forEach(function(f){document.getElementById(f[0]).addEventListener('change',score)});
+  var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){sio.disconnect();score()}},{threshold:.4});sio.observe(document.getElementById('score'));
+
+  /* ---- status bar: current cell ---- */
+  var cells=[].slice.call(document.querySelectorAll('section.cell[id], section.hero'));
+  var names={ask:'console',clients:'clients.sql',services:'services.sql',how:'how_it_works.sql',engage:'ways_to_start.sql',work:'faddom_leads.sql + plot.py',score:'score_lead.py',reads:'resources/',beyond:'beyond.sql',faq:'faq.md',who:'whoami'};
+  var sb=document.getElementById('sb-cell');
+  addEventListener('scroll',function(){var y=scrollY+innerHeight*.4,c='home.sql';cells.forEach(function(s){if(s.offsetTop<=y)c=names[s.id]||'home.sql'});sb.textContent=c},{passive:true});
+})();
+</script>
 </body>
 </html>
