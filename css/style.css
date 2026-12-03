@@ -2279,3 +2279,7 @@ section, .tools-strip { scroll-margin-top: 80px; }
 .form-select:has(option[value=""]:checked) { color: #757575; }
 .form-select option { color: var(--gray-900); }
 .form-input:focus-visible, .form-textarea:focus-visible { outline: 2px solid transparent; border-color: var(--gold-dark); } /* transparent outline still shows in high-contrast mode */
+
+/* Hero: softer first step, booking stays one tap away */
+.hero-book { color: rgba(255,255,255,0.88); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; display: inline-block; padding: 10px 0; margin: -10px 0; }
+.hero-book:hover { color: var(--white); }
