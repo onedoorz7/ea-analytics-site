@@ -24,6 +24,7 @@ To start: book a free 30-minute data audit call at https://calendar.app.google/9
 
 ## Guides and tools
 
+- [When Does a Startup Need RevOps?](https://ea-analytics.com/resources/when-startups-need-revops): the signs a B2B startup is ready for RevOps, what to set up first, and how to staff it
 - [How to Find Your ICP Using Your Own Data](https://ea-analytics.com/resources/finding-your-icp): a 5-step process for defining your ideal customer profile from CRM data
 - [The Lead Quality Measurement Framework](https://ea-analytics.com/resources/lead-quality-measurement): turning raw lead volume into a quality score
 - [Funnel Score](https://ea-analytics.com/funnel-score): a 2-minute self-assessment for B2B GTM teams
