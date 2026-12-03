@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EA Analytics | RevOps &amp; GTM Analytics for B2B Startups</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Design preview: the home page as an analyst's field notebook.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f4eee1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee1; --card:#fffdf7; --ink:#1c2433; --soft:#4d5566; --mute:#8a8f9c;
+  --grid:rgba(60,100,170,.09); --grid2:rgba(60,100,170,.16);
+  --red:#d2412b; --blue:#2c5cb0; --hl:rgba(255,212,0,.55); --green:#2f8a5b;
+  --serif:'Fraunces',Georgia,serif; --hand:'Caveat','Comic Sans MS',cursive; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.hand{font-family:var(--hand);font-weight:700;color:var(--red);line-height:1.05}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);background-size:0 100%;background-repeat:no-repeat;transition:background-size 1s cubic-bezier(.6,.1,.2,1) .2s}
+.in .hl,.hl.in{background-size:100% 100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,238,225,.9);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.logo{font-family:var(--serif);font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+.logo span{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--red);margin-left:6px}
+.links{display:flex;gap:26px;align-items:center;font-size:14.5px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink);text-decoration:underline wavy var(--red);text-underline-offset:5px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper)!important;padding:10px 18px;border-radius:3px;font-weight:600;text-decoration:none!important;box-shadow:3px 3px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--red)}
+
+/* hero */
+.hero{padding:70px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.date{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em;margin-bottom:18px}
+.date b{color:var(--blue);font-weight:600}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,5.8vw,80px);line-height:.98;letter-spacing:-.035em}
+h1 em{font-style:italic;font-weight:600}
+.sub{font-size:18.5px;color:var(--soft);max-width:500px;margin:24px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.big{font-size:16px;padding:15px 24px}
+.ghost{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.ghost:hover{color:var(--red);border-color:var(--red)}
+.fn{margin-top:14px;font-family:var(--hand);font-size:22px;color:var(--blue)}
+
+/* chart card */
+.sheet{position:relative;background:var(--card);border:1px solid rgba(28,36,51,.14);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(28,36,51,.35);padding:26px 26px 18px;transform:rotate(1.2deg)}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(230,215,160,.75);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sheet h4{font-family:var(--hand);font-size:28px;color:var(--ink);font-weight:700;line-height:1}
+.sheet .cap{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:4px}
+.chart{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
+.chart .rough{filter:url(#rough)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s cubic-bezier(.6,.1,.2,1)}
+.in .draw{stroke-dashoffset:0}
+.grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.in .grow{transform:none}
+.fade{opacity:0;transition:opacity .6s}
+.in .fade{opacity:1}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}.d4{transition-delay:1.1s}.d5{transition-delay:1.5s}.d6{transition-delay:1.9s}
+
+/* sections */
+section.s{padding:84px 0}
+.kick{font-family:var(--hand);font-size:26px;color:var(--red);transform:rotate(-2deg);display:inline-block;margin-bottom:6px}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(32px,3.8vw,50px);line-height:1.05;letter-spacing:-.03em;max-width:820px}
+.intro{color:var(--soft);font-size:18px;max-width:640px;margin-top:14px}
+
+/* notes (testimonials) */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:46px}
+.note{position:relative;background:var(--card);padding:30px 26px 24px;box-shadow:0 14px 30px -16px rgba(28,36,51,.4);display:flex;flex-direction:column}
+.note:nth-child(1){transform:rotate(-1.4deg)}
+.note:nth-child(2){transform:rotate(.9deg);background:#fff6c9}
+.note:nth-child(3){transform:rotate(-.6deg)}
+.note::before{content:"";position:absolute;top:-12px;left:28px;width:84px;height:24px;background:rgba(230,215,160,.75);transform:rotate(-4deg)}
+.note img{height:22px;width:auto;align-self:flex-start;margin-bottom:16px;opacity:.85}
+.note blockquote{font-family:var(--serif);font-size:19px;line-height:1.4;font-style:italic}
+.note .who{margin-top:auto;padding-top:18px;font-size:14px;color:var(--soft)}
+.note .who b{color:var(--ink);display:block;font-weight:600}
+.note a{font-family:var(--hand);font-size:22px;color:var(--red);text-decoration:none;margin-top:10px}
+.stack{margin-top:56px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;font-family:var(--hand);font-size:26px;color:var(--blue)}
+.stack span:first-child{color:var(--mute);font-size:22px}
+
+/* index cards (services) */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.ic{position:relative;background:var(--card);background-image:linear-gradient(transparent 63px,rgba(210,65,43,.55) 63px,rgba(210,65,43,.55) 65px,transparent 65px),repeating-linear-gradient(transparent 0 27px,rgba(44,92,176,.18) 27px 28px);background-position:0 0,0 66px;padding:24px 28px 26px;box-shadow:0 12px 26px -16px rgba(28,36,51,.45);min-height:180px}
+.ic h3{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;height:40px}
+.ic p{line-height:28px;font-size:16px;color:var(--soft);margin-top:18px;max-width:92%}
+.ic svg{position:absolute;right:22px;top:16px;width:118px;height:46px;overflow:visible}
+.ic.core{grid-column:1/-1;min-height:auto}
+.ic.core p{max-width:640px}
+.ic .tag{position:absolute;right:26px;bottom:18px;font-family:var(--hand);font-size:24px;color:var(--red);transform:rotate(-4deg)}
+.circled{position:relative;display:inline-block}
+.circled svg{position:absolute;left:-14px;top:-10px;width:calc(100% + 28px);height:calc(100% + 20px);overflow:visible;pointer-events:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:50px;position:relative}
+.step .n{width:58px;height:58px;display:grid;place-items:center;font-family:var(--hand);font-size:36px;color:var(--red);position:relative}
+.step .n svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.step h3{font-family:var(--serif);font-size:23px;margin:14px 0 8px;font-weight:600}
+.step p{color:var(--soft)}
+.arrowline{position:absolute;top:8px;left:70px;right:0;height:50px;pointer-events:none}
+
+/* engage */
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px}
+.eg{background:var(--card);border:1.5px solid var(--ink);padding:26px;display:flex;flex-direction:column;position:relative}
+.eg.feat{box-shadow:6px 6px 0 var(--ink)}
+.eg .t{font-family:var(--mono);font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.eg h3{font-family:var(--serif);font-size:24px;margin:8px 0 10px;font-weight:600}
+.eg p{color:var(--soft);font-size:15.5px}
+.eg ul{list-style:none;margin:16px 0 22px;font-size:14.5px}
+.eg li{padding-left:24px;position:relative;margin:4px 0}
+.eg li::before{content:"✓";position:absolute;left:2px;font-family:var(--hand);font-size:22px;line-height:1;color:var(--green)}
+.eg a{margin-top:auto;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);align-self:flex-start}
+.eg a:hover{color:var(--red);border-color:var(--red)}
+.eg .scrib{position:absolute;top:-38px;right:-8px;font-family:var(--hand);font-size:24px;color:var(--red);transform:rotate(5deg)}
+
+/* printout */
+.print{position:relative;background:#fff;margin-top:44px;padding:30px 34px 28px;box-shadow:0 18px 40px -20px rgba(28,36,51,.45);font-family:var(--mono);font-size:13.5px;line-height:1.8;max-width:880px}
+.print::before,.print::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 5px 5px,var(--paper) 3px,transparent 3.5px) 0 0/22px 10px repeat-x}
+.print::before{top:0}.print::after{bottom:0}
+#tq{white-space:pre-wrap;color:#33405c;min-height:7.2em}
+#tq .kw{color:var(--blue);font-weight:600}#tq .cm{color:var(--mute)}
+.caret{display:inline-block;width:.55em;height:1.1em;background:var(--ink);vertical-align:-.2em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+#to{display:none;margin-top:14px}#to.show{display:block}
+.tr{display:grid;grid-template-columns:150px 90px 70px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed #cfd3dc;opacity:0;transition:opacity .4s}
+.tr.in{opacity:1}
+.tr.hd{color:var(--mute);font-size:11.5px}
+.tr.hot{font-weight:600}
+.tr .bar{align-self:center;height:10px}
+.tr .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.tr.hot .bar i{background:var(--red)}
+.tr.in .bar i{width:var(--w)}
+.tf{margin-top:12px;color:var(--mute);font-size:12px}
+.pnote{position:absolute;right:-215px;top:34%;font-family:var(--hand);font-size:28px;color:var(--red);transform:rotate(6deg);width:190px;line-height:1}
+.evl{margin-top:24px;font-size:16.5px;color:var(--soft)}
+.evl a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:4px}
+
+/* reading list */
+.reads{margin-top:36px;max-width:820px}
+.reads a{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1.5px dashed rgba(28,36,51,.25);text-decoration:none}
+.reads .bx{width:22px;height:22px;border:2px solid var(--ink);margin-top:4px;position:relative}
+.reads a:hover .bx::after{content:"✓";position:absolute;left:1px;top:-14px;font-family:var(--hand);font-size:34px;color:var(--red)}
+.reads b{font-family:var(--serif);font-size:20px;font-weight:600}
+.reads small{display:block;color:var(--soft);font-size:15px}
+.reads i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-left:8px;vertical-align:3px}
+
+/* beyond */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+.cols h3{font-family:var(--hand);font-size:30px;color:var(--blue);margin-bottom:6px}
+.cols ul{list-style:none}
+.cols li{padding:12px 0;border-bottom:1px solid rgba(28,36,51,.14);color:var(--soft);font-size:15.5px}
+.cols strong{display:block;color:var(--ink);font-weight:600;font-size:16.5px}
+.small-note{font-family:var(--hand);font-size:22px;color:var(--red);margin-top:12px}
+.tl{display:inline-block;margin-top:28px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink)}
+.tl:hover{color:var(--red);border-color:var(--red)}
+
+/* faq */
+.faq{max-width:840px;margin-top:30px}
+details{border-bottom:1.5px solid rgba(28,36,51,.2)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-family:var(--serif);font-size:21px;font-style:italic;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:10px;font-family:var(--hand);font-style:normal;font-size:38px;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--soft);max-width:700px}
+details a{color:var(--ink);font-weight:600}
+
+/* founder */
+.me{display:grid;grid-template-columns:220px 1fr;gap:50px;align-items:center}
+.polaroid{background:#fff;padding:12px 12px 46px;box-shadow:0 16px 34px -16px rgba(28,36,51,.5);transform:rotate(-3deg);position:relative}
+.polaroid img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover}
+.polaroid span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:24px}
+.me h2{font-size:clamp(30px,3.4vw,44px)}
+.me p{color:var(--soft);font-size:18px;max-width:560px;margin:12px 0 18px}
+.me .ls{display:flex;gap:22px;flex-wrap:wrap}
+
+/* final */
+.final{padding:110px 0 120px;text-align:center}
+.final .hand{font-size:clamp(46px,7vw,96px);color:var(--ink);transform:rotate(-1.5deg);display:inline-block}
+.final .uline{display:block;width:min(560px,80%);margin:4px auto 0;height:24px;overflow:visible}
+.final p{color:var(--soft);font-size:18px;margin:20px auto 32px;max-width:520px}
+.alt{margin-top:22px;font-size:15px;color:var(--soft)}
+footer{border-top:1.5px solid var(--ink);padding:22px 0;font-size:13.5px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--red)}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .sheet.rv.in{transform:rotate(1.2deg)}
+.js .note.rv.in:nth-child(1){transform:rotate(-1.4deg)}.js .note.rv.in:nth-child(2){transform:rotate(.9deg)}.js .note.rv.in:nth-child(3){transform:rotate(-.6deg)}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .notes,.eng,.steps{grid-template-columns:1fr}
+  .arrowline{display:none}
+  .pnote{position:static;transform:rotate(-2deg);width:auto;margin-top:14px}
+  .eg .scrib{right:10px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  body{font-size:16px}
+  .links a:not(.cta){display:none}
+  .hero{padding:40px 0 40px}
+  .sub{font-size:17px}
+  section.s{padding:64px 0}
+  .cards{grid-template-columns:1fr}
+  .ic{padding:22px 20px 24px}
+  .ic svg{display:none}
+  .cols{grid-template-columns:1fr;gap:20px}
+  .print{padding:24px 14px;font-size:11px}
+  .tr{grid-template-columns:90px 48px 34px 1fr;gap:6px}
+  .me{grid-template-columns:1fr;gap:30px}
+  .polaroid{max-width:200px}
+  .sheet{padding:22px 14px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}.grow{transform:none}.fade{opacity:1}.hl{background-size:100% 100%}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js"</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/">EA<span>analytics</span></a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="/resources">Resources</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="cta" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a Call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <div class="date">FIELD NOTES &middot; <b>B2B startups, seed to Series B</b></div>
+      <h1>RevOps &amp; analytics for <em><span class="hl">GTM teams.</span></em></h1>
+      <p class="sub">Lead scoring, pipeline attribution, forecasts and a CRM your team trusts. Built from the data you already have.</p>
+      <div class="btns">
+        <a class="cta big" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free data audit call</a>
+        <a class="ghost" href="#work">See the work</a>
+      </div>
+      <p class="fn">30 minutes, no commitment &rarr;</p>
+    </div>
+
+    <figure class="sheet rv" id="hero-chart" aria-label="Chart: conversion rate by lead tier. Prime ICP converts at 5.0 percent, 3.8 times the 1.3 percent average.">
+      <h4>Which leads close?</h4>
+      <div class="cap">Faddom &middot; 4,273 inbound leads &middot; 2 years of closed-won</div>
+      <svg class="chart" viewBox="0 0 460 300" role="img" aria-hidden="true">
+        <g class="rough" fill="none" stroke="#1c2433" stroke-width="2" stroke-linecap="round">
+          <path class="draw" style="--len:420" d="M40 20 L40 250 L440 250"/>
+        </g>
+        <!-- avg line 1.33% -> y = 250 - 1.33*40 = 197 -->
+        <g>
+          <path class="fade d4" d="M42 197 L438 197" stroke="#2c5cb0" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+        </g>
+        <text x="350" y="190" class="fade d4" font-family="Caveat" font-size="20" font-weight="700" fill="#2c5cb0">average 1.3%</text>
+        <!-- bars: 5.02, 2.07, 0.24, 0 ; scale 40px per % -->
+        <g class="rough" stroke="#1c2433" stroke-width="2">
+          <rect class="grow d1" x="70"  y="49"  width="64" height="201" fill="#d2412b" fill-opacity=".85"/>
+          <rect class="grow d2" x="170" y="167" width="64" height="83"  fill="#1c2433" fill-opacity=".12"/>
+          <rect class="grow d3" x="270" y="240" width="64" height="10"  fill="#1c2433" fill-opacity=".12"/>
+          <path class="draw d3" style="--len:70" d="M370 249 L434 249" fill="none"/>
+        </g>
+        <g font-family="Inter" font-size="12" fill="#4d5566" text-anchor="middle">
+          <text x="102" y="272">Prime ICP</text><text x="202" y="272">Strong ICP</text><text x="302" y="272">ACP</text><text x="402" y="272">Out of scope</text>
+        </g>
+        <g font-family="JetBrains Mono" font-size="12" fill="#1c2433" text-anchor="middle" class="fade d3">
+          <text x="102" y="42" font-weight="600">5.0%</text><text x="202" y="160">2.1%</text><text x="302" y="233">0.2%</text><text x="402" y="241">0</text>
+        </g>
+        <g font-family="JetBrains Mono" font-size="10" fill="#8a8f9c" text-anchor="end">
+          <text x="34" y="254">0%</text><text x="34" y="174">2%</text><text x="34" y="94">4%</text>
+        </g>
+        <!-- circle + arrow + note -->
+        <g class="rough" fill="none" stroke="#d2412b" stroke-width="2.6" stroke-linecap="round">
+          <path class="draw d5" style="--len:330" d="M100 22 C 150 18, 160 50, 140 64 C 110 82, 62 70, 58 46 C 55 26, 80 16, 112 20"/>
+          <path class="draw d6" style="--len:140" d="M250 70 C 215 54, 185 44, 156 44"/>
+          <path class="draw d6" style="--len:40" d="M166 34 L154 44 L168 52"/>
+        </g>
+        <text x="258" y="64" class="fade d6" font-family="Caveat" font-size="30" font-weight="700" fill="#d2412b">3.8x the average!</text>
+        <text x="262" y="92" class="fade d6" font-family="Caveat" font-size="21" font-weight="500" fill="#d2412b">call these first</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="s" id="clients">
+  <div class="wrap">
+    <span class="kick">who I work with</span>
+    <h2 class="rv">Teams that stopped guessing</h2>
+    <div class="notes">
+      <div class="note rv">
+        <img src="/assets/logo-faddom-full.svg" alt="Faddom" width="82" height="28">
+        <blockquote>&ldquo;I don't dig into lead details anymore. I go straight to the score.&rdquo;</blockquote>
+        <div class="who"><b>Omer Rabinowitz</b>Co-Founder &amp; Chief Growth Officer, Faddom</div>
+        <a href="/case-studies/faddom">read the case &rarr;</a>
+      </div>
+      <div class="note rv">
+        <img src="/assets/logo-formsort.svg" alt="Formsort" width="156" height="28">
+        <blockquote>&ldquo;Elisha plugs into our data and gets to answers fast. Questions we'd been circling for weeks come back as clear, decision-ready analysis.&rdquo;</blockquote>
+        <div class="who"><b>Yael Weinreich</b>Director of Business Operations, Formsort</div>
+      </div>
+      <div class="note rv">
+        <img src="/assets/logo-courtmaster.svg?v=2" alt="Courtmaster" width="208" height="28">
+        <blockquote>&ldquo;We come to Elisha with business and product questions and leave with answers and next steps. He turns our data into a real asset.&rdquo;</blockquote>
+        <div class="who"><b>Aliocha Blaise</b>Co-Founder, Courtmaster</div>
+      </div>
+    </div>
+    <div class="stack rv"><span>works with your stack:</span><span>Salesforce</span><span>HubSpot</span><span>Looker</span><span>Tableau</span><span>Snowflake</span><span>Databricks</span><span>Google Analytics</span><span>Python</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="s" id="services">
+  <div class="wrap">
+    <span class="kick">services</span>
+    <h2 class="rv">Your GTM team has the data. I turn it into <span class="hl">growth decisions.</span></h2>
+    <div class="cards">
+      <div class="ic core rv">
+        <h3><span class="circled">RevOps<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="draw" style="--len:300" d="M50 3 C 85 2, 99 12, 96 24 C 92 37, 30 39, 8 30 C -4 22, 8 6, 40 3" fill="none" stroke="#d2412b" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg></span></h3>
+        <p>The foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts.</p>
+        <span class="tag">my core work</span>
+      </div>
+      <div class="ic rv">
+        <h3>Lead Scoring</h3>
+        <svg viewBox="0 0 118 46" aria-hidden="true"><g class="rough" stroke="#1c2433" stroke-width="1.6"><rect class="grow d1" x="4" y="6" width="96" height="8" fill="#d2412b" fill-opacity=".8"/><rect class="grow d2" x="4" y="19" width="70" height="8" fill="none"/><rect class="grow d3" x="4" y="32" width="44" height="8" fill="none"/></g></svg>
+        <p>Know which leads to prioritize. I build scoring models from your own conversion data.</p>
+      </div>
+      <div class="ic rv">
+        <h3>Pipeline Attribution</h3>
+        <svg viewBox="0 0 118 46" aria-hidden="true"><g class="rough" fill="none" stroke-width="1.8" stroke-linecap="round"><path class="draw" style="--len:100" d="M4 6 C 40 6, 50 23, 84 23" stroke="#1c2433"/><path class="draw d1" style="--len:90" d="M4 23 L 84 23" stroke="#d2412b" stroke-width="2.6"/><path class="draw d2" style="--len:100" d="M4 40 C 40 40, 50 23, 84 23" stroke="#1c2433"/><path class="draw d3" style="--len:40" d="M84 23 L 112 23 M104 17 L112 23 L104 29" stroke="#2c5cb0" stroke-width="2.4"/></g></svg>
+        <p>See which marketing activities drive pipeline and revenue.</p>
+      </div>
+      <div class="ic rv">
+        <h3>Marketing ROI</h3>
+        <svg viewBox="0 0 118 46" aria-hidden="true"><g class="rough" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" style="--len:140" d="M4 40 L24 34 L44 36 L64 24 L84 18 L110 5" stroke="#d2412b"/></g></svg>
+        <p>Know where every dollar goes and which channels deserve more investment.</p>
+      </div>
+      <div class="ic rv">
+        <h3>Forecasting</h3>
+        <svg viewBox="0 0 118 46" aria-hidden="true"><g class="rough" fill="none" stroke-width="2" stroke-linecap="round"><path class="draw" style="--len:130" d="M4 38 C 30 34, 60 22, 110 10" stroke="#1c2433"/><path class="draw d2" style="--len:130" d="M4 40 C 32 33, 62 24, 110 12" stroke="#d2412b" stroke-dasharray="4 4"/></g></svg>
+        <p>A full-year forecast you can defend to the board. On one engagement it landed within one win.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="s" id="how">
+  <div class="wrap">
+    <span class="kick">how it works</span>
+    <h2 class="rv">From messy data to clear decisions. In three steps.</h2>
+    <p class="intro rv">First insights delivered within weeks.</p>
+    <div class="steps rv">
+      <div class="step"><div class="n"><svg viewBox="0 0 58 58"><path class="draw d1" style="--len:200" d="M30 4 C 50 4, 56 22, 53 34 C 49 52, 18 56, 8 40 C 0 26, 10 6, 34 5" fill="none" stroke="#d2412b" stroke-width="2.2"/></svg>1</div><h3>Data audit</h3><p>I dive into your CRM and marketing data. Map what you have, identify gaps and find quick wins.</p></div>
+      <div class="step"><div class="n"><svg viewBox="0 0 58 58"><path class="draw d2" style="--len:200" d="M30 4 C 50 4, 56 22, 53 34 C 49 52, 18 56, 8 40 C 0 26, 10 6, 34 5" fill="none" stroke="#d2412b" stroke-width="2.2"/></svg>2</div><h3>Analysis &amp; insights</h3><p>I find what's working and why. Build scoring models, map attribution and surface patterns your team is missing.</p></div>
+      <div class="step"><div class="n"><svg viewBox="0 0 58 58"><path class="draw d3" style="--len:200" d="M30 4 C 50 4, 56 22, 53 34 C 49 52, 18 56, 8 40 C 0 26, 10 6, 34 5" fill="none" stroke="#d2412b" stroke-width="2.2"/></svg>3</div><h3>Revenue decisions</h3><p>Clear recommendations on where to focus, what to cut and how to grow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGE -->
+<section class="s" id="engage">
+  <div class="wrap">
+    <span class="kick">working together</span>
+    <h2 class="rv">Start small. Keep going only if it pays off.</h2>
+    <p class="intro rv">Three ways in. Most teams start with the free call and decide from there.</p>
+    <div class="eng">
+      <div class="eg rv">
+        <span class="scrib">start here &darr;</span>
+        <div class="t">Free &middot; 30 minutes</div>
+        <h3>Data audit call</h3>
+        <p>We look at your CRM and marketing data together. You leave knowing where the quick wins are, whether or not we work together.</p>
+        <ul><li>Come with your questions</li><li>Talk to me directly</li></ul>
+        <a href="#how">How it works</a>
+      </div>
+      <div class="eg feat rv">
+        <div class="t">Fixed fee &middot; 21 days</div>
+        <h3>The Report pilot</h3>
+        <p>A focused pilot on the CRM you already have. The leads worth calling, the channels worth funding, and a forecast you can defend to the board.</p>
+        <ul><li>First findings in 2 weeks</li><li>No ongoing commitment</li></ul>
+        <a href="/report/">See what you get</a>
+      </div>
+      <div class="eg rv">
+        <div class="t">Monthly &middot; flexible</div>
+        <h3>Ongoing analytics partner</h3>
+        <p>I join your Slack and work alongside your team like an in-house analyst. Scoring, attribution, forecasts and the next question.</p>
+        <ul><li>Senior output, less than a full-time hire</li><li>Start and stop based on need</li></ul>
+        <a href="/contact">Talk about scope</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="s" id="work">
+  <div class="wrap">
+    <span class="kick">results</span>
+    <h2 class="rv">This is what the work looks like</h2>
+    <p class="intro rv">A replay of client work. Two years of inbound leads, scored against closed-won history.</p>
+    <div class="print rv" id="print">
+      <div id="tq"></div>
+      <div id="to">
+        <div class="tr hd"><span>tier</span><span>leads</span><span>wins</span><span>conversion</span></div>
+        <div class="tr hot" style="--w:100%"><span>Prime ICP</span><span>458</span><span>23</span><span class="bar"><i></i></span></div>
+        <div class="tr" style="--w:41%"><span>Strong ICP</span><span>1,452</span><span>30</span><span class="bar"><i></i></span></div>
+        <div class="tr" style="--w:5%"><span>ACP</span><span>1,698</span><span>4</span><span class="bar"><i></i></span></div>
+        <div class="tr" style="--w:0.5%"><span>Out of scope</span><span>665</span><span>0</span><span class="bar"><i></i></span></div>
+        <div class="tf">4 rows &middot; 4,273 leads &middot; top tier converts at 3.8x the average</div>
+      </div>
+      <div class="pnote">the sales team now works this list first</div>
+    </div>
+    <p class="evl rv">Faddom's sales team now works the score instead of the queue. <a href="/case-studies/faddom">Read the case</a> &middot; <a href="/report/">See the full report</a></p>
+  </div>
+</section>
+
+<!-- READS -->
+<section class="s" id="reads">
+  <div class="wrap">
+    <span class="kick">reading list</span>
+    <h2 class="rv">Deep dives</h2>
+    <div class="reads rv">
+      <a href="/resources/finding-your-icp"><span class="bx"></span><span><b>How to find your ICP using your own data</b><i>guide</i><small>A 5-step process for defining your ideal customer profile from CRM data.</small></span></a>
+      <a href="/resources#lead-magnet"><span class="bx"></span><span><b>The ICP lead scoring framework</b><i>framework</i><small>A 6-dimension scoring system that tells your team which leads deserve attention.</small></span></a>
+      <a href="/resources/lead-quality-measurement"><span class="bx"></span><span><b>How to measure lead quality</b><i>framework</i><small>Turn raw lead volume into a quality score your team can act on.</small></span></a>
+      <a href="/funnel-score"><span class="bx"></span><span><b>Score your funnel in two minutes</b><i>interactive</i><small>Six questions, instant score, and exactly where an audit would look first. No email required.</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="s" id="beyond">
+  <div class="wrap">
+    <span class="kick">beyond analytics</span>
+    <h2 class="rv">Need more than data? I'll do it, or bring the right person.</h2>
+    <p class="intro rv">Data and RevOps is my core work. Around it, I take on a few hands-on projects myself, and I work with specialists I trust and can introduce you to. For startups, small businesses and nonprofits alike.</p>
+    <div class="cols rv">
+      <div>
+        <h3>Projects I take on</h3>
+        <ul>
+          <li><strong>LinkedIn growth for companies</strong>I run your founder profile and company page: strategy, ICP, content angles, regular posting and growing the right network, with analytics throughout.</li>
+          <li><strong>CRM setup and cleanup</strong>HubSpot or Salesforce set up so the data is usable from day one.</li>
+          <li><strong>GTM engineering and automations</strong>Lead routing, enrichment and the workflows that connect your forms, CRM and Slack.</li>
+          <li><strong>AI assistants and bots</strong>Simple bots that answer customers, qualify leads or handle internal questions.</li>
+          <li><strong>BizOps</strong>Operational reporting, planning and process as the team grows.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Specialists I work with</h3>
+        <ul>
+          <li><strong>Fractional CFO</strong>Financial models, fundraising prep, cash planning and board reporting.</li>
+          <li><strong>Fractional CMO</strong>Positioning, demand generation and marketing leadership.</li>
+          <li><strong>Developers and product people</strong>Internal tools, integrations and product features.</li>
+          <li><strong>Designers</strong>Brand, web and product design.</li>
+        </ul>
+        <p class="small-note">I only introduce people I've worked with directly.</p>
+      </div>
+    </div>
+    <a class="tl" href="/contact">Tell me what you need &rarr;</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s" id="faq">
+  <div class="wrap">
+    <span class="kick">FAQ</span>
+    <h2 class="rv">Questions I hear often</h2>
+    <div class="faq rv">
+      <details><summary>Is this RevOps or analytics?</summary><p>Both. RevOps is the foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts. The analytics sits on top and tells you where to focus next.</p></details>
+      <details><summary>We don't think we have enough data.</summary><p>If you have a CRM and 6+ months of marketing data, you have enough. A quick discovery call will tell us where you stand.</p></details>
+      <details><summary>How is this different from a BI tool like Looker?</summary><p>Looker and Tableau show you what happened. I tell you what to do about it.</p></details>
+      <details><summary>What tools do you work with?</summary><p>Whatever you use. Salesforce, HubSpot, Google Analytics, spreadsheets. I work with your existing stack.</p></details>
+      <details><summary>We're not sure analytics would pay off for us.</summary><p>That's what the first call is for. In 30 minutes we look at your CRM and marketing data together, and I tell you where the value is and how big it could be.</p></details>
+      <details><summary>Who would we be working with?</summary><p>Me, directly. The best way to get a feel for how I think is my <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>. I post the way I work.</p></details>
+      <details><summary>We're planning to hire someone eventually.</summary><p>I build the foundation: clean data, scoring models, dashboards. So your future hire hits the ground running.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ME -->
+<section class="s">
+  <div class="wrap me">
+    <div class="polaroid rv"><picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="196" height="196" loading="lazy"></picture><span>Elisha, Tel Aviv</span></div>
+    <div class="rv">
+      <h2>Hi, I'm Elisha.</h2>
+      <p>Seven years in data, ex-Riskified, MBA. I post what I learn from GTM data on LinkedIn: the useful, the surprising, and the occasional football chart.</p>
+      <div class="ls"><a class="ghost" href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="ghost" href="/about">More about me</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+  <div class="wrap">
+    <span class="hand">Let's look at your GTM data.</span>
+    <svg class="uline" viewBox="0 0 560 24" preserveAspectRatio="none" aria-hidden="true"><path class="draw" style="--len:600" d="M6 16 C 140 4, 330 6, 552 12" fill="none" stroke="#d2412b" stroke-width="3" stroke-linecap="round"/></svg>
+    <p>30-minute call. I'll look at your data and tell you where the opportunities are.</p>
+    <a class="cta big" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free data audit call</a>
+    <p class="alt">Or reach out: <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 EA Analytics</span>
+    <nav><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv,.final .wrap').forEach(function(el){io.observe(el)});
+
+  var TQ=[['SELECT','kw'],[' tier, COUNT(*) AS leads, SUM(won) AS wins,\n       '],['ROUND','kw'],['(100.0 * SUM(won) / COUNT(*), 2) AS conversion\n'],['FROM','kw'],[' leads_scored  '],['-- 2 years of inbound\n','cm'],['GROUP BY','kw'],[' tier '],['ORDER BY','kw'],[' conversion DESC;']];
+  var tq=document.getElementById('tq'),to=document.getElementById('to');
+  function rows(){to.classList.add('show');to.querySelectorAll('.tr').forEach(function(r,i){setTimeout(function(){r.classList.add('in')},reduced?0:150*i)})}
+  if(reduced){tq.innerHTML=TQ.map(function(s){return s[1]?'<span class="'+s[1]+'">'+s[0]+'</span>':s[0]}).join('');rows();return;}
+  var t=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;t.disconnect();
+    var c=document.createElement('span');c.className='caret';tq.appendChild(c);var si=0,ci=0,n;
+    (function tick(){if(si>=TQ.length){c.remove();setTimeout(rows,250);return;}var s=TQ[si];
+      if(ci===0){n=s[1]?document.createElement('span'):document.createTextNode('');if(s[1])n.className=s[1];tq.insertBefore(n,c);}
+      n.textContent+=s[0][ci++];if(ci>=s[0].length){si++;ci=0;}setTimeout(tick,16);})();
+  },{threshold:.5});t.observe(document.getElementById('print'));
+})();
+</script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
