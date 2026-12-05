@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EA Analytics | RevOps &amp; GTM Analytics for B2B Startups</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Design preview: the home page as a funnel the visitor moves through.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#efede6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efede6; --ink:#111; --soft:#55524b; --mute:#8d897f; --line:#111; --hair:rgba(17,17,17,.14);
+  --or:#ff4f1a; --or2:#ffe3d6; --card:#f7f6f1;
+  --f:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.cond{font-stretch:68%}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 28px;background:var(--bg);border-bottom:2px solid var(--line)}
+.logo{font-weight:900;font-size:22px;font-stretch:125%;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--or)}
+.nav nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--or);transform:translateY(-1px)}
+.btn.or{background:var(--or);color:#fff!important}
+.btn.or:hover{background:var(--ink)}
+.btn.lg{font-size:18px;padding:18px 28px}
+
+/* layout */
+.layout{display:grid;grid-template-columns:240px 1fr}
+.rail{position:sticky;top:62px;height:calc(100vh - 62px);border-right:2px solid var(--line);padding:26px 22px;display:flex;flex-direction:column}
+.rail .lbl{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.fsvg{flex:1;width:100%;margin:14px 0;overflow:visible}
+.fsvg .seg{fill:transparent;stroke:var(--ink);stroke-width:2;transition:fill .35s}
+.fsvg .seg.on{fill:var(--or)}
+.fsvg .seg.done{fill:var(--ink)}
+.fsvg text{font-family:var(--f);font-size:13px;font-weight:700;fill:var(--ink);transition:fill .3s}
+.fsvg text.on{fill:#fff}.fsvg text.done{fill:var(--bg)}
+.you{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.rail .here{font-weight:800;font-size:15px}
+.rail .here b{color:var(--or)}
+.rail .pct{font-family:var(--mono);font-size:12px;color:var(--soft)}
+
+.main{min-width:0}
+.pad{padding:0 56px}
+/* stage band */
+.band{display:flex;align-items:baseline;gap:20px;padding:18px 56px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap}
+.band .n{font-family:var(--mono);font-size:13px;color:var(--or)}
+.band .t{font-weight:900;font-stretch:70%;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.band .s{font-family:var(--mono);font-size:12px;color:#aaa49a;margin-left:auto}
+
+/* hero */
+.hero{padding:56px 56px 64px;min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center}
+.kick{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-bottom:22px}
+.kick b{color:var(--or);font-weight:600}
+h1{font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(64px,10.6vw,176px);line-height:.84;letter-spacing:-.025em}
+h1 .o{color:var(--or)}
+h1 .row{display:block;overflow:hidden}
+h1 .row span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .row:nth-child(2) span{animation-delay:.08s}h1 .row:nth-child(3) span{animation-delay:.16s}
+@keyframes up{to{transform:none}}
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.sub{font-size:20px;line-height:1.45;max-width:520px;color:var(--soft)}
+.sub strong{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
+.u{font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}
+.u:hover{color:var(--or);border-color:var(--or)}
+.note{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line)}
+.stats div{padding:14px 14px 0 0}
+.stats .v{font-weight:900;font-stretch:66%;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.02em}
+.stats div:first-child .v{color:var(--or)}
+.stats .l{font-size:13.5px;color:var(--soft);line-height:1.35;margin-top:6px}
+
+/* generic section */
+.sec{padding:80px 56px}
+h2{font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(40px,5.4vw,84px);line-height:.9;letter-spacing:-.015em;max-width:15ch}
+h2 .o{color:var(--or)}
+.intro{font-size:19px;color:var(--soft);max-width:600px;margin-top:20px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);margin-top:50px}
+.q{padding:30px 28px 30px 0;display:flex;flex-direction:column}
+.q+.q{padding-left:28px;border-left:2px solid var(--line)}
+.q .mk{font-weight:900;font-size:90px;line-height:.6;color:var(--or);height:44px}
+.q blockquote{font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.005em}
+.q .by{margin-top:auto;padding-top:22px;font-size:14px;color:var(--soft)}
+.q .by b{display:block;color:var(--ink)}
+.q img{height:20px;width:auto;margin-top:14px;align-self:flex-start;filter:grayscale(1) contrast(1.4)}
+.q a{font-weight:700;font-size:14px;margin-top:12px;text-decoration:none;color:var(--or)}
+.q a:hover{text-decoration:underline}
+.ticker{border-top:2px solid var(--line);border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;margin-top:10px}
+.ticker div{display:inline-block;animation:tick 28s linear infinite;font-weight:800;font-stretch:80%;font-size:22px;text-transform:uppercase}
+.ticker span{margin:0 22px}
+.ticker i{font-style:normal;color:var(--or)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* services */
+.svc{margin-top:50px;border-top:2px solid var(--line)}
+.sv{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:baseline;padding:26px 0;border-bottom:2px solid var(--line);transition:background .25s,padding .25s}
+.sv:hover{background:var(--or2);padding-left:14px}
+.sv .i{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.sv h3{font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:clamp(30px,3.4vw,48px);line-height:.95}
+.sv p{color:var(--soft);font-size:17px}
+.sv.core{background:var(--ink);color:var(--bg);padding-left:18px;padding-right:18px}
+.sv.core p{color:#c9c4b9}
+.sv.core .i{color:var(--or)}
+.sv.core h3 small{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;font-stretch:100%;background:var(--or);color:#fff;padding:3px 8px;border-radius:99px;vertical-align:middle;margin-left:10px;letter-spacing:.06em}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:50px;border-top:2px solid var(--line)}
+.st{padding:26px 26px 0 0}
+.st+.st{padding-left:26px;border-left:2px solid var(--line)}
+.st .n{font-weight:900;font-stretch:62%;font-size:110px;line-height:.85;color:var(--or)}
+.st h3{font-weight:800;font-size:23px;margin:12px 0 6px}
+.st p{color:var(--soft)}
+
+/* evidence */
+.term{margin-top:44px;background:var(--ink);color:#e9e6df;border-radius:14px;padding:26px 28px;font-family:var(--mono);font-size:13.5px;line-height:1.8}
+.term .top{display:flex;justify-content:space-between;color:#8d897f;font-size:12px;margin-bottom:14px}
+.term .top b{color:var(--or);font-weight:600}
+#tq{white-space:pre-wrap;color:#cfc9bd;min-height:7.2em}
+#tq .kw{color:var(--or);font-weight:600}#tq .cm{color:#77736a}
+.caret{display:inline-block;width:.55em;height:1.1em;background:var(--or);vertical-align:-.2em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+#to{display:none;margin-top:12px}#to.show{display:block}
+.tr{display:grid;grid-template-columns:150px 90px 70px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #2a2a2a;opacity:0;transition:opacity .4s}
+.tr.in{opacity:1}.tr.hd{color:#8d897f;font-size:11.5px}.tr.hot{color:var(--or);font-weight:600}
+.tr .bar{align-self:center;height:10px;background:#262626;border-radius:99px;overflow:hidden}
+.tr .bar i{display:block;height:100%;width:0;background:#e9e6df;border-radius:99px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.tr.hot .bar i{background:var(--or)}
+.tr.in .bar i{width:var(--w)}
+.tf{margin-top:14px;color:#8d897f;font-size:12px}.tf em{font-style:normal;color:var(--or)}
+.evl{margin-top:22px;font-size:17px;color:var(--soft)}
+.evl a{color:var(--ink);font-weight:700}
+
+/* reads */
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:46px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.reads a{padding:22px 20px 24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:background .2s}
+.reads a+a{border-left:2px solid var(--line)}
+.reads a:hover{background:var(--ink);color:var(--bg)}
+.reads .ty{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--or)}
+.reads b{font-weight:800;font-size:19px;line-height:1.2}
+.reads small{font-size:14.5px;opacity:.75}
+
+/* engage */
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px}
+.eg{border:2px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;background:var(--card)}
+.eg.feat{background:var(--or);color:#fff;border-color:var(--or)}
+.eg .t{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.eg h3{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:34px;line-height:.95;margin:12px 0 12px}
+.eg p{font-size:16px;opacity:.85}
+.eg ul{list-style:none;margin:16px 0 22px;font-weight:600;font-size:15px}
+.eg li{padding:6px 0;border-top:1px solid currentColor;border-color:rgba(17,17,17,.15)}
+.eg.feat li{border-color:rgba(255,255,255,.35)}
+.eg a{margin-top:auto;font-weight:800;text-decoration:none;border-bottom:2px solid currentColor;align-self:flex-start}
+
+/* beyond */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:44px}
+.cols h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--or);padding-bottom:10px;border-bottom:2px solid var(--line)}
+.cols ul{list-style:none}
+.cols li{padding:13px 0;border-bottom:1px solid var(--hair);color:var(--soft);font-size:15.5px}
+.cols strong{display:block;color:var(--ink);font-weight:800;font-size:17px}
+.sm{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px}
+.more{display:inline-block;margin-top:30px}
+
+/* faq */
+.faq{margin-top:40px;border-top:2px solid var(--line);max-width:900px}
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 50px 20px 0;font-weight:800;font-size:21px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) center/3px 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:linear-gradient(var(--or),var(--or)) center/100% 3px no-repeat,linear-gradient(var(--or),var(--or)) center/3px 100% no-repeat}
+summary:hover{color:var(--or)}
+details p{padding:0 0 22px;color:var(--soft);max-width:720px}
+details a{color:var(--ink);font-weight:700}
+
+/* me */
+.me{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:34px 0}
+.me img{width:200px;height:200px;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.1)}
+.me h3{font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:52px;line-height:.9}
+.me p{color:var(--soft);font-size:18px;max-width:560px;margin:12px 0 18px}
+.me .ls{display:flex;gap:22px;flex-wrap:wrap}
+
+/* final */
+.won{background:var(--or);color:#fff;padding:100px 56px 110px}
+.won .kick{color:rgba(255,255,255,.8)}
+.won h2{font-size:clamp(56px,9vw,150px);max-width:none}
+.won p{font-size:20px;max-width:560px;margin:22px 0 32px;opacity:.92}
+.won .btn{background:var(--ink)}
+.won .btn:hover{background:#fff;color:var(--ink)!important}
+.won .alt{margin-top:22px;font-size:15px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:22px 56px;border-top:2px solid var(--line);font-size:14px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--or)}
+
+/* mobile progress */
+.mbar{display:none}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .rail{display:none}
+  .mbar{display:flex;position:sticky;top:62px;z-index:25;background:var(--bg);border-bottom:2px solid var(--line);height:34px;align-items:center;gap:4px;padding:0 16px}
+  .mbar i{height:10px;flex:1;border:2px solid var(--ink);transition:background .3s;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+  .mbar i.on{background:var(--or);border-color:var(--or)}
+  .mbar i.done{background:var(--ink)}
+  .mbar span{font-family:var(--mono);font-size:11px;margin-left:10px;white-space:nowrap;min-width:92px;text-align:right}
+  html{scroll-padding-top:100px}
+}
+@media (max-width:900px){
+  .hgrid{grid-template-columns:1fr}
+  .quotes,.steps,.eng{grid-template-columns:1fr}
+  .q+.q,.st+.st{padding-left:0;border-left:0;border-top:2px solid var(--line)}
+  .reads{grid-template-columns:1fr 1fr}
+  .reads a:nth-child(3){border-left:0}
+  .reads a:nth-child(n+3){border-top:2px solid var(--line)}
+  .cols{grid-template-columns:1fr;gap:26px}
+  .sv{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav{padding:0 16px}
+  .nav nav a:not(.btn){display:none}
+  .pad,.sec,.hero,.won{padding-left:18px;padding-right:18px}
+  .band{padding:14px 18px}
+  .band .s{display:none}
+  .hero{padding-top:34px;padding-bottom:44px;min-height:auto}
+  h1{font-size:clamp(54px,17vw,90px)}
+  .sub{font-size:18px}
+  .stats .v{font-size:40px}
+  .stats .l{font-size:12.5px}
+  .sec{padding:60px 18px}
+  .reads{grid-template-columns:1fr}
+  .reads a+a{border-left:0;border-top:2px solid var(--line)}
+  .term{padding:18px 14px;font-size:11px}
+  .tr{grid-template-columns:90px 48px 34px 1fr;gap:6px}
+  .me{grid-template-columns:1fr;gap:20px}
+  .me img{width:120px;height:120px}
+  .me h3{font-size:40px}
+  footer{padding:22px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .row span{transform:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js"</script>
+
+<header class="nav">
+  <a class="logo" href="/">EA<span>.</span></a>
+  <nav>
+    <a href="#interest">Services</a>
+    <a href="/resources">Resources</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a class="btn" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a Call</a>
+  </nav>
+</header>
+<div class="mbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span id="mlabel">01 Awareness</span></div>
+
+<div class="layout">
+  <aside class="rail" aria-hidden="true">
+    <div class="lbl">Your funnel position</div>
+    <svg class="fsvg" id="fsvg" viewBox="0 0 196 520" preserveAspectRatio="xMidYMid meet">
+      <path class="seg" d="M0 0 H196 L184 100 H12 Z"/>
+      <path class="seg" d="M12 104 H184 L172 204 H24 Z"/>
+      <path class="seg" d="M24 208 H172 L160 308 H36 Z"/>
+      <path class="seg" d="M36 312 H160 L148 412 H48 Z"/>
+      <path class="seg" d="M48 416 H148 L136 516 H60 Z"/>
+      <text x="98" y="56" text-anchor="middle">Awareness</text>
+      <text x="98" y="160" text-anchor="middle">Interest</text>
+      <text x="98" y="264" text-anchor="middle">Consideration</text>
+      <text x="98" y="368" text-anchor="middle">Evaluation</text>
+      <text x="98" y="472" text-anchor="middle">Won</text>
+      <circle class="you" id="you" cx="98" cy="10" r="7"/>
+    </svg>
+    <div class="here">You are here: <b id="here">Awareness</b></div>
+    <div class="pct" id="pct">Stage 1 of 5</div>
+  </aside>
+
+  <main class="main">
+    <!-- 01 AWARENESS -->
+    <section class="stage" data-stage="Awareness" id="top">
+      <div class="hero">
+        <div class="kick">EA Analytics &middot; <b>for B2B startups, seed to Series B</b></div>
+        <h1><span class="row"><span>RevOps &amp;</span></span><span class="row"><span>analytics for</span></span><span class="row"><span class="o">GTM teams.</span></span></h1>
+        <div class="hgrid">
+          <div>
+            <p class="sub">Lead scoring, pipeline attribution, forecasts and a CRM your team trusts. <strong>Built from the data you already have.</strong></p>
+            <div class="ctas">
+              <a class="btn or lg" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free data audit call &rarr;</a>
+              <a class="u" href="#consideration">See the work</a>
+            </div>
+            <p class="note">30 minutes &middot; no commitment</p>
+          </div>
+          <div class="stats" role="group" aria-label="Results from client work">
+            <div><div class="v">3.8x</div><div class="l">best-segment conversion vs average</div></div>
+            <div><div class="v">4,273</div><div class="l">leads analyzed in one engagement</div></div>
+            <div><div class="v">&plusmn;1</div><div class="l">wins off on a full-year forecast</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 INTEREST -->
+    <section class="stage" data-stage="Interest" id="interest">
+      <div class="band"><span class="n">02</span><span class="t">Interest</span><span class="s">who I work with &middot; what I do</span></div>
+      <div class="sec">
+        <h2 class="rv">Teams that <span class="o">stopped guessing</span></h2>
+        <div class="quotes">
+          <div class="q rv">
+            <div class="mk">&ldquo;</div>
+            <blockquote>I don't dig into lead details anymore. I go straight to the score.</blockquote>
+            <div class="by"><b>Omer Rabinowitz</b>Co-Founder &amp; Chief Growth Officer</div>
+            <img src="/assets/logo-faddom-full.svg" alt="Faddom" width="82" height="28">
+            <a href="/case-studies/faddom">Read the case &rarr;</a>
+          </div>
+          <div class="q rv">
+            <div class="mk">&ldquo;</div>
+            <blockquote>Elisha plugs into our data and gets to answers fast. Questions we'd been circling for weeks come back as clear, decision-ready analysis.</blockquote>
+            <div class="by"><b>Yael Weinreich</b>Director of Business Operations</div>
+            <img src="/assets/logo-formsort.svg" alt="Formsort" width="156" height="28">
+          </div>
+          <div class="q rv">
+            <div class="mk">&ldquo;</div>
+            <blockquote>We come to Elisha with business and product questions and leave with answers and next steps. He turns our data into a real asset.</blockquote>
+            <div class="by"><b>Aliocha Blaise</b>Co-Founder</div>
+            <img src="/assets/logo-courtmaster.svg?v=2" alt="Courtmaster" width="208" height="28">
+          </div>
+        </div>
+      </div>
+      <div class="ticker" aria-label="Works with Salesforce, HubSpot, Looker, Tableau, Snowflake, Databricks, Google Analytics and Python"><div aria-hidden="true"><span><i>Works with your stack</i></span><span>Salesforce</span><span>HubSpot</span><span>Looker</span><span>Tableau</span><span>Snowflake</span><span>Databricks</span><span>Google Analytics</span><span>Python</span><span><i>Works with your stack</i></span><span>Salesforce</span><span>HubSpot</span><span>Looker</span><span>Tableau</span><span>Snowflake</span><span>Databricks</span><span>Google Analytics</span><span>Python</span></div></div>
+      <div class="sec">
+        <h2 class="rv">Your GTM team has the data. I turn it into <span class="o">growth decisions.</span></h2>
+        <div class="svc">
+          <div class="sv core rv"><span class="i">01</span><h3>RevOps<small>CORE</small></h3><p>The foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts.</p></div>
+          <div class="sv rv"><span class="i">02</span><h3>Lead scoring</h3><p>Know which leads to prioritize. I build scoring models from your own conversion data.</p></div>
+          <div class="sv rv"><span class="i">03</span><h3>Pipeline attribution</h3><p>See which marketing activities drive pipeline and revenue.</p></div>
+          <div class="sv rv"><span class="i">04</span><h3>Marketing ROI</h3><p>Know where every dollar goes and which channels deserve more investment.</p></div>
+          <div class="sv rv"><span class="i">05</span><h3>Forecasting</h3><p>A full-year forecast you can defend to the board, built from your pipeline history.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CONSIDERATION -->
+    <section class="stage" data-stage="Consideration" id="consideration">
+      <div class="band"><span class="n">03</span><span class="t">Consideration</span><span class="s">how it works &middot; the work itself</span></div>
+      <div class="sec">
+        <h2 class="rv">From messy data to <span class="o">clear decisions.</span></h2>
+        <p class="intro rv">Three steps. First insights delivered within weeks.</p>
+        <div class="steps">
+          <div class="st rv"><div class="n">1</div><h3>Data audit</h3><p>I dive into your CRM and marketing data. Map what you have, identify gaps and find quick wins.</p></div>
+          <div class="st rv"><div class="n">2</div><h3>Analysis &amp; insights</h3><p>I find what's working and why. Build scoring models, map attribution and surface patterns your team is missing.</p></div>
+          <div class="st rv"><div class="n">3</div><h3>Revenue decisions</h3><p>Clear recommendations on where to focus, what to cut and how to grow.</p></div>
+        </div>
+      </div>
+      <div class="sec" style="padding-top:20px">
+        <h2 class="rv">This is what the work looks like</h2>
+        <p class="intro rv">A replay of client work. Two years of inbound leads, scored against closed-won history.</p>
+        <div class="term rv" id="term">
+          <div class="top"><span>faddom_leads.sql</span><b>&#9679; live replay</b></div>
+          <div id="tq"></div>
+          <div id="to">
+            <div class="tr hd"><span>tier</span><span>leads</span><span>wins</span><span>conversion</span></div>
+            <div class="tr hot" style="--w:100%"><span>Prime ICP</span><span>458</span><span>23</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:41%"><span>Strong ICP</span><span>1,452</span><span>30</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:5%"><span>ACP</span><span>1,698</span><span>4</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:0.5%"><span>Out of scope</span><span>665</span><span>0</span><span class="bar"><i></i></span></div>
+            <div class="tf">4 rows &middot; 4,273 leads &middot; top tier converts at <em>3.8x the average</em></div>
+          </div>
+        </div>
+        <p class="evl rv">Faddom's sales team now works the score instead of the queue. <a href="/case-studies/faddom">Read the case</a> &middot; <a href="/report/">See the full report</a></p>
+        <div class="reads rv">
+          <a href="/resources/finding-your-icp"><span class="ty">Guide</span><b>How to find your ICP using your own data</b><small>A 5-step process for defining your ideal customer profile from CRM data.</small></a>
+          <a href="/resources#lead-magnet"><span class="ty">Framework</span><b>The ICP lead scoring framework</b><small>A 6-dimension scoring system that tells your team which leads deserve attention.</small></a>
+          <a href="/resources/lead-quality-measurement"><span class="ty">Framework</span><b>How to measure lead quality</b><small>Turn raw lead volume into a quality score your team can act on.</small></a>
+          <a href="/funnel-score"><span class="ty">Interactive</span><b>Score your funnel in two minutes</b><small>Six questions, instant score, and where an audit would look first.</small></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 EVALUATION -->
+    <section class="stage" data-stage="Evaluation" id="evaluation">
+      <div class="band"><span class="n">04</span><span class="t">Evaluation</span><span class="s">ways to start &middot; questions</span></div>
+      <div class="sec">
+        <h2 class="rv">Start small. Keep going <span class="o">only if it pays off.</span></h2>
+        <p class="intro rv">Three ways in. Most teams start with the free call and decide from there.</p>
+        <div class="eng">
+          <div class="eg rv"><div class="t">Free &middot; 30 minutes</div><h3>Data audit call</h3><p>We look at your CRM and marketing data together. You leave knowing where the quick wins are, whether or not we work together.</p><ul><li>Come with your questions</li><li>Talk to me directly</li></ul><a href="#consideration">How it works</a></div>
+          <div class="eg feat rv"><div class="t">Fixed fee &middot; 21 days</div><h3>The Report pilot</h3><p>A focused pilot on the CRM you already have. The leads worth calling, the channels worth funding, and a forecast you can defend to the board.</p><ul><li>First findings in 2 weeks</li><li>No ongoing commitment</li></ul><a href="/report/">See what you get</a></div>
+          <div class="eg rv"><div class="t">Monthly &middot; flexible</div><h3>Ongoing analytics partner</h3><p>I join your Slack and work alongside your team like an in-house analyst. Scoring, attribution, forecasts and the next question.</p><ul><li>Senior output, less than a full-time hire</li><li>Start and stop based on need</li></ul><a href="/contact">Talk about scope</a></div>
+        </div>
+      </div>
+      <div class="sec" style="padding-top:20px">
+        <h2 class="rv">Need more than data? <span class="o">I'll do it, or bring the right person.</span></h2>
+        <p class="intro rv">Data and RevOps is my core work. Around it, I take on a few hands-on projects myself, and I work with specialists I trust and can introduce you to. For startups, small businesses and nonprofits alike.</p>
+        <div class="cols rv">
+          <div><h3>Projects I take on</h3><ul>
+            <li><strong>LinkedIn growth for companies</strong>I run your founder profile and company page: strategy, ICP, content angles, regular posting and growing the right network, with analytics throughout.</li>
+            <li><strong>CRM setup and cleanup</strong>HubSpot or Salesforce set up so the data is usable from day one.</li>
+            <li><strong>GTM engineering and automations</strong>Lead routing, enrichment and the workflows that connect your forms, CRM and Slack.</li>
+            <li><strong>AI assistants and bots</strong>Simple bots that answer customers, qualify leads or handle internal questions.</li>
+            <li><strong>BizOps</strong>Operational reporting, planning and process as the team grows.</li></ul></div>
+          <div><h3>Specialists I work with</h3><ul>
+            <li><strong>Fractional CFO</strong>Financial models, fundraising prep, cash planning and board reporting.</li>
+            <li><strong>Fractional CMO</strong>Positioning, demand generation and marketing leadership.</li>
+            <li><strong>Developers and product people</strong>Internal tools, integrations and product features.</li>
+            <li><strong>Designers</strong>Brand, web and product design.</li></ul>
+            <p class="sm">I only introduce people I've worked with directly.</p></div>
+        </div>
+        <a class="u more" href="/contact">Tell me what you need &rarr;</a>
+      </div>
+      <div class="sec" style="padding-top:20px">
+        <h2 class="rv">Questions I hear often</h2>
+        <div class="faq rv">
+          <details><summary>Is this RevOps or analytics?</summary><p>Both. RevOps is the foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts. The analytics sits on top and tells you where to focus next.</p></details>
+          <details><summary>We don't think we have enough data.</summary><p>If you have a CRM and 6+ months of marketing data, you have enough. A quick discovery call will tell us where you stand.</p></details>
+          <details><summary>How is this different from a BI tool like Looker?</summary><p>Looker and Tableau show you what happened. I tell you what to do about it.</p></details>
+          <details><summary>What tools do you work with?</summary><p>Whatever you use. Salesforce, HubSpot, Google Analytics, spreadsheets. I work with your existing stack.</p></details>
+          <details><summary>We're not sure analytics would pay off for us.</summary><p>That's what the first call is for. In 30 minutes we look at your CRM and marketing data together, and I tell you where the value is and how big it could be.</p></details>
+          <details><summary>Who would we be working with?</summary><p>Me, directly. The best way to get a feel for how I think is my <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>. I post the way I work.</p></details>
+          <details><summary>We're planning to hire someone eventually.</summary><p>I build the foundation: clean data, scoring models, dashboards. So your future hire hits the ground running.</p></details>
+        </div>
+        <div class="me rv" style="margin-top:70px">
+          <picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="200" height="200" loading="lazy"></picture>
+          <div><h3>Hi, I'm Elisha.</h3><p>Seven years in data, ex-Riskified, MBA. I post what I learn from GTM data on LinkedIn: the useful, the surprising, and the occasional football chart.</p>
+          <div class="ls"><a class="u" href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="u" href="/about">More about me</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 WON -->
+    <section class="stage won" data-stage="Won" id="won">
+      <div class="kick">Stage 05 &middot; closed-won</div>
+      <h2 class="rv">Let's talk about your GTM data.</h2>
+      <p>30-minute call. I'll look at your data and tell you where the opportunities are.</p>
+      <a class="btn lg" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free data audit call &rarr;</a>
+      <p class="alt">Or reach out: <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 EA Analytics</span>
+      <nav><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></nav>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // funnel position
+  var stages=[].slice.call(document.querySelectorAll('.stage'));
+  var segs=document.querySelectorAll('#fsvg .seg'), labels=document.querySelectorAll('#fsvg text');
+  var mb=document.querySelectorAll('.mbar i'), ml=document.getElementById('mlabel');
+  var you=document.getElementById('you'), here=document.getElementById('here'), pct=document.getElementById('pct');
+  var last=-1;
+  function upd(){
+    var mid=scrollY+innerHeight*0.45, cur=0;
+    stages.forEach(function(s,i){if(s.offsetTop<=mid)cur=i});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=stages.length-1;
+    // dot position inside the current segment
+    var s=stages[cur], top=s.offsetTop, h=s.offsetHeight||1;
+    var f=Math.min(1,Math.max(0,(mid-top)/h));
+    if(cur===stages.length-1)f=.5;
+    you.setAttribute('cy',(cur*104+12+f*76).toFixed(1));
+    if(cur===last)return; last=cur;
+    for(var i=0;i<segs.length;i++){
+      segs[i].classList.toggle('on',i===cur);segs[i].classList.toggle('done',i<cur);
+      labels[i].classList.toggle('on',i===cur);labels[i].classList.toggle('done',i<cur);
+      if(mb[i]){mb[i].classList.toggle('on',i===cur);mb[i].classList.toggle('done',i<cur);}
+    }
+    var name=s.getAttribute('data-stage');
+    here.textContent=name; pct.textContent='Stage '+(cur+1)+' of 5';
+    ml.textContent='0'+(cur+1)+' '+name;
+  }
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+
+  // SQL replay
+  var TQ=[['SELECT','kw'],[' tier, COUNT(*) AS leads, SUM(won) AS wins,\n       '],['ROUND','kw'],['(100.0 * SUM(won) / COUNT(*), 2) AS conversion\n'],['FROM','kw'],[' leads_scored  '],['-- 2 years of inbound\n','cm'],['GROUP BY','kw'],[' tier '],['ORDER BY','kw'],[' conversion DESC;']];
+  var tq=document.getElementById('tq'),to=document.getElementById('to');
+  function rows(){to.classList.add('show');to.querySelectorAll('.tr').forEach(function(r,i){setTimeout(function(){r.classList.add('in')},reduced?0:150*i)})}
+  if(reduced){tq.innerHTML=TQ.map(function(s){return s[1]?'<span class="'+s[1]+'">'+s[0]+'</span>':s[0]}).join('');rows();return;}
+  var t=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;t.disconnect();
+    var c=document.createElement('span');c.className='caret';tq.appendChild(c);var si=0,ci=0,n;
+    (function tick(){if(si>=TQ.length){c.remove();setTimeout(rows,250);return;}var s=TQ[si];
+      if(ci===0){n=s[1]?document.createElement('span'):document.createTextNode('');if(s[1])n.className=s[1];tq.insertBefore(n,c);}
+      n.textContent+=s[0][ci++];if(ci>=s[0].length){si++;ci=0;}setTimeout(tick,16);})();
+  },{threshold:.5});t.observe(document.getElementById('term'));
+})();
+</script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

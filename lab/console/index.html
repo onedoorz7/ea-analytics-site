@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){try{var t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EA Analytics | RevOps &amp; GTM Analytics for B2B Startups</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Design preview: the home page as a SQL console.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a; --panel:#10162a; --panel2:#141b33; --line:rgba(255,255,255,.07);
+  --ink:#e6e8ee; --dim:#9aa1b5; --mute:#5d6582;
+  --kw:#e9bf63; --str:#86d8c4; --num:#f29e7a; --fn:#9fb6ff; --pykw:#c792ea;
+  --deep:#070a13; --out:#0d1324; --onkw:#16120a; --barbg:rgba(9,12,22,.92); --bar2:#3a4466;
+  --fg:255,255,255; --kwrgb:233,191,99; --strrgb:134,216,196; --logo:brightness(0) invert(1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f3f4f7; --panel:#ffffff; --panel2:#f6f7fa; --line:rgba(20,24,35,.09);
+  --ink:#151a26; --dim:#4c5467; --mute:#868d9e;
+  --kw:#2459d6; --str:#0e8a6d; --num:#e0662b; --fn:#6b46e0; --pykw:#8a3fb0;
+  --deep:#ffffff; --out:#ffffff; --onkw:#ffffff; --barbg:rgba(255,255,255,.94); --bar2:#c3cbe0;
+  --fg:20,24,35; --kwrgb:36,89,214; --strrgb:14,138,109; --logo:brightness(0);
+  --mono:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+.run,.btn.pri{color:var(--onkw)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+main.ed,footer{transition:opacity .16s ease}
+html.vswitch main.ed,html.vswitch footer{opacity:0}
+.mode{display:flex;align-items:center;margin:9px 0;padding:3px;border:1px solid rgba(var(--fg),.14);border-radius:8px;gap:2px}
+.mode button{font:500 12px var(--mono);color:var(--dim);background:transparent;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.mode button span{opacity:.8;margin-right:3px}
+.mode button[aria-pressed="true"]{background:var(--kw);color:var(--onkw)}
+.mode button:hover:not([aria-pressed="true"]){color:var(--ink)}
+.fk::before{display:none}
+.dash-only{display:none}
+.crumbs{font:500 13px var(--sans);color:var(--mute);margin-bottom:10px}
+.crumbs span{color:var(--str)}
+/* ===== DASHBOARD VIEW (light) ===== */
+[data-theme="light"] .dash-only{display:block}
+[data-theme="light"] .sbar .dash-only{display:inline}
+[data-theme="light"] .code-only{display:none}
+[data-theme="light"] .gut,[data-theme="light"] .hq,[data-theme="light"] .status,[data-theme="light"] .small,[data-theme="light"] .nb-in,[data-theme="light"] .vz-code,[data-theme="light"] #tq,[data-theme="light"] .term-top,[data-theme="light"] .nb-out .lab,[data-theme="light"] .vz-out .lab,[data-theme="light"] .sc-out .lab,[data-theme="light"] .au-out .lab,[data-theme="light"] .rec .idx,[data-theme="light"] .final .caret,[data-theme="light"] .sc-note,[data-theme="light"] .vz .cap{display:none}
+[data-theme="light"] .cell{grid-template-columns:1fr;padding-top:56px}
+[data-theme="light"] .hero{min-height:auto;padding-top:40px}
+[data-theme="light"] .js .hres,[data-theme="light"] .hres{opacity:1;transform:none}
+[data-theme="light"] h1{letter-spacing:-.035em;font-weight:800;max-width:none}
+[data-theme="light"] h2.h{letter-spacing:-.025em}
+[data-theme="light"] .prompt{font-size:0;line-height:1;margin-bottom:14px}
+[data-theme="light"] .prompt *{display:none}
+[data-theme="light"] .prompt::before{content:attr(data-dash);display:inline-block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-left:12px;border-left:3px solid var(--kw)}
+[data-theme="light"] .out{margin-top:0}
+[data-theme="light"] .rec,[data-theme="light"] .eg,[data-theme="light"] .plan,[data-theme="light"] .term,[data-theme="light"] .sh,[data-theme="light"] .nb,[data-theme="light"] .sc,[data-theme="light"] .vz,[data-theme="light"] .au,[data-theme="light"] .who,[data-theme="light"] .kpis,[data-theme="light"] .ls,[data-theme="light"] .tbl{box-shadow:0 1px 2px rgba(20,24,35,.05),0 6px 20px -8px rgba(20,24,35,.10);border-color:rgba(20,24,35,.07)}
+[data-theme="light"] .tbl{background:var(--panel);border-radius:10px;overflow:hidden}
+[data-theme="light"] .tbl td:first-child{text-transform:capitalize}
+[data-theme="light"] .kpis{gap:14px;border:0;overflow:visible;box-shadow:none}
+[data-theme="light"] .kpis>div{border:1px solid rgba(20,24,35,.07);border-radius:10px;box-shadow:0 1px 2px rgba(20,24,35,.05),0 6px 20px -8px rgba(20,24,35,.10)}
+[data-theme="light"] .kpis .k{text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+[data-theme="light"] .kpis>div:first-child .v{color:var(--kw)}
+[data-theme="light"] .kpis .v{color:var(--ink)}
+[data-theme="light"] #to{display:block;margin-top:0}
+[data-theme="light"] .term-b{padding-top:14px}
+[data-theme="light"] .tr{opacity:1;transform:none}
+[data-theme="light"] .tr .bar i{width:var(--w)}
+[data-theme="light"] .tr.hd{text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+[data-theme="light"] .plot{opacity:1}
+[data-theme="light"] .pl .tk i{width:var(--w)}
+[data-theme="light"] .pl .tk em{opacity:1}
+[data-theme="light"] .plot h4{font-weight:600;color:var(--ink);font-size:14px}
+[data-theme="light"] .sh-log .me::before{content:"Q: "}
+[data-theme="light"] .sh-in label{font-size:0}
+[data-theme="light"] .sh-in label::before{content:"⌕";font-size:18px}
+[data-theme="light"] .sh-in{border-top:1px solid var(--line);padding-top:14px}
+[data-theme="light"] .plan .n2,[data-theme="light"] .plan .n3{padding-left:0}
+[data-theme="light"] .plan .arrow{color:var(--onkw);background:var(--kw);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:11px}
+/* code with inputs becomes a filter panel */
+[data-theme="light"] .sc-code,[data-theme="light"] .au-code{font-size:0;line-height:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start;white-space:normal}
+[data-theme="light"] .sc-code::before,[data-theme="light"] .au-code::before{content:"Filters";grid-column:1/-1;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+[data-theme="light"] .au-code::before{content:"Your funnel"}
+[data-theme="light"] .sc-code>span:not(.fk),[data-theme="light"] .au-code>span:not(.fk){display:none}
+[data-theme="light"] .fk{display:flex;flex-direction:column;gap:6px;font-size:14px}
+[data-theme="light"] .fk::before{content:attr(data-k);display:block;font:500 12.5px var(--sans);color:var(--dim)}
+[data-theme="light"] .fk select,[data-theme="light"] .fk input{font:500 15px var(--sans);color:var(--ink);background:var(--panel2);border:1px solid rgba(20,24,35,.14);border-radius:7px;padding:9px 12px;width:100%;text-align:left}
+[data-theme="light"] .fk select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+[data-theme="light"] .score b{font-weight:800}
+[data-theme="light"] .why li b{font-weight:700}
+[data-theme="light"] .sbar{background:#fff}
+[data-theme="light"] .nb-out{grid-template-columns:1fr}
+[data-theme="light"] .plot{padding-left:26px}
+[data-theme="light"] .stack .cm{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+[data-theme="light"] .tabs a{font-size:0}
+[data-theme="light"] .tabs a::before{content:attr(data-d);font:500 13.5px var(--sans)}
+[data-theme="light"] .tabs a.on{box-shadow:inset 0 -2px 0 var(--kw);background:transparent}
+[data-theme="light"] .tabs a{border-right:0}
+@media (max-width:640px){[data-theme="light"] .sc-code,[data-theme="light"] .au-code{grid-template-columns:1fr}[data-theme="light"] .cell{padding-top:44px}.mode button{padding:6px 8px}.mode button span{display:none}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-variant-ligatures:none;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.kw{color:var(--kw)}.str{color:var(--str)}.num{color:var(--num)}.cm{color:var(--mute)}.fn{color:var(--fn)}
+.mono{font-family:var(--mono)}
+
+/* ---------- top bar: editor tabs ---------- */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:stretch;justify-content:space-between;height:52px;background:var(--barbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 20px;font-family:var(--mono);font-weight:800;font-size:15px;text-decoration:none;border-right:1px solid var(--line)}
+.brand i{width:9px;height:9px;border-radius:2px;background:var(--kw);display:inline-block}
+.tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{display:flex;align-items:center;padding:0 18px;font-family:var(--mono);font-size:12.5px;color:var(--dim);text-decoration:none;border-right:1px solid var(--line);white-space:nowrap;transition:color .2s,background .2s}
+.tabs a:hover,.tabs a.on{color:var(--ink);background:var(--panel)}
+.tabs a.on{box-shadow:inset 0 -2px 0 var(--kw)}
+.run{display:flex;align-items:center;gap:8px;margin:9px 14px;padding:0 16px;border-radius:6px;background:var(--kw);color:var(--onkw);font-family:var(--mono);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;transition:filter .2s}
+.run:hover{filter:brightness(1.08)}
+.run svg{width:10px;height:10px}
+
+/* ---------- layout: editor with gutter ---------- */
+.ed{max-width:1180px;margin:0 auto;padding:0 28px}
+.cell{position:relative;display:grid;grid-template-columns:64px 1fr;gap:0 24px;padding:88px 0 0}
+.gut{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right;padding-top:4px;user-select:none}
+.gut b{display:block;color:var(--kw);font-weight:500}
+.prompt{font-family:var(--mono);font-size:15px;line-height:1.75;color:var(--dim);white-space:pre-wrap;word-break:break-word}
+.out{margin-top:26px}
+h2.h{font-family:var(--mono);font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
+.lead{color:var(--dim);max-width:640px;font-size:17px}
+
+/* ---------- hero ---------- */
+.hero{padding-top:9vh;min-height:calc(100vh - 52px);display:flex;flex-direction:column;justify-content:center}
+.hero .cell{padding-top:0}
+.hero .gut{font-size:clamp(14px,1.45vw,17px);line-height:1.9;padding-top:0;opacity:.6}
+.hq{font-family:var(--mono);font-size:clamp(14px,1.45vw,17px);line-height:1.9;color:var(--ink);white-space:pre-wrap;min-height:8.4em}
+.caret{display:inline-block;width:.6em;height:1.15em;background:var(--kw);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.js .hres{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.hres.in{opacity:1;transform:none}
+.status{font-family:var(--mono);font-size:12px;color:var(--str);margin:22px 0 18px}
+.status::before{content:"✓ ";}
+h1{font-family:var(--mono);font-weight:800;font-size:clamp(38px,6.6vw,88px);line-height:1.02;letter-spacing:-.045em;max-width:17ch}
+h1 em{font-style:normal;color:var(--kw)}
+.sub{font-size:clamp(16px,1.5vw,19px);color:var(--dim);max-width:560px;margin:22px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:8px;font-family:var(--mono);font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s,filter .2s,background .2s}
+.btn.pri{background:var(--kw);color:var(--onkw)}
+.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.sec{border:1px solid rgba(var(--fg),.18);color:var(--ink)}
+.btn.sec:hover{background:var(--panel2)}
+.small{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:820px}
+.kpis>div{padding:18px 20px;border-right:1px solid var(--line);background:var(--panel)}
+.kpis>div:last-child{border-right:0}
+.kpis .k{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:lowercase}
+.kpis .v{font-family:var(--mono);font-weight:800;font-size:clamp(26px,3vw,36px);color:var(--num);letter-spacing:-.03em;line-height:1.3}
+.kpis .l{font-size:13px;color:var(--dim);line-height:1.4}
+
+/* ---------- testimonials as records ---------- */
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;font-family:var(--mono);font-size:13px;line-height:1.75;display:flex;flex-direction:column}
+.rec .idx{color:var(--mute);font-size:11px;margin-bottom:10px}
+.rec q{display:block;font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--ink);quotes:none;margin:4px 0 14px}
+.rec .meta{color:var(--dim);font-size:12px;margin-top:auto}
+.rec .meta span{color:var(--str)}
+.rec a{color:var(--kw);text-decoration:none;font-size:12px;margin-top:10px}
+.rec a:hover{text-decoration:underline}
+.rec .lp{align-self:flex-start;display:inline-flex;align-items:center;height:40px;padding:0 12px;margin-bottom:14px;background:#fff;border-radius:7px;border:1px solid rgba(20,24,35,.08)}
+.rec .lp img{height:22px;width:auto;display:block}
+
+/* stack line */
+.stack{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:26px;line-height:2}
+.stack .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stack .tl{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);padding:5px 11px 5px 9px;border:1px solid rgba(var(--fg),.12);border-radius:6px;white-space:nowrap;background:var(--panel)}
+.stack .tl svg{width:17px;height:17px;flex:none}
+
+/* ---------- services as table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:11px;text-transform:lowercase;padding:0 14px 10px;border-bottom:1px solid rgba(var(--fg),.14)}
+.tbl td{padding:20px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{color:var(--kw);font-weight:700;white-space:nowrap}
+.tbl td:nth-child(2){font-family:var(--sans);font-size:15.5px;color:var(--ink);max-width:420px}
+.tbl tr{transition:background .2s}
+.tbl tbody tr:hover{background:rgba(var(--fg),.02)}
+.spark{color:var(--str);white-space:pre;font-size:12.5px;line-height:1.5}
+.spark .g{color:var(--kw)}
+.tbl .revops td:first-child::after{content:"core";margin-left:10px;font-size:10px;font-weight:500;color:var(--onkw);background:var(--str);padding:2px 6px;border-radius:4px;vertical-align:2px}
+
+/* ---------- plan ---------- */
+.plan{font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px 28px}
+.plan .node{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 0}
+.plan .node+.node{border-top:1px dashed var(--line)}
+.plan .arrow{color:var(--kw);font-weight:700}
+.plan .t{color:var(--ink);font-weight:700}
+.plan .t small{color:var(--mute);font-weight:400;font-size:12px;margin-left:10px}
+.plan p{grid-column:2;font-family:var(--sans);color:var(--dim);font-size:15px}
+.plan .n2{padding-left:28px}.plan .n3{padding-left:56px}
+
+/* ---------- engagements ---------- */
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eg{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--panel);display:flex;flex-direction:column}
+.eg.hot{border-color:rgba(var(--kwrgb),.5);background:linear-gradient(180deg,rgba(var(--kwrgb),.07),var(--panel) 60%)}
+.eg .tag{font-family:var(--mono);font-size:11.5px;color:var(--str)}
+.eg h3{font-family:var(--mono);font-size:19px;margin:10px 0 10px;letter-spacing:-.01em}
+.eg p{color:var(--dim);font-size:15px}
+.eg ul{list-style:none;font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:16px 0 20px}
+.eg li::before{content:"+ ";color:var(--kw)}
+.eg a{margin-top:auto;font-family:var(--mono);font-size:13px;color:var(--kw);text-decoration:none;font-weight:700}
+.eg a:hover{text-decoration:underline}
+
+/* ---------- evidence terminal ---------- */
+.term{background:var(--deep);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.term-top{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.term-top i{width:9px;height:9px;border-radius:50%;background:var(--bar2);display:inline-block}
+.term-top i:first-child{background:var(--kw)}
+.term-top span{margin-left:8px}
+.term-b{padding:22px 24px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.8}
+#tq{color:var(--fn);white-space:pre-wrap;min-height:7.2em}
+#tq .kw{color:var(--kw)}#tq .cm{color:var(--mute)}
+#to{margin-top:12px;display:none}#to.show{display:block}
+.tr{display:grid;grid-template-columns:150px 90px 70px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.tr.in{opacity:1;transform:none}
+.tr.hd{color:var(--mute);font-size:11px}
+.tr.hot{color:var(--kw);font-weight:700}
+.tr .bar{align-self:center;height:8px;background:rgba(var(--fg),.08);border-radius:4px;overflow:hidden}
+.tr .bar i{display:block;height:100%;width:0;background:var(--kw);border-radius:4px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.tr.in .bar i{width:var(--w)}
+.tf{margin-top:14px;color:var(--mute);font-size:12px}.tf em{font-style:normal;color:var(--kw)}
+.ev-links{margin-top:18px;font-size:15px;color:var(--dim)}
+.ev-links a{color:var(--kw)}
+
+/* ---------- files ---------- */
+.ls{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ls a{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:baseline;padding:16px 20px;text-decoration:none;border-bottom:1px solid var(--line);transition:background .2s}
+.ls a:last-child{border-bottom:0}
+.ls a:hover{background:var(--panel)}
+.ls .ty{font-family:var(--mono);font-size:11.5px;color:var(--str)}
+.ls .nm{font-weight:600;font-size:16px}
+.ls .nm small{display:block;font-weight:400;color:var(--dim);font-size:14px;margin-top:2px}
+.ls .go{font-family:var(--mono);color:var(--kw);font-size:13px}
+
+/* ---------- beyond ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two h3{font-family:var(--mono);font-size:13px;color:var(--str);font-weight:500;margin-bottom:12px}
+.kv{list-style:none}
+.kv li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim)}
+.kv strong{display:block;color:var(--ink);font-family:var(--mono);font-size:14.5px;margin-bottom:2px}
+.note{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:14px}
+.tlink{display:inline-block;margin-top:26px;font-family:var(--mono);font-weight:700;color:var(--kw);text-decoration:none}
+.tlink:hover{text-decoration:underline}
+
+/* ---------- faq ---------- */
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-family:var(--mono);font-size:15.5px;display:flex;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\\?";color:var(--kw);font-weight:700;flex:none}
+details[open] summary::before{content:"=>";color:var(--str)}
+details p{padding:0 0 20px 38px;color:var(--dim);max-width:720px}
+details a{color:var(--kw)}
+
+/* ---------- whoami ---------- */
+.who{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+.who img{width:120px;height:120px;border-radius:10px;object-fit:cover;filter:grayscale(.25) contrast(1.05)}
+.who h3{font-family:var(--mono);font-size:22px;margin-bottom:6px}
+.who p{color:var(--dim);max-width:620px}
+.who .links{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.who .links a{color:var(--kw);text-decoration:none}
+.who .links a:hover{text-decoration:underline}
+
+/* ---------- final ---------- */
+.final{padding:130px 0 120px;text-align:left}
+.final .big{font-family:var(--mono);font-weight:800;font-size:clamp(30px,5vw,64px);letter-spacing:-.04em;line-height:1.08;margin:12px 0 18px}
+.final .big .caret{height:.9em;vertical-align:-.08em}
+.alt{margin-top:22px;font-size:14px;color:var(--dim)}
+.alt a{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 28px;display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+
+/* ---------- interactive shell ---------- */
+.sh{background:var(--deep);border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:14px;line-height:1.7;overflow:hidden}
+.sh-log{padding:18px 22px 6px;max-height:420px;overflow-y:auto;scrollbar-width:thin}
+.sh-log .ln{white-space:pre-wrap;word-break:break-word}
+.sh-log .me{color:var(--ink)}.sh-log .me::before{content:"ea=> ";color:var(--kw)}
+.sh-log .o{color:var(--dim);margin:2px 0 12px}
+.sh-log .o b{color:var(--ink);font-weight:500}
+.sh-log .o a{color:var(--kw)}
+.sh-log .err{color:var(--num)}
+.sh-in{display:flex;align-items:center;gap:8px;padding:10px 22px 16px}
+.sh-in label{color:var(--kw)}
+.sh-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--kw)}
+.sh-in input::placeholder{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.chips span{font-size:11.5px;color:var(--mute);align-self:center;margin-right:2px}
+.chips button{font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid rgba(var(--fg),.16);border-radius:6px;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+.chips button:hover{border-color:var(--kw);color:var(--kw)}
+.mini{width:100%;border-collapse:collapse;margin:4px 0 2px}
+.mini td{padding:3px 14px 3px 0;vertical-align:top}
+.mini td:first-child{color:var(--kw);white-space:nowrap}
+
+/* ---------- notebook cells (python) ---------- */
+.nb{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.nb-in{display:grid;grid-template-columns:70px 1fr;border-bottom:1px solid var(--line)}
+.nb-in .lab,.nb-out .lab{font-family:var(--mono);font-size:12px;padding:18px 0 0 16px}
+.nb-in .lab{color:var(--fn)}.nb-out .lab{color:var(--num)}
+.nb-code{font-family:var(--mono);font-size:13.5px;line-height:1.8;padding:16px 20px 16px 0;white-space:pre-wrap;color:var(--ink);min-height:8.5em}
+.nb-code .kw{color:var(--pykw)}.nb-code .str{color:var(--str)}.nb-code .num{color:var(--num)}.nb-code .cm{color:var(--mute)}.nb-code .fn{color:var(--fn)}
+.nb-out{display:grid;grid-template-columns:70px 1fr;background:var(--out)}
+.plot{padding:22px 26px 22px 0;opacity:0;transition:opacity .5s}
+.plot.on{opacity:1}
+.plot h4{font:500 12.5px var(--mono);color:var(--dim);margin-bottom:34px}
+.pl{position:relative;display:grid;grid-template-columns:110px 1fr;gap:12px 14px;align-items:center}
+.pl .nm{font:12.5px var(--mono);color:var(--dim);text-align:right}
+.pl .nm.g{color:var(--kw)}
+.pl .tk{position:relative;height:26px}
+.pl .tk i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:var(--bar2);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.pl .tk i.g{background:var(--kw)}
+.pl .tk em{position:absolute;top:4px;font:600 12px var(--mono);font-style:normal;color:var(--ink);opacity:0;transition:opacity .4s .9s;white-space:nowrap}
+.plot.on .pl .tk em{opacity:1}
+.avg{position:absolute;top:-8px;bottom:-8px;left:calc(110px + 14px + (100% - 124px) * .25);border-left:2px dashed var(--str);opacity:0;transition:opacity .5s .6s}
+.avg span{position:absolute;top:-22px;left:6px;font:11px var(--mono);color:var(--str);white-space:nowrap}
+.plot.on .avg{opacity:1}
+.axis{display:grid;grid-template-columns:110px 1fr;gap:14px;margin-top:30px;font:11px var(--mono);color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+
+/* ---------- scorer ---------- */
+.sc{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sc-code{font-family:var(--mono);font-size:14px;line-height:2.05;padding:22px 24px;white-space:pre-wrap;border-right:1px solid var(--line)}
+.sc-code .kw{color:var(--pykw)}.sc-code .fn{color:var(--fn)}.sc-code .cm{color:var(--mute)}
+.sc-code select{font:inherit;color:var(--str);background:rgba(var(--strrgb),.08);border:1px dashed rgba(var(--strrgb),.45);border-radius:5px;padding:1px 4px;cursor:pointer;appearance:none;-webkit-appearance:none}
+.sc-code select:hover,.sc-code select:focus{outline:0;border-style:solid;background:rgba(var(--strrgb),.16)}
+.sc-out{padding:22px 24px;background:var(--out);display:flex;flex-direction:column}
+.sc-out .lab{font:12px var(--mono);color:var(--num)}
+.score{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+.score b{font:800 64px/1 var(--mono);letter-spacing:-.04em;color:var(--ink);transition:color .3s}
+.score span{font:12px var(--mono);color:var(--mute)}
+.meter{height:8px;border-radius:4px;background:rgba(var(--fg),.08);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--kw);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1),background .3s}
+.tier{font:700 15px var(--mono);margin:14px 0 14px}
+.tier small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:2px}
+.why{list-style:none;font:12.5px var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.why li{display:grid;grid-template-columns:1fr 44px 70px;gap:8px;align-items:center;padding:3px 0}
+.why li b{font-weight:600;text-align:right}
+.why .p{color:var(--str)}.why .n{color:var(--num)}
+.why .br{height:5px;border-radius:3px;background:currentColor;opacity:.7;transition:width .5s}
+.sc-note{font:11.5px var(--mono);color:var(--mute);margin-top:auto;padding-top:14px}
+
+/* ---------- status bar ---------- */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:15;height:28px;display:flex;align-items:center;gap:22px;padding:0 16px;background:var(--deep);border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--mute)}
+.sbar .ok{color:var(--str)}.sbar .ok::before{content:"● "}
+.sbar #sb-cell{color:var(--dim)}
+.sbar kbd{font:inherit;color:var(--kw);border:1px solid rgba(var(--fg),.14);border-radius:4px;padding:0 5px}
+.sbar .r{margin-left:auto}
+body{padding-bottom:28px}
+
+@media (max-width:900px){
+  .sc{grid-template-columns:1fr}
+  .sc-code{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .sh{font-size:12.5px}.sh-log{padding:14px 14px 4px}.sh-in{padding:8px 14px 14px}.chips{padding:10px 14px 12px}
+  .nb-in,.nb-out{grid-template-columns:1fr}
+  .nb-in .lab,.nb-out .lab{padding:12px 14px 0}
+  .nb-code{padding:8px 14px 14px;font-size:11.5px}
+  .plot{padding:14px}
+  .pl{grid-template-columns:78px 1fr;gap:10px 8px}
+  .pl .nm{font-size:11px}
+  .avg{left:calc(78px + 8px + (100% - 86px) * .25)}
+  .axis{grid-template-columns:78px 1fr;gap:8px}
+  .sc-code{font-size:12.5px;padding:16px 14px;line-height:2.1}
+  .sc-out{padding:16px 14px}
+  .score b{font-size:52px}
+  .sbar{display:none}body{padding-bottom:0}
+  .sh-in input{font-size:16px}
+}
+
+/* ---------- generic viz cell ---------- */
+.vz{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vz-code{font-family:var(--mono);font-size:13.5px;line-height:1.8;padding:16px 22px;white-space:pre-wrap;border-bottom:1px solid var(--line);color:var(--ink)}
+.vz-code .kw{color:var(--pykw)}.vz-code .fn{color:var(--fn)}.vz-code .str{color:var(--str)}.vz-code .cm{color:var(--mute)}.vz-code .num{color:var(--num)}.vz-code .sk{color:var(--kw)}
+.vz-out{background:var(--out);padding:20px 22px 18px}
+.vz-out .lab{font:12px var(--mono);color:var(--num)}
+.vz svg{display:block;width:100%;height:auto;overflow:visible}
+.vz .cap{font:11.5px var(--mono);color:var(--mute);margin-top:10px}
+.vz .cap b{color:var(--kw);font-weight:600}
+.sk-node rect{fill:var(--panel2);stroke:rgba(var(--fg),.18)}
+.sk-node text{font:600 12.5px var(--mono);fill:var(--ink)}
+.sk-node .sub{font:400 11px var(--mono);fill:var(--mute)}
+.sk-link{fill:none;stroke:rgba(var(--fg),.10)}
+.sk-link.hot{stroke:rgba(var(--kwrgb),.38)}
+.sk-dot{fill:var(--dim)}.sk-dot.hot{fill:var(--kw)}
+.fc-band{fill:rgba(var(--strrgb),.12)}
+.fc-plan{fill:none;stroke:var(--str);stroke-width:2;stroke-dasharray:6 6}
+.fc-act{fill:none;stroke:var(--kw);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fc-grid line{stroke:rgba(var(--fg),.07)}
+.fc-grid text,.fc-ax{font:11px var(--mono);fill:var(--mute)}
+.fc-tag{font:600 13px var(--mono);fill:var(--kw)}
+.fc-end{fill:var(--kw);stroke:var(--out);stroke-width:3}
+
+/* ---------- mini audit ---------- */
+.au{display:grid;grid-template-columns:1.1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.au-code{font-family:var(--mono);font-size:14px;line-height:2.15;padding:22px 24px;white-space:pre-wrap;border-right:1px solid var(--line)}
+.au-code .kw{color:var(--pykw)}.au-code .fn{color:var(--fn)}.au-code .cm{color:var(--mute)}
+.au-code input{font:inherit;color:var(--num);background:rgba(var(--fg),.05);border:1px dashed rgba(var(--fg),.25);border-radius:5px;padding:0 6px;width:7.5ch;text-align:right;-moz-appearance:textfield}
+.au-code input::-webkit-outer-spin-button,.au-code input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.au-code input:focus{outline:0;border-style:solid;border-color:var(--kw)}
+.au-out{background:var(--out);padding:22px 24px;display:flex;flex-direction:column;gap:4px}
+.au-out .lab{font:12px var(--mono);color:var(--num)}
+.au-kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:13px var(--mono);color:var(--dim);margin:8px 0 6px}
+.au-kv b{color:var(--ink);font-weight:600;text-align:right}
+.au-big{font:800 40px/1.1 var(--mono);letter-spacing:-.03em;color:var(--kw);margin-top:2px}
+.au-big small{font:400 12px var(--mono);color:var(--mute);letter-spacing:0;margin-left:6px}
+.au-lift{font:13px var(--mono);color:var(--str);margin:4px 0 12px}
+.au-look{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--ink)}
+.au-look span{display:block;font:12px var(--mono);color:var(--mute);margin-bottom:4px}
+.au-cta{margin-top:16px;align-self:flex-start}
+@media (max-width:900px){.au{grid-template-columns:1fr}.au-code{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.vz-code{font-size:11.5px;padding:12px 14px}.vz-out{padding:14px}.au-code{font-size:12.5px;padding:16px 14px}.au-out{padding:16px 14px}.au-big{font-size:32px}.au-code input{font-size:16px;width:6.5ch}}
+
+@media (max-width:900px){
+  .recs,.eng{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr;gap:8px}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:4px 0}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .ed{padding:0 16px}
+  .cell{grid-template-columns:1fr;padding-top:64px}
+  .gut{display:none}
+  .brand{padding:0 14px}
+  .tabs{display:none}
+  .run{margin:9px 12px}
+  .hero{padding-top:36px;min-height:auto}
+  .hq{font-size:12.5px;min-height:10em}
+  .kpis{grid-template-columns:1fr;margin-top:36px}
+  .kpis>div{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;align-items:center;gap:0 12px;padding:12px 16px}
+  .kpis>div:last-child{border-bottom:0}
+  .kpis .k{display:none}
+  .kpis .v{font-size:26px}
+  .plan{padding:18px}
+  .plan .n2{padding-left:14px}.plan .n3{padding-left:28px}
+  .term-b{padding:16px 14px;font-size:11px}
+  .tr{grid-template-columns:92px 50px 36px 1fr;gap:6px}
+  .ls a{grid-template-columns:1fr auto;gap:4px 12px}
+  .ls .ty{grid-column:1/-1}
+  .who{grid-template-columns:1fr;padding:22px}
+  .who img{width:88px;height:88px}
+  details p{padding-left:0}
+  .final{padding:90px 0 80px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hres{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js"</script>
+
+<header class="bar">
+  <a class="brand" href="/"><i></i>EA</a>
+  <nav class="tabs" aria-label="Sections">
+    <a data-d="Overview" href="#top" class="on">home.sql</a>
+    <a data-d="Clients" href="#clients">clients.sql</a>
+    <a data-d="Services" href="#services">services.sql</a>
+    <a data-d="Results" href="#work">work.sql</a>
+    <a data-d="Resources" href="/resources">resources/</a>
+    <a data-d="About" href="/about">about.md</a>
+    <a data-d="Contact" href="/contact">contact.md</a>
+  </nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true"><span aria-hidden="true">&lt;/&gt;</span> Code</button><button type="button" data-m="light" aria-pressed="false"><span aria-hidden="true">&#9638;</span> Dashboard</button></div>
+  <a class="run" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Book a call</a>
+</header>
+
+<main class="ed" id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="cell">
+    <div class="gut" aria-hidden="true">1<br>2<br>3<br>4</div>
+    <div>
+      <div class="hq" id="hq" aria-label="SELECT clear decisions FROM your CRM and marketing data, for B2B startups from seed to Series B"></div>
+      <div class="hres" id="hres">
+        <div class="crumbs dash-only">EA Analytics &rsaquo; GTM overview &middot; <span>Data source: your CRM</span></div>
+        <div class="status">3 rows returned &middot; built from the data you already have</div>
+        <h1>RevOps &amp; analytics <em>for GTM&nbsp;teams.</em></h1>
+        <p class="sub">Lead scoring, pipeline attribution, forecasts and a CRM your team trusts. For B2B startups, seed to Series&nbsp;B.</p>
+        <div class="ctas">
+          <a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">&#9654; Book a free data audit call</a>
+          <a class="btn sec" href="#work">See the work &darr;</a>
+        </div>
+        <p class="small">-- 30 minutes &middot; no commitment</p>
+        <div class="kpis" role="group" aria-label="Results from client work">
+          <div><span class="k">segment_lift</span><div class="v">3.8x</div><div class="l">best-segment conversion vs average</div></div>
+          <div><span class="k">leads_scored</span><div class="v">4,273</div><div class="l">leads analyzed in one engagement</div></div>
+          <div><span class="k">forecast_error</span><div class="v">&plusmn;1</div><div class="l">wins off on a full-year forecast</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SHELL -->
+<section class="cell" id="ask">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Ask the data"><span class="cm">-- your turn. This console is live: type a command or click one</span></div>
+    <div class="out">
+      <div class="sh rv" id="sh">
+        <div class="sh-log" id="sh-log" aria-live="polite">
+          <div class="ln o">Connected to <b>ea_analytics</b>. Type <b>help</b> to see what you can ask.</div>
+        </div>
+        <form class="sh-in" id="sh-form" autocomplete="off"><label for="sh-input">ea=&gt;</label><input id="sh-input" type="text" spellcheck="false" placeholder="try: SELECT * FROM case_studies;" aria-label="Type a command"></form>
+        <div class="chips"><span>try:</span><button type="button" data-cmd="help">help</button><button type="button" data-cmd="SELECT * FROM case_studies;">SELECT * FROM case_studies;</button><button type="button" data-cmd="score my lead">score my lead</button><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="book a call">book a call</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="cell" id="clients">
+  <div class="gut" aria-hidden="true"><b>[2]</b></div>
+  <div>
+    <div class="prompt" data-dash="Client feedback"><span class="kw">SELECT</span> quote, name, company <span class="kw">FROM</span> clients <span class="kw">WHERE</span> stopped_guessing = <span class="kw">TRUE</span>;</div>
+    <div class="out">
+      <div class="recs">
+        <article class="rec rv">
+          <div class="idx">row 1</div>
+          <span class="lp"><img src="/assets/logo-faddom-full.svg" alt="Faddom" width="82" height="28"></span>
+          <q>&ldquo;I don't dig into lead details anymore. I go straight to the score.&rdquo;</q>
+          <div class="meta"><span>Omer Rabinowitz</span><br>Co-Founder &amp; CGO, Faddom</div>
+          <a href="/case-studies/faddom">read case &rarr;</a>
+        </article>
+        <article class="rec rv">
+          <div class="idx">row 2</div>
+          <span class="lp"><img src="/assets/logo-formsort.svg" alt="Formsort" width="156" height="28"></span>
+          <q>&ldquo;Elisha plugs into our data and gets to answers fast. Questions we'd been circling for weeks come back as clear, decision-ready analysis.&rdquo;</q>
+          <div class="meta"><span>Yael Weinreich</span><br>Director of Business Operations, Formsort</div>
+        </article>
+        <article class="rec rv">
+          <div class="idx">row 3</div>
+          <span class="lp"><img src="/assets/logo-courtmaster.svg?v=2" alt="Courtmaster" width="208" height="28"></span>
+          <q>&ldquo;We come to Elisha with business and product questions and leave with answers and next steps. He turns our data into a real asset.&rdquo;</q>
+          <div class="meta"><span>Aliocha Blaise</span><br>Co-Founder, Courtmaster</div>
+        </article>
+      </div>
+      <div class="stack rv"><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="tl-salesforce" viewBox="0 0 24 24"><path fill="#00A1E0" d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></symbol>
+      <symbol id="tl-hubspot" viewBox="0 0 24 24"><path fill="#FF7A59" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></symbol>
+      <symbol id="tl-looker" viewBox="0 0 24 24"><path fill="#4285F4" d="M11.9475 0c-1.1598.0021-2.0982.944-2.096 2.1038a2.1 2.1 0 00.356 1.166l.895-.8959a.884.884 0 11.565.564l-.895.895c.9593.6478 2.2621.3953 2.91-.564.6478-.9593.3953-2.262-.564-2.91A2.096 2.096 0 0011.9475 0zm-.835 6.1128a3.2629 3.2629 0 00-.653-1.965l-1.164 1.162a1.667 1.667 0 01-.318 2.012l.632 1.5449a3.2819 3.2819 0 001.503-2.754zm-3.2499 1.666h-.03c-.9217.0009-1.6697-.7455-1.6707-1.6673-.001-.9217.7454-1.6697 1.6672-1.6707a1.669 1.669 0 01.9195.275l1.152-1.152c-1.4069-1.141-3.4724-.9257-4.6135.4811s-.9257 3.4723.481 4.6135a3.2799 3.2799 0 002.7275.6652l-.633-1.5439v-.001zm4.1279 1.3359c-.728 0-1.452.106-2.15.315l.922 2.2519c2.6872-.6819 5.4184.9438 6.1002 3.631.6818 2.6873-.9439 5.4184-3.6311 6.1002s-5.4184-.9439-6.1002-3.631c-.5682-2.2394.4655-4.5774 2.5041-5.6643l-.91-2.2449c-3.6908 1.808-5.2173 6.2657-3.4093 9.9567l.0005.001c1.808 3.6909 6.2657 5.2173 9.9567 3.4093l.001-.0005c3.6913-1.8071 5.2187-6.2645 3.4116-9.9558a7.4417 7.4417 0 00-6.6865-4.1696h-.008l-.001.001z"/></symbol>
+      <symbol id="tl-tableau" viewBox="0 0 24 24"><path fill="#E97627" d="M11.654.174V2.377H9.682v.58h1.972V5.16h.696V2.957h1.97v-.58h-1.97V.174h-.348zm6.03 2.262l-.002 1.623v1.623h-2.957v.927h2.957v3.188H18.725l.011-1.582.02-1.576 1.465-.02 1.46-.01v-.927H18.728V2.436h-.522zm-12.407.06V5.686H2.291v.925H5.277V9.801h.985V6.61h3.013v-.925H6.262V2.496H5.77zm6.086 5.27v3.593H8.06v1.188h3.304v3.596h1.28v-3.596H15.953v-1.188H12.643V7.766h-.637zm9.721 1.55v2.221h-2.012v.811h2.012v2.261h.887v-2.261H24v-.811h-2.029V9.317h-.422zm-19.111.131V11.621H0v.621H1.973v2.194H2.64v-2.194h2v-.62H2.609V9.446h-.318zm15.709 4.516v3.254h-3.016v.927h3.016v3.217h1.072v-3.216H21.74v-.928H18.754v-3.254h-.533zm-12.463.008v3.246H2.262v.928h2.957v3.189H6.32v-3.189h2.955v-.928H6.32V13.97h-.55zm6.316 4.578l.002 1.103v1.1H9.566v.812h1.971v2.262h.928l.012-1.119.017-1.143H14.463v-.812h-2V18.549h-.465z"/></symbol>
+      <symbol id="tl-snowflake" viewBox="0 0 24 24"><path fill="#29B5E8" d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></symbol>
+      <symbol id="tl-databricks" viewBox="0 0 24 24"><path fill="#FF3621" d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></symbol>
+      <symbol id="tl-googleanalytics" viewBox="0 0 24 24"><path fill="#E37400" d="M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"/></symbol>
+      <symbol id="tl-python" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+    </defs>
+  </svg><span class="cm" data-alt="Works with your stack">-- works with your stack:</span><div class="tools"><span class="tl"><svg aria-hidden="true"><use href="#tl-salesforce"/></svg>Salesforce</span><span class="tl"><svg aria-hidden="true"><use href="#tl-hubspot"/></svg>HubSpot</span><span class="tl"><svg aria-hidden="true"><use href="#tl-looker"/></svg>Looker</span><span class="tl"><svg aria-hidden="true"><use href="#tl-tableau"/></svg>Tableau</span><span class="tl"><svg aria-hidden="true"><use href="#tl-snowflake"/></svg>Snowflake</span><span class="tl"><svg aria-hidden="true"><use href="#tl-databricks"/></svg>Databricks</span><span class="tl"><svg aria-hidden="true"><use href="#tl-googleanalytics"/></svg>Google Analytics</span><span class="tl"><svg aria-hidden="true"><use href="#tl-python"/></svg>Python</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="cell" id="services">
+  <div class="gut" aria-hidden="true"><b>[3]</b></div>
+  <div>
+    <div class="prompt" data-dash="Services"><span class="kw">DESCRIBE</span> services;</div>
+    <div class="out">
+      <h2 class="h rv">Your GTM team has the data.<br>I turn it into growth decisions.</h2>
+      <table class="tbl rv" style="margin-top:28px">
+        <thead><tr><th>service</th><th>what you get</th><th>looks like</th></tr></thead>
+        <tbody>
+          <tr class="revops"><td data-alt="RevOps">revops</td><td>Clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts.</td><td><div class="spark">lead &rarr; mql &rarr; sql &rarr; <span class="g">won</span></div></td></tr>
+          <tr><td data-alt="Lead scoring">lead_scoring</td><td>Know which leads to prioritize. Scoring models built from your own conversion data.</td><td><div class="spark"><span class="g">██████████</span> 92
+███████▌   71
+█████▋     55</div></td></tr>
+          <tr><td data-alt="Attribution">attribution</td><td>See which marketing activities drive pipeline and revenue.</td><td><div class="spark">ads     ─╮
+<span class="g">events  ─┼──▶ pipeline</span>
+content ─╯</div></td></tr>
+          <tr><td data-alt="Marketing ROI">marketing_roi</td><td>Know where every dollar goes and which channels deserve more investment.</td><td><div class="spark">▁▂▂▄▅<span class="g">█</span>  roi by month</div></td></tr>
+          <tr><td data-alt="Forecasting">forecasting</td><td>A forecast you can defend to the board, built from your pipeline history.</td><td><div class="spark">full year: <span class="g">±1 win</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="cell" id="how">
+  <div class="gut" aria-hidden="true"><b>[4]</b></div>
+  <div>
+    <div class="prompt" data-dash="How it works"><span class="kw">EXPLAIN</span> how_it_works;</div>
+    <div class="out">
+      <h2 class="h rv">From messy data to clear decisions. In three steps.</h2>
+      <p class="lead rv">First insights delivered within weeks.</p>
+      <div class="plan rv" style="margin-top:26px">
+        <div class="node"><span class="arrow">-&gt;</span><div class="t">Data audit <small>step 1</small></div><p>I dive into your CRM and marketing data, map what you have, identify gaps and find quick wins.</p></div>
+        <div class="node n2"><span class="arrow">-&gt;</span><div class="t">Analysis &amp; insights <small>step 2</small></div><p>I find what's working and why. Build scoring models, map attribution and surface patterns your team is missing.</p></div>
+        <div class="node n3"><span class="arrow">-&gt;</span><div class="t">Revenue decisions <small>step 3</small></div><p>Clear recommendations on where to focus, what to cut and how to grow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGE -->
+<section class="cell" id="engage">
+  <div class="gut" aria-hidden="true"><b>[5]</b></div>
+  <div>
+    <div class="prompt" data-dash="Ways to start"><span class="kw">SELECT</span> * <span class="kw">FROM</span> ways_to_start <span class="kw">ORDER BY</span> commitment <span class="kw">ASC</span>;</div>
+    <div class="out">
+      <h2 class="h rv">Start small. Keep going only if it pays off.</h2>
+      <p class="lead rv">Three ways in. Most teams start with the free call and decide from there.</p>
+      <div class="eng" style="margin-top:28px">
+        <div class="eg rv">
+          <div class="tag">free &middot; 30 min</div>
+          <h3>Data audit call</h3>
+          <p>We look at your CRM and marketing data together. You leave knowing where the quick wins are, whether or not we work together.</p>
+          <ul><li>Come with your questions</li><li>Talk to me directly</li></ul>
+          <a href="#how">How it works &rarr;</a>
+        </div>
+        <div class="eg hot rv">
+          <div class="tag">fixed fee &middot; 21 days</div>
+          <h3>The Report pilot</h3>
+          <p>A focused pilot on the CRM you already have. The leads worth calling, the channels worth funding, and a forecast you can defend to the board.</p>
+          <ul><li>First findings in 2 weeks</li><li>No ongoing commitment</li></ul>
+          <a href="/report/">See what you get &rarr;</a>
+        </div>
+        <div class="eg rv">
+          <div class="tag">monthly &middot; flexible</div>
+          <h3>Ongoing analytics partner</h3>
+          <p>I join your Slack and work alongside your team like an in-house analyst. Scoring, attribution, forecasts and the next question.</p>
+          <ul><li>Senior output, less than a full-time hire</li><li>Start and stop based on need</li></ul>
+          <a href="/contact">Talk about scope &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="cell" id="work">
+  <div class="gut" aria-hidden="true"><b>[6]</b></div>
+  <div>
+    <div class="prompt" data-dash="Faddom lead scoring: conversion by tier"><span class="cm">-- replay of client work: two years of inbound leads, scored against closed-won history</span></div>
+    <div class="out">
+      <div class="term rv">
+        <div class="term-top"><i></i><i></i><i></i><span>faddom_leads.sql</span></div>
+        <div class="term-b">
+          <div id="tq"></div>
+          <div id="to">
+            <div class="tr hd"><span>tier</span><span>leads</span><span>wins</span><span>conversion</span></div>
+            <div class="tr hot" style="--w:100%"><span>Prime ICP</span><span>458</span><span>23</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:41%"><span>Strong ICP</span><span>1,452</span><span>30</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:5%"><span>ACP</span><span>1,698</span><span>4</span><span class="bar"><i></i></span></div>
+            <div class="tr" style="--w:0.5%"><span>Out of scope</span><span>665</span><span>0</span><span class="bar"><i></i></span></div>
+            <div class="tf">4 rows &middot; 4,273 leads &middot; top tier converts at <em>3.8x the average</em></div>
+          </div>
+        </div>
+      </div>
+      <p class="ev-links rv">Faddom's sales team now works the score instead of the queue. <a href="/case-studies/faddom">Read the case</a> &middot; <a href="/report/">See the full report</a></p>
+      <div class="nb rv" id="nb1" style="margin-top:34px">
+        <div class="nb-in"><span class="lab">In [7]:</span><div class="nb-code" id="pyq"></div></div>
+        <div class="nb-out"><span class="lab">Out[7]:</span>
+          <div class="plot" id="plot1">
+            <h4>conversion lift vs average, by tier &middot; 4,273 leads</h4>
+            <div class="pl">
+              <div class="avg"><span>average = 1.0x</span></div>
+              <span class="nm g">Prime ICP</span><div class="tk"><i class="g" data-w="94.3" style="--w:94.3%"></i><em style="left:calc(94.3% - 44px);color:var(--onkw)">3.8x</em></div>
+              <span class="nm">Strong ICP</span><div class="tk"><i data-w="38.8" style="--w:38.8%"></i><em style="left:calc(38.8% + 8px)">1.5x</em></div>
+              <span class="nm">ACP</span><div class="tk"><i data-w="4.4" style="--w:4.4%"></i><em style="left:calc(4.4% + 8px)">0.2x</em></div>
+              <span class="nm">Out of scope</span><div class="tk"><i data-w="0.4" style="--w:0.4%"></i><em style="left:calc(0.4% + 8px)">0.0x</em></div>
+            </div>
+            <div class="axis"><span></span><div><span>0</span><span>1x</span><span>2x</span><span>3x</span><span>4x</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORER -->
+<section class="cell" id="score">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Lead score explorer"><span class="cm">-- what a lead score feels like. Change any value in the code and the score updates</span></div>
+    <div class="out">
+      <div class="sc rv">
+<div class="sc-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">score_lead</span>
+
+<span class="fn">score_lead</span>(
+    company_size = <span class="fk" data-k="Company size"><select id="f-size" aria-label="Company size"><option value="0" data-alt="1-10">"1-10"</option><option value="12" data-alt="11-50">"11-50"</option><option value="22" selected data-alt="51-200">"51-200"</option><option value="16" data-alt="201-1000">"201-1000"</option><option value="4" data-alt="1000+">"1000+"</option></select></span>,
+    source       = <span class="fk" data-k="Lead source"><select id="f-src" aria-label="Lead source"><option value="26" data-alt="Referral">"referral"</option><option value="14" selected data-alt="Webinar">"webinar"</option><option value="8" data-alt="Paid search">"paid_search"</option><option value="-6" data-alt="Cold list">"cold_list"</option></select></span>,
+    title        = <span class="fk" data-k="Job title"><select id="f-role" aria-label="Job title"><option value="20" data-alt="Founder">"Founder"</option><option value="18" selected data-alt="VP Sales">"VP Sales"</option><option value="10" data-alt="Marketing Mgr">"Marketing Mgr"</option><option value="-4" data-alt="Intern">"Intern"</option></select></span>,
+    saw_pricing  = <span class="fk" data-k="Visited pricing"><select id="f-price" aria-label="Visited pricing page"><option value="16" data-alt="Yes">True</option><option value="0" selected data-alt="No">False</option></select></span>,
+)</div>
+        <div class="sc-out">
+          <span class="lab">Out[8]:</span>
+          <div class="score"><b id="sc-n">0</b><span>/ 100</span></div>
+          <div class="meter"><i id="sc-m"></i></div>
+          <div class="tier" id="sc-t">&nbsp;</div>
+          <ul class="why" id="sc-why"></ul>
+          <p class="sc-note"># a toy model for this page. Yours is trained on your own closed-won history.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRIBUTION -->
+<section class="cell" id="attr">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Pipeline attribution"><span class="cm">-- attribution: follow every lead from the channel that found it to the revenue it became</span></div>
+    <div class="out">
+      <h2 class="h rv">See which channels turn into revenue.</h2>
+      <div class="vz rv" id="attr-vz" style="margin-top:24px">
+<div class="vz-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">attribution</span>
+flow = <span class="fn">attribution</span>(crm, model=<span class="str">"first_and_last_touch"</span>)
+flow.<span class="fn">sankey</span>(highlight=<span class="str">"events"</span>)</div>
+        <div class="vz-out"><span class="lab">Out[9]:</span>
+          <svg id="sk" viewBox="0 0 760 300" role="img" aria-label="Sankey diagram: ads, events, content and referrals flow into pipeline and then into revenue. Events carry the largest share to revenue.">
+            <g id="sk-links"></g><g id="sk-dots"></g><g id="sk-nodes"></g>
+          </svg>
+          <p class="cap"># illustrative flow. Built on your CRM, the widths are your own numbers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORECAST -->
+<section class="cell" id="forecast">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Forecast vs actual"><span class="cm">-- forecasting: a number you can defend to the board</span></div>
+    <div class="out">
+      <h2 class="h rv">A full-year forecast that landed within one win.</h2>
+      <div class="vz rv" id="fc-vz" style="margin-top:24px">
+<div class="vz-code">fc = <span class="fn">forecast</span>(pipeline, horizon=<span class="str">"FY"</span>, interval=<span class="num">0.8</span>)
+fc.<span class="fn">plot</span>(actual=<span class="kw">True</span>)  <span class="cm"># dashed: forecast set in January. gold: what closed</span></div>
+        <div class="vz-out"><span class="lab">Out[10]:</span>
+          <svg id="fc" viewBox="0 0 760 280" role="img" aria-label="Cumulative wins over twelve months. The actual line tracks inside the forecast band and finishes one win away from the forecast."></svg>
+          <p class="cap"># illustrative shape. The year-end gap is from client work: <b>&plusmn;1 win</b> on a full-year forecast.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="cell" id="audit">
+  <div class="gut" aria-hidden="true"><b>[ ]</b></div>
+  <div>
+    <div class="prompt" data-dash="Quick funnel audit"><span class="cm">-- your numbers. Type your own funnel in and run a 10-second audit</span></div>
+    <div class="out">
+      <h2 class="h rv">What is your funnel worth?</h2>
+      <div class="au rv" style="margin-top:24px">
+<div class="au-code"><span class="kw">from</span> ea_analytics <span class="kw">import</span> <span class="fn">quick_audit</span>
+
+<span class="fn">quick_audit</span>(
+    leads_per_month = <span class="fk" data-k="Leads per month"><input id="a-leads" type="number" inputmode="numeric" min="1" value="300" aria-label="Leads per month"></span>,
+    lead_to_opp_pct = <span class="fk" data-k="Lead to opportunity %"><input id="a-opp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8" aria-label="Lead to opportunity percent"></span>,
+    win_rate_pct    = <span class="fk" data-k="Win rate %"><input id="a-win" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20" aria-label="Win rate percent"></span>,
+    avg_deal_usd    = <span class="fk" data-k="Average deal ($)"><input id="a-deal" type="number" inputmode="numeric" min="0" step="500" value="15000" aria-label="Average deal size in dollars"></span>,
+)</div>
+        <div class="au-out" aria-live="polite">
+          <span class="lab">Out[11]:</span>
+          <div class="au-kv"><span>opportunities / month</span><b id="a-o1">0</b><span>new deals / month</span><b id="a-o2">0</b></div>
+          <div class="au-big" id="a-rev">$0<small>/ year from inbound</small></div>
+          <div class="au-lift" id="a-lift"></div>
+          <div class="au-look"><span>&gt;&gt; first place I'd look</span><div id="a-look"></div></div>
+          <a class="btn pri au-cta" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">&#9654; Bring these numbers to a call</a>
+        </div>
+      </div>
+      <p class="small"># runs in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="cell" id="reads">
+  <div class="gut" aria-hidden="true"><b>[7]</b></div>
+  <div>
+    <div class="prompt" data-dash="Resources">ls resources/ <span class="cm">-- deep dives</span></div>
+    <div class="out ls rv">
+      <a href="/resources/finding-your-icp"><span class="ty">guide</span><span class="nm">How to find your ICP using your own data<small>A 5-step process for defining your ideal customer profile from CRM data.</small></span><span class="go">open &rarr;</span></a>
+      <a href="/resources#lead-magnet"><span class="ty">framework</span><span class="nm">The ICP lead scoring framework<small>A 6-dimension scoring system that tells your team which leads deserve attention.</small></span><span class="go">open &rarr;</span></a>
+      <a href="/resources/lead-quality-measurement"><span class="ty">framework</span><span class="nm">How to measure lead quality<small>Turn raw lead volume into a quality score your team can act on.</small></span><span class="go">open &rarr;</span></a>
+      <a href="/funnel-score"><span class="ty">interactive</span><span class="nm">Score your funnel in two minutes<small>Six questions, instant score, and exactly where an audit would look first. No email required.</small></span><span class="go">run &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="cell" id="beyond">
+  <div class="gut" aria-hidden="true"><b>[8]</b></div>
+  <div>
+    <div class="prompt" data-dash="Beyond analytics"><span class="kw">SELECT</span> * <span class="kw">FROM</span> beyond_analytics;</div>
+    <div class="out">
+      <h2 class="h rv">Need more than data? I'll do it, or bring the right person.</h2>
+      <p class="lead rv">Data and RevOps is my core work. Around it, I take on a few hands-on projects myself, and I work with specialists I trust and can introduce you to. For startups, small businesses and nonprofits alike.</p>
+      <div class="two rv" style="margin-top:28px">
+        <div>
+          <h3 data-alt="Projects I take on">-- projects I take on</h3>
+          <ul class="kv">
+            <li><strong>LinkedIn growth for companies</strong>I run your founder profile and company page: strategy, ICP, content angles, regular posting and growing the right network, with analytics throughout.</li>
+            <li><strong>CRM setup and cleanup</strong>HubSpot or Salesforce set up so the data is usable from day one.</li>
+            <li><strong>GTM engineering and automations</strong>Lead routing, enrichment and the workflows that connect your forms, CRM and Slack.</li>
+            <li><strong>AI assistants and bots</strong>Simple bots that answer customers, qualify leads or handle internal questions.</li>
+            <li><strong>BizOps</strong>Operational reporting, planning and process as the team grows.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-alt="Specialists I work with">-- specialists I work with</h3>
+          <ul class="kv">
+            <li><strong>Fractional CFO</strong>Financial models, fundraising prep, cash planning and board reporting.</li>
+            <li><strong>Fractional CMO</strong>Positioning, demand generation and marketing leadership.</li>
+            <li><strong>Developers and product people</strong>Internal tools, integrations and product features.</li>
+            <li><strong>Designers</strong>Brand, web and product design.</li>
+          </ul>
+          <p class="note" data-alt="I only introduce people I've worked with directly.">-- I only introduce people I've worked with directly.</p>
+        </div>
+      </div>
+      <a class="tlink" href="/contact">Tell me what you need &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="cell" id="faq">
+  <div class="gut" aria-hidden="true"><b>[9]</b></div>
+  <div>
+    <div class="prompt" data-dash="FAQ">\? <span class="cm">-- questions I hear often</span></div>
+    <div class="out rv">
+      <details><summary>Is this RevOps or analytics?</summary><p>Both. RevOps is the foundation: clean CRM data, a clear funnel and lifecycle, leads scored and routed, and pipeline reporting the whole team trusts. The analytics sits on top and tells you where to focus next.</p></details>
+      <details><summary>We don't think we have enough data.</summary><p>If you have a CRM and 6+ months of marketing data, you have enough. A quick discovery call will tell us where you stand.</p></details>
+      <details><summary>How is this different from a BI tool like Looker?</summary><p>Looker and Tableau show you what happened. I tell you what to do about it.</p></details>
+      <details><summary>What tools do you work with?</summary><p>Whatever you use. Salesforce, HubSpot, Google Analytics, spreadsheets. I work with your existing stack.</p></details>
+      <details><summary>We're not sure analytics would pay off for us.</summary><p>That's what the first call is for. In 30 minutes we look at your CRM and marketing data together, and I tell you where the value is and how big it could be.</p></details>
+      <details><summary>Who would we be working with?</summary><p>Me, directly. The best way to get a feel for how I think is my <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>. I post the way I work.</p></details>
+      <details><summary>We're planning to hire someone eventually.</summary><p>I build the foundation: clean data, scoring models, dashboards. So your future hire hits the ground running.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- WHOAMI -->
+<section class="cell" id="who">
+  <div class="gut" aria-hidden="true"><b>[10]</b></div>
+  <div>
+    <div class="prompt" data-dash="About">whoami</div>
+    <div class="out who rv">
+      <picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="120" height="120" loading="lazy"></picture>
+      <div>
+        <h3>Hi, I'm Elisha.</h3>
+        <p>Seven years in data, ex-Riskified, MBA. I post what I learn from GTM data on LinkedIn: the useful, the surprising, and the occasional football chart.</p>
+        <div class="links"><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">linkedin &rarr;</a><a href="/about">more about me &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="cell final">
+  <div class="gut" aria-hidden="true"><b>[11]</b></div>
+  <div>
+    <div class="prompt" data-dash="Next step"><span class="cm">-- your turn</span></div>
+    <p class="big">Let's look at your GTM <span style="white-space:nowrap">data.<span class="caret" aria-hidden="true"></span></span></p>
+    <p class="lead">30-minute call. I'll look at your data and tell you where the opportunities are.</p>
+    <div class="ctas" style="margin-top:28px"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">&#9654; Book a free data audit call</a></div>
+    <p class="alt">Or reach out: <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>EA Analytics &middot; &copy; 2026</span>
+  <nav><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // typer: segments [text, class]
+  function typer(el, segs, speed, cb){
+    var caret=document.createElement('span');caret.className='caret';el.appendChild(caret);
+    var si=0,ci=0,node;
+    (function tick(){
+      if(si>=segs.length){setTimeout(function(){caret.remove();cb&&cb();},300);return;}
+      var s=segs[si];
+      if(ci===0){node=s[1]?document.createElement('span'):document.createTextNode('');if(s[1])node.className=s[1];el.insertBefore(node,caret);}
+      node.textContent+=s[0][ci++];
+      if(ci>=s[0].length){si++;ci=0;}
+      setTimeout(tick, s[0][ci-1]==='\n'?120:speed);
+    })();
+  }
+  function fill(el,segs){el.innerHTML=segs.map(function(s){return s[1]?'<span class="'+s[1]+'">'+s[0]+'</span>':s[0]}).join('');}
+
+  // hero query
+  var HQ=[['-- EA Analytics · RevOps & GTM analytics\n','cm'],['SELECT','kw'],[' clear_decisions\n'],['FROM','kw'],['   your_crm, your_marketing_data\n'],['WHERE','kw'],['  stage '],['BETWEEN','kw'],[' '],["'seed'",'str'],[' '],['AND','kw'],[' '],["'series_b'",'str'],[';']];
+  var hq=document.getElementById('hq'), hres=document.getElementById('hres');
+  if(reduced){fill(hq,HQ);hres.classList.add('in');}
+  else typer(hq,HQ,14,function(){hres.classList.add('in')});
+
+  // evidence query
+  var TQ=[['SELECT','kw'],[' tier, COUNT(*) AS leads, SUM(won) AS wins,\n       '],['ROUND','kw'],['(100.0 * SUM(won) / COUNT(*), 2) AS conversion\n'],['FROM','kw'],[' leads_scored  '],['-- 2 years of inbound\n','cm'],['GROUP BY','kw'],[' tier '],['ORDER BY','kw'],[' conversion DESC;']];
+  var tq=document.getElementById('tq'), to=document.getElementById('to');
+  function showRows(){to.classList.add('show');to.querySelectorAll('.tr').forEach(function(r,i){setTimeout(function(){r.classList.add('in')},reduced?0:150*i)})}
+  if(reduced){fill(tq,TQ);showRows();}
+  else{var tio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;tio.disconnect();typer(tq,TQ,16,showRows)},{threshold:.5});tio.observe(tq.closest('.term'));}
+
+  // active tab
+  var tabs=[].slice.call(document.querySelectorAll('.tabs a[href^="#"]'));
+  var secs=tabs.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  addEventListener('scroll',function(){
+    var y=scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    tabs.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  },{passive:true});
+})();
+</script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<div class="sbar" aria-hidden="true"><span class="ok code-only">connected: ea_analytics</span><span class="ok dash-only">refreshed just now &middot; source: your CRM</span><span id="sb-cell">home.sql</span><span class="hide-m">UTF-8 &middot; SQL &middot; Python 3.12</span><span class="r"><kbd>/</kbd> to type a command</span></div>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BOOK='https://calendar.app.google/98h6wsskR4FHqk9q7';
+  // number the cells
+  document.querySelectorAll('section.cell .gut b').forEach(function(b,i){b.textContent='['+(i+2)+']'});
+
+  /* ---- interactive shell ---- */
+  var log=document.getElementById('sh-log'), form=document.getElementById('sh-form'), inp=document.getElementById('sh-input');
+  var hist=[],hi=0;
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function row(cls,html){var d=document.createElement('div');d.className='ln '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function tbl(rows){return '<table class="mini">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>'}
+  var C={
+    help:function(){return tbl([['services','what I do'],['SELECT * FROM case_studies;','client work and results'],['score my lead','try a live lead-scoring model'],['whoami','who you would work with'],['pricing','how engagements work'],['audit my funnel','run your own numbers'],['view dashboard','the same page as a BI dashboard'],['book a call','30 minutes on your data'],['clear','clear the screen']])},
+    services:function(){return tbl([['revops','clean CRM, clear funnel, leads scored and routed <b>(core)</b>'],['lead_scoring','which leads to call first'],['attribution','which activities drive pipeline'],['marketing_roi','which channels deserve more budget'],['forecasting','a forecast you can defend to the board']])+'4 rows. <a href="#services">See the full list</a>'},
+    cases:function(){return tbl([['Faddom','lead scoring from 2 years of CRM data. Top segment converts at 3.8x. <a href="/case-studies/faddom">open</a>'],['Formsort','recurring analytics on operations and revenue data'],['Courtmaster','product usage and customer analytics']])+'3 rows.'},
+    whoami:function(){return '<b>Elisha Amir</b>. Seven years in data, ex-Riskified, MBA. You work with me directly. <a href="/about">more</a> &middot; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>'},
+    pricing:function(){return tbl([['data audit call','free, 30 minutes'],['report pilot','fixed fee, 21 days'],['ongoing partner','monthly, flexible']])+'<a href="/report/">See what the pilot includes</a>'},
+    book:function(){return 'Opening a slot is one click away: <a href="'+BOOK+'" target="_blank" rel="noopener">&#9654; book a free data audit call</a>'},
+    score:function(){setTimeout(function(){document.getElementById('score').scrollIntoView({behavior:reduced?'auto':'smooth'})},400);return 'Loading score_lead() &darr;'},
+    coffee:function(){return '1 row: <b>espresso, double</b>. Happy to talk data over one. <a href="'+BOOK+'" target="_blank" rel="noopener">book a call</a>'}
+  };
+  function route(q){
+    var t=q.toLowerCase().trim().replace(/;$/,'');
+    if(!t)return null;
+    if(t==='clear'){log.innerHTML='';return null}
+    if(/^(help|\\\?|\?|h)$/.test(t))return C.help();
+    if(/(bg=|theme|light|dark|dashboard|code view|view)/.test(t)){var th=/light|dash/.test(t)?'light':/dark|code/.test(t)?'dark':(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');window.eaSetTheme(th,true);return th==='light'?'Switched to <b>dashboard</b> view. Type <b>view code</b> to come back.':'Back in <b>code</b> view.'}
+    if(/audit|funnel|my numbers/.test(t)){setTimeout(function(){document.getElementById('audit').scrollIntoView({behavior:reduced?'auto':'smooth'})},400);return 'Loading quick_audit() &darr;'}
+    if(/coffee/.test(t))return C.coffee();
+    if(/sudo/.test(t))return 'Permission granted. '+C.book();
+    if(/book|call|hire|meet|calendar/.test(t))return C.book();
+    if(/score/.test(t))return C.score();
+    if(/case|client|result|faddom|formsort|courtmaster/.test(t))return C.cases();
+    if(/service|revops|what do you do|\\d/.test(t))return C.services();
+    if(/whoami|who|about|elisha/.test(t))return C.whoami();
+    if(/pric|cost|fee|engage/.test(t))return C.pricing();
+    if(/^select|^from|^with/.test(t))return '<span class="err">ERROR: relation not found.</span> Try <b>SELECT * FROM case_studies;</b> or <b>help</b>';
+    if(/^(import|print|df|pd\.)/.test(t))return 'Python is further down the page &darr; <a href="#work">In [7]</a>';
+    return '<span class="err">'+esc(t.split(' ')[0])+': command not found.</span> Type <b>help</b>';
+  }
+  function run(q){
+    row('me',esc(q));
+    var out=route(q); if(out)row('o',out);
+    if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:'console-cmd / '+q.slice(0,40),title:'console',event:true})}catch(e){}
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value;if(!q.trim())return;hist.push(q);hi=hist.length;inp.value='';run(q)});
+  inp.addEventListener('keydown',function(e){if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi];e.preventDefault()}else if(e.key==='ArrowDown'&&hi<hist.length){inp.value=hist[++hi]||''}});
+  document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
+    var q=b.getAttribute('data-cmd');
+    if(reduced){run(q);return}
+    inp.value='';var i=0;(function t(){if(i<q.length){inp.value+=q[i++];setTimeout(t,22)}else{setTimeout(function(){inp.value='';run(q)},160)}})();
+  })});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){e.preventDefault();document.getElementById('ask').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});inp.focus({preventScroll:true})}
+  });
+
+  /* ---- python cell + plot ---- */
+  var PY=[['import','kw'],[' pandas '],['as','kw'],[' pd\n'],['df','fn'],[' = pd.'],['read_sql','fn'],['(query, crm)\n'],['avg','fn'],[' = df.wins.'],['sum','fn'],['() / df.leads.'],['sum','fn'],['()\n'],['lift','fn'],[' = (df.wins / df.leads) / avg\n'],['lift.plot.','fn'],['barh','fn'],['(color=['],["'gold'",'str'],[', '],["'slate'",'str'],['], xlim=('],['0','num'],[', '],['4','num'],['))  '],['# same 4,273 leads','cm']];
+  var pyq=document.getElementById('pyq'), plot=document.getElementById('plot1');
+  function showPlot(){plot.classList.add('on');plot.querySelectorAll('.tk i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})}
+  function typeIt(el,segs,cb){
+    var c=document.createElement('span');c.className='caret';el.appendChild(c);var si=0,ci=0,n;
+    (function tick(){if(si>=segs.length){c.remove();setTimeout(cb,250);return}var s=segs[si];
+      if(ci===0){n=s[1]?document.createElement('span'):document.createTextNode('');if(s[1])n.className=s[1];el.insertBefore(n,c)}
+      n.textContent+=s[0][ci++];if(ci>=s[0].length){si++;ci=0}setTimeout(tick,12)})();
+  }
+  if(reduced){pyq.innerHTML=PY.map(function(s){return s[1]?'<span class="'+s[1]+'">'+esc(s[0])+'</span>':esc(s[0])}).join('');showPlot()}
+  else{var pio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;pio.disconnect();typeIt(pyq,PY,showPlot)},{threshold:.45});pio.observe(document.getElementById('nb1'))}
+
+  /* ---- scorer ---- */
+  var F=[['f-size','company size'],['f-src','source'],['f-role','title'],['f-price','saw pricing']];
+  var nEl=document.getElementById('sc-n'),mEl=document.getElementById('sc-m'),tEl=document.getElementById('sc-t'),why=document.getElementById('sc-why');
+  var cur=0;
+  function score(){
+    var base=10,tot=base,parts=[];
+    F.forEach(function(f){var v=+document.getElementById(f[0]).value;tot+=v;parts.push([f[1],v])});
+    tot=Math.max(1,Math.min(99,tot));
+    var tier=tot>=75?['Prime ICP','call today','var(--kw)']:tot>=55?['Strong ICP','call this week','var(--str)']:tot>=35?['ACP','nurture with content','var(--fn)']:['Out of scope','no sales time','var(--num)'];
+    tEl.innerHTML='<span style="color:'+tier[2]+'">&rarr; '+tier[0]+'</span><small>'+tier[1]+'</small>';
+    mEl.style.width=tot+'%';mEl.style.background=tier[2];
+    why.innerHTML='<li><span>baseline</span><b>'+base+'</b><span></span></li>'+parts.map(function(p){var c=p[1]>=0?'p':'n';return '<li class="'+c+'"><span>'+p[0]+'</span><b>'+(p[1]>=0?'+':'')+p[1]+'</b><span class="br" style="width:'+Math.abs(p[1])*2.6+'px"></span></li>'}).join('');
+    var from=cur,to=tot,t0=null;cur=tot;
+    if(reduced){nEl.textContent=to;return}
+    (function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/450);nEl.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(performance.now());
+    requestAnimationFrame(function(){});
+  }
+  F.forEach(function(f){document.getElementById(f[0]).addEventListener('change',score)});
+  var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){sio.disconnect();score()}},{threshold:.4});sio.observe(document.getElementById('score'));
+
+
+  /* wrap loose code text so the dashboard view can lay out the filters */
+  document.querySelectorAll('.sc-code,.au-code').forEach(function(c){[].slice.call(c.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var sp=document.createElement('span');c.insertBefore(sp,n);sp.appendChild(n)}})});
+  /* ---- theme / view ---- */
+  var mb=[].slice.call(document.querySelectorAll('.mode button'));
+  function setTheme(t,save){document.documentElement.setAttribute('data-theme',t);mb.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===t))});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f3f4f7':'#0b0f1a';if(save)try{localStorage.setItem('ea-theme',t)}catch(e){}document.querySelectorAll('[data-alt]').forEach(function(e){if(e.dataset.code==null)e.dataset.code=e.textContent;e.textContent=t==='light'?e.dataset.alt:e.dataset.code});if(t==='light')document.querySelectorAll('.hres,.plot').forEach(function(x){x.classList.add('in','on')})}
+  setTheme(document.documentElement.getAttribute('data-theme')||'dark');
+  function ev(name){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'console-'+name,title:'console',event:true})}catch(e){}}
+  window.eaEv=ev;
+  function anchor(){var els=document.querySelectorAll('section.cell,section.hero'),fb=null;for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.top>=40&&r.top<innerHeight*.7)return {el:els[i],off:r.top};if(!fb&&r.bottom>96)fb={el:els[i],off:r.top}}return fb}
+  function switchView(t){
+    if(document.documentElement.getAttribute('data-theme')===t)return;
+    ev(t==='light'?'view-dashboard':'view-code');
+    var a=anchor();
+    function apply(){setTheme(t,true);if(a){var r=a.el.getBoundingClientRect();window.scrollBy(0,r.top-a.off)}}
+    if(reduced){apply();return}
+    if(document.startViewTransition){document.startViewTransition(apply);return}
+    var h=document.documentElement;h.classList.add('vswitch');
+    setTimeout(function(){apply();requestAnimationFrame(function(){h.classList.remove('vswitch')})},170);
+  }
+  mb.forEach(function(b){b.addEventListener('click',function(){switchView(b.getAttribute('data-m'))})});
+  window.eaSetTheme=function(t){switchView(t)};
+  var usedS=false,usedA=false;
+  document.querySelectorAll('.sc-code select').forEach(function(x){x.addEventListener('change',function(){if(!usedS){usedS=true;ev('scorer-used')}})});
+  document.querySelectorAll('.au-code input').forEach(function(x){x.addEventListener('change',function(){if(!usedA){usedA=true;ev('audit-used')}})});
+
+  /* ---- sankey ---- */
+  (function(){
+    var svg=document.getElementById('sk');if(!svg)return;
+    var NS='http://www.w3.org/2000/svg';
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var src=[['Ads',0.22],['Events',0.38,1],['Content',0.18],['Referrals',0.22]];
+    var L=[],y=14,H=262,gap=12,tot=H-gap*3;
+    var midY=40,midH=200,endY=80,endH=120;
+    var gL=document.getElementById('sk-links'),gD=document.getElementById('sk-dots'),gN=document.getElementById('sk-nodes');
+    var my=midY,ey=endY;
+    src.forEach(function(c){
+      var h=tot*c[1],mh=midH*c[1],eh=endH*(c[2]?0.52:c[1]*0.62);
+      var x0=120,x1=330,cy0=y+h/2,cy1=my+mh/2;
+      var d='M'+x0+','+cy0+' C'+(x0+110)+','+cy0+' '+(x1-110)+','+cy1+' '+x1+','+cy1;
+      var p=el('path',{d:d,'class':'sk-link'+(c[2]?' hot':''),'stroke-width':Math.max(4,mh)},gL);
+      L.push({p:p,hot:!!c[2],w:mh});
+      var g=el('g',{'class':'sk-node'},gN);
+      el('rect',{x:8,y:y,width:112,height:h,rx:6},g);
+      el('text',{x:18,y:y+h/2+4},g).textContent=c[0];
+      y+=h+gap;my+=mh;
+    });
+    // pipeline -> revenue
+    var mids=[['M450,'+(midY+midH*0.5)+' C540,'+(midY+midH*0.5)+' 560,'+(endY+endH/2)+' 630,'+(endY+endH/2),endH,1]];
+    mids.forEach(function(m){var p=el('path',{d:m[0],'class':'sk-link hot','stroke-width':m[1]},gL);L.push({p:p,hot:true,w:m[1]})});
+    var g2=el('g',{'class':'sk-node'},gN);el('rect',{x:330,y:midY,width:120,height:midH,rx:6},g2);el('text',{x:346,y:midY+midH/2},g2).textContent='Pipeline';el('text',{x:346,y:midY+midH/2+18,'class':'sub'},g2).textContent='opportunities';
+    var g3=el('g',{'class':'sk-node'},gN);el('rect',{x:630,y:endY,width:122,height:endH,rx:6},g3);el('text',{x:646,y:endY+endH/2},g3).textContent='Revenue';el('text',{x:646,y:endY+endH/2+18,'class':'sub'},g3).textContent='closed-won';
+    // particles
+    var dots=[];
+    L.forEach(function(l){var len=l.p.getTotalLength(),n=l.hot?7:3;for(var i=0;i<n;i++)dots.push({l:l,len:len,t:Math.random(),v:(l.hot?.0032:.0024)*(0.8+Math.random()*.4),off:(Math.random()-.5)*l.w*.6,c:el('circle',{r:l.hot?3.2:2.4,'class':'sk-dot'+(l.hot?' hot':'')},gD)})});
+    function place(){dots.forEach(function(d){var pt=d.l.p.getPointAtLength(d.t*d.len);d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y+d.off)})}
+    place();
+    if(reduced)return;
+    var on=false,raf=null;
+    function fr(){if(!on){raf=null;return}dots.forEach(function(d){d.t+=d.v;if(d.t>1)d.t-=1});place();raf=requestAnimationFrame(fr)}
+    new IntersectionObserver(function(es){on=es[0].isIntersecting&&!document.hidden;if(on&&!raf)raf=requestAnimationFrame(fr)}).observe(svg);
+  })();
+
+  /* ---- forecast ---- */
+  (function(){
+    var svg=document.getElementById('fc');if(!svg)return;var NS='http://www.w3.org/2000/svg';
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var X0=46,X1=700,Y0=240,Y1=24,N=12;
+    var plan=[],act=[],acc=[0,3,7,11,14,19,24,28,31,36,41,46,50];
+    for(var i=0;i<=N;i++){plan.push(51*Math.pow(i/N,1.06));act.push(acc[i])}
+    function px(i){return X0+(X1-X0)*i/N}function py(v){return Y0-(Y0-Y1)*v/56}
+    var g=el('g',{'class':'fc-grid'});
+    [0,0.5,1].forEach(function(f){var yy=py(56*f*0.9);el('line',{x1:X0,x2:X1,y1:yy,y2:yy},g)});
+    'JFMAMJJASOND'.split('').forEach(function(m,i){el('text',{x:px(i+1)-3,y:Y0+20,'class':'fc-ax'}).textContent=m});
+    var up=[],dn=[];for(i=0;i<=N;i++){var w=1+5.5*Math.sin(Math.PI*i/N)+ (i/N)*1.2;up.push(px(i)+','+py(plan[i]+w));dn.unshift(px(i)+','+py(Math.max(0,plan[i]-w)))}
+    el('polygon',{points:up.concat(dn).join(' '),'class':'fc-band'});
+    el('polyline',{points:plan.map(function(v,i){return px(i)+','+py(v)}).join(' '),'class':'fc-plan'});
+    var a=el('polyline',{points:act.map(function(v,i){return px(i)+','+py(v)}).join(' '),'class':'fc-act'});
+    var dot=el('circle',{cx:px(N),cy:py(act[N]),r:6,'class':'fc-end',opacity:0});
+    var t1=el('text',{x:px(N)-6,y:py(plan[N])-16,'text-anchor':'end','class':'fc-tag',opacity:0});t1.textContent='forecast vs actual: 1 win apart';
+    el('text',{x:X0-8,y:Y1+4,'text-anchor':'end','class':'fc-ax'}).textContent='wins';
+    var L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=reduced?0:L;
+    function go(){a.style.transition='stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)';a.style.strokeDashoffset=0;setTimeout(function(){dot.setAttribute('opacity',1);t1.setAttribute('opacity',1)},reduced?0:2100)}
+    if(reduced){go();return}
+    var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();go()}},{threshold:.5});io2.observe(svg);
+  })();
+
+  /* ---- quick audit ---- */
+  (function(){
+    var ids=['a-leads','a-opp','a-win','a-deal'],f={};ids.forEach(function(i){f[i]=document.getElementById(i)});
+    if(!f['a-leads'])return;
+    function v(i){var x=parseFloat(f[i].value);return isFinite(x)&&x>=0?x:0}
+    function money(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n)}
+    function run(){
+      var leads=v('a-leads'),opp=Math.min(100,v('a-opp'))/100,win=Math.min(100,v('a-win'))/100,deal=v('a-deal');
+      var o=leads*opp,w=o*win,rev=w*deal*12;
+      document.getElementById('a-o1').textContent=o.toFixed(o<10?1:0);
+      document.getElementById('a-o2').textContent=w.toFixed(w<10?1:0);
+      document.getElementById('a-rev').innerHTML=money(rev)+'<small>/ year from inbound</small>';
+      var plus=leads*Math.min(1,opp+0.02)*win*deal*12-rev;
+      document.getElementById('a-lift').textContent=rev>0?'+2 pts on lead-to-opp = +'+money(plus)+' / year':'';
+      var look;
+      if(leads===0||deal===0)look='Fill in your numbers to see where to start.';
+      else if(opp<0.08)look='Lead quality. Most leads never become opportunities, so scoring and routing come first.';
+      else if(win<0.18)look='Qualification and ICP. Plenty of pipeline, but too little of it closes.';
+      else if(leads<150)look='Channels and attribution. The funnel converts well, so the next lever is more of the right leads.';
+      else look='Forecasting and capacity. The funnel is healthy, so the next win is predicting it and staffing for it.';
+      document.getElementById('a-look').textContent=look;
+    }
+    ids.forEach(function(i){f[i].addEventListener('input',run)});run();
+  })();
+
+  /* ---- status bar: current cell ---- */
+  var cells=[].slice.call(document.querySelectorAll('section.cell[id], section.hero'));
+  var names={ask:'console',clients:'clients.sql',services:'services.sql',how:'how_it_works.sql',engage:'ways_to_start.sql',work:'faddom_leads.sql + plot.py',score:'score_lead.py',attr:'attribution.py',forecast:'forecast.py',audit:'quick_audit.py',reads:'resources/',beyond:'beyond.sql',faq:'faq.md',who:'whoami'};
+  var sb=document.getElementById('sb-cell');
+  addEventListener('scroll',function(){var y=scrollY+innerHeight*.4,c='home.sql';cells.forEach(function(s){if(s.offsetTop<=y)c=names[s.id]||'home.sql'});sb.textContent=c},{passive:true});
+})();
+</script>
+</body>
+</html>
