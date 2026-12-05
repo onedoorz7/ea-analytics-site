@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a1652">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build a Sales Forecast From Your CRM Data | EA Analytics</title>
+<meta name="description" content="A step-by-step method for B2B startups to forecast revenue from CRM data: your own stage conversion, three forecast views, pipeline coverage and accuracy tracking.">
+<meta property="og:title" content="How to Build a Sales Forecast From Your CRM Data">
+<meta property="og:description" content="Weighted pipeline, run-rate and rep commit: how to build a startup forecast you can defend to the board.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/sales-forecast-from-crm-data">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/sales-forecast-from-crm-data">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Build a Sales Forecast From Your CRM Data","description":"A step-by-step method for B2B startups to forecast revenue from CRM data: your own stage conversion, three forecast views, pipeline coverage and accuracy tracking.","image":"https://ea-analytics.com/assets/og-image.png","url":"https://ea-analytics.com/resources/sales-forecast-from-crm-data","mainEntityOfPage":"https://ea-analytics.com/resources/sales-forecast-from-crm-data","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","about":["Sales forecasting","Pipeline coverage","CRM","RevOps","Revenue forecasting"],"author":{"@type":"Person","@id":"https://ea-analytics.com/#elisha","name":"Elisha Amir","url":"https://ea-analytics.com/about"},"publisher":{"@type":"Organization","@id":"https://ea-analytics.com/#business","name":"EA Analytics","logo":{"@type":"ImageObject","url":"https://ea-analytics.com/assets/og-image.png"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate should a startup sales forecast be?","acceptedAnswer":{"@type":"Answer","text":"Accuracy depends on deal volume: with few, large deals, a single slipped deal moves the number. Forecast a range, track how each result lands against it, and expect the range to narrow as you recalibrate every quarter."}},{"@type":"Question","name":"How much CRM history do I need to forecast?","acceptedAnswer":{"@type":"Answer","text":"Six months of closed deals is a workable start, as long as each deal has a created date, close date, amount and stage. A full year also captures seasonality."}},{"@type":"Question","name":"Should we use a forecasting tool or a spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"At seed to Series B, a spreadsheet or dashboard fed directly from the CRM works well. A dedicated tool makes sense once the method is stable and the team is large enough to need forecast roll-ups."}},{"@type":"Question","name":"What is a good pipeline coverage ratio?","acceptedAnswer":{"@type":"Answer","text":"It comes from your own win rate: divide 1 by it. A 25% win rate needs about 4x coverage of the target, and a 40% win rate about 2.5x."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ea-analytics.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://ea-analytics.com/resources"},{"@type":"ListItem","position":3,"name":"How to Build a Sales Forecast From Your CRM Data","item":"https://ea-analytics.com/resources/sales-forecast-from-crm-data"}]}]}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../" class="nav-logo">EA <span>Data & Analytics</span></a>
+  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-links">
+    <a href="../#outcomes">Services</a>
+    <a href="../resources" class="active">Resources</a>
+    <a href="../blog">Blog</a>
+    <a href="../about">About</a>
+    <a href="../contact">Contact</a>
+    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="../resources">Resources</a><span>&rarr;</span>How to Build a Sales Forecast From Your CRM Data
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>How to Build a Sales Forecast From Your CRM Data</h1>
+    <p>By Elisha Amir | EA Analytics &bull; 7 min read</p>
+  </div>
+</section>
+
+<div class="article-body">
+
+    <div class="article-callout">
+        <strong>The short answer:</strong> Build the forecast from three views of the same CRM data: weighted pipeline using your own historical stage conversion, a run-rate view of how new pipeline turns into wins, and your reps' commit. When the three agree, you can stand behind the number. When they diverge, you know exactly where to look.
+    </div>
+
+    <h2>Is your team ready for a forecast?</h2>
+    <p>Forecasting is one of the more advanced pieces of GTM analytics, and the right time for it depends on the company's stage. For most early-stage startups, three things come first and pay off sooner:</p>
+    <ul>
+        <li><strong>A clear ICP</strong> built from your own closed-won deals (see <a href="finding-your-icp">How to find your ICP</a>)</li>
+        <li><strong>Lead scoring</strong>, so the team works the best-fit leads first</li>
+        <li><strong>Measuring and comparing marketing channels</strong> all the way to revenue (see <a href="b2b-attribution-for-startups">B2B attribution for startups</a>)</li>
+    </ul>
+    <p>A forecast becomes worth building once deals close at a steady pace, the stages are defined and used the same way by everyone, and the board or the hiring plan depends on the number. The method below is for that point.</p>
+
+    <h2>Why startup forecasts drift</h2>
+    <p>Most early-stage forecasts start as a spreadsheet export with a few manual adjustments. They drift for predictable reasons:</p>
+    <div class="article-grid-2">
+        <div class="article-card">
+            <h4>Close dates slide</h4>
+            <p>Deals get pushed month after month, and the pipeline for "this quarter" stays full of deals that will close later, or never.</p>
+        </div>
+        <div class="article-card">
+            <h4>Stage probabilities are CRM defaults</h4>
+            <p>The 10% / 40% / 80% values that came with the CRM describe someone else's sales process.</p>
+        </div>
+        <div class="article-card">
+            <h4>Stale deals stay open</h4>
+            <p>Opportunities with no activity for months still count toward pipeline and inflate the weighted number.</p>
+        </div>
+        <div class="article-card">
+            <h4>Nobody checks the last forecast</h4>
+            <p>Each month's number is new, and the gap between last month's forecast and the result goes unmeasured.</p>
+        </div>
+    </div>
+
+    <h2>The data you need</h2>
+    <p>For every closed deal, won or lost: created date, close date, amount, source, and the stage history (the date each deal entered each stage). Six months of closed deals is a workable start. A full year also captures seasonality. If stage history is missing, start recording it today and use created and close dates in the meantime.</p>
+
+    <h2>Step 1: Measure your own stage conversion</h2>
+    <p>For each stage, look at every deal that reached it and count how many went on to close-won. That share is your stage probability. Do the same for time: how many days deals typically spend between each stage and the close.</p>
+    <p>Split it by segment when the numbers differ: inbound and outbound deals, or small and large accounts, often convert at very different rates. Use whichever split your data supports with enough deals in each group.</p>
+
+    <h2>Step 2: Clean the open pipeline</h2>
+    <ul>
+        <li>Close dates already in the past: update them or close the deal</li>
+        <li>No activity for longer than your typical sales cycle: review with the owner</li>
+        <li>Missing amount or stage: fill it in or exclude the deal from the forecast</li>
+        <li>Duplicates: merge them</li>
+    </ul>
+    <p>This step alone often changes the number more than any model does.</p>
+
+    <h2>Step 3: Build three views</h2>
+    <div class="article-grid">
+        <div class="article-card">
+            <h4>Weighted pipeline</h4>
+            <p>Each open deal's amount times your own probability for its stage, summed for deals expected to close in the period.</p>
+        </div>
+        <div class="article-card">
+            <h4>Run-rate</h4>
+            <p>Pipeline created per month, times your win rate, shifted by your typical cycle length. This captures deals that do not exist yet.</p>
+        </div>
+        <div class="article-card">
+            <h4>Rep commit</h4>
+            <p>What each owner expects to close, deal by deal. It adds judgment the data cannot see, like a champion leaving.</p>
+        </div>
+    </div>
+    <p>Put the three side by side. If weighted pipeline sits well above commit, look for stale deals. If run-rate sits well below both, pipeline creation has slowed, and next quarter needs attention now.</p>
+
+    <h2>Step 4: Check pipeline coverage</h2>
+    <p>Coverage is open pipeline divided by the target for the period. The coverage you need comes from your own win rate: with a 25% win rate, you need about 4x coverage; with 40%, about 2.5x. Use your measured win rate here, and update it each quarter.</p>
+
+    <h2>Step 5: Track accuracy and recalibrate</h2>
+    <p>Record each forecast with its date. At the end of the period, compare it with the result and note what moved: deals that slipped, deals that came from nowhere, deals lost late. Recalibrate stage probabilities every quarter as new deals close. A forecast that is measured every month gets tighter every quarter.</p>
+    <p>For an example with client data, the <a href="../case-studies/faddom">Faddom case study</a> shows a full-year forecast that ended up off by one win.</p>
+
+    <h2>What to show the board</h2>
+    <p>One page: the forecast as a range, the three views behind it, coverage against target, and what changed since last month. A board can work with uncertainty when it can see where the number comes from.</p>
+
+    <h2>Common questions</h2>
+    <h3>How accurate should a startup sales forecast be?</h3>
+    <p>Accuracy depends on deal volume: with few, large deals, a single slipped deal moves the number. Forecast a range, track how each result lands against it, and expect the range to narrow as you recalibrate every quarter.</p>
+    <h3>How much CRM history do I need to forecast?</h3>
+    <p>Six months of closed deals is a workable start, as long as each deal has a created date, close date, amount and stage. A full year also captures seasonality.</p>
+    <h3>Should we use a forecasting tool or a spreadsheet?</h3>
+    <p>At seed to Series B, a spreadsheet or dashboard fed directly from the CRM works well. A dedicated tool makes sense once the method is stable and the team is large enough to need forecast roll-ups.</p>
+    <h3>What is a good pipeline coverage ratio?</h3>
+    <p>It comes from your own win rate: divide 1 by it. A 25% win rate needs about 4x coverage of the target, and a 40% win rate about 2.5x.</p>
+
+    <div class="article-callout">
+        <strong>Related:</strong> <a href="when-startups-need-revops">When does a startup need RevOps?</a> covers the CRM foundation a forecast depends on.
+    </div>
+
+</div>
+
+<section class="footer-cta">
+  <div class="footer-cta-inner">
+    <h2>Want a forecast you can defend to the board?</h2>
+    <p>Book a free 30-minute data audit call. We'll look at your pipeline data together and see what it can support.</p>
+    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="hero-cta" target="_blank" rel="noopener">Book a free data audit call</a>
+    <p class="alt-contact">Or reach out: <a href="mailto:info@ea-analytics.com?subject=Forecasting%20Inquiry">info@ea-analytics.com</a> &bull; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-left">EA Analytics</div>
+  <div class="footer-links">
+    <a href="../resources">Resources</a>
+    <a href="../blog">Blog</a>
+    <a href="../about">About</a>
+    <a href="../contact">Contact</a>
+    <a href="../privacy-policy">Privacy Policy</a>
+    <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>
+  </div>
+  <div class="footer-right">&copy; 2026 EA Analytics</div>
+</footer>
+
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
