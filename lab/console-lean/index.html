@@ -71,7 +71,7 @@ h2{font:800 clamp(28px,3.4vw,42px)/1.12 var(--head);letter-spacing:-.025em;max-w
 
 /* hero */
 .hero{padding-top:72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center}
+.hero .wrap{display:block}
 .q{font:15px/1.8 var(--mono);color:var(--ink);white-space:pre-wrap;min-height:3.6em;margin-bottom:18px}
 .caret{display:inline-block;width:.6em;height:1.1em;background:var(--kw);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -96,8 +96,8 @@ h1 em{font-style:normal;color:var(--kw)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,0) 45%,rgba(11,15,26,.75)),repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none}
 .ph::before{content:"";position:absolute;inset:0;background:#e9bf63;mix-blend-mode:color;opacity:.38;z-index:1;pointer-events:none}
 .me-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font:12.5px/1.6 var(--head);color:#e8eaf0}
-.mini{display:none;align-items:center;gap:12px;margin:-8px 0 24px}
-.mini img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) sepia(.35) contrast(1.1);border:2px solid var(--kw)}
+.mini{display:flex;align-items:center;gap:14px;margin:-6px 0 28px}
+.mini img{width:60px;height:60px;border-radius:50%;object-fit:cover;filter:grayscale(1) sepia(.35) contrast(1.1);border:2px solid var(--kw)}
 .mini b{display:block;font:700 15px var(--head)}
 .mini span{font:12.5px var(--head);color:var(--dim)}
 [data-theme="light"] .mini img{filter:none;border-color:#fff;box-shadow:0 2px 8px rgba(20,24,35,.15)}
@@ -234,7 +234,7 @@ footer a{color:var(--dim);text-decoration:none}
       <div class="kick dash-only">For B2B startups, seed to Series B</div>
       <h1>RevOps &amp; analytics <em>for GTM&nbsp;teams.</em></h1>
       <p class="sub">Lead scoring, pipeline attribution, forecasts and a CRM your team trusts. Built from the data you already have.</p>
-      <div class="mini"><picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="" width="52" height="52"></picture><div><b>Elisha Amir</b><span>RevOps &amp; data analytics &middot; ex-Riskified</span></div></div>
+      <div class="mini"><picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="60" height="60" fetchpriority="high"></picture><div><b>Elisha Amir</b><span>RevOps &amp; data analytics &middot; ex-Riskified</span></div></div>
       <div class="ctas">
         <a class="btn pri" href="#work">See the work &darr;</a>
         <a class="tl" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Or book a free 30-minute call</a>
@@ -245,13 +245,6 @@ footer a{color:var(--dim);text-decoration:none}
         <div><b>&plusmn;1</b><span>win off on a full-year forecast</span></div>
       </div>
     </div>
-    <figure class="me">
-      <div class="me-top" aria-hidden="true"><i></i><i></i><i></i><span>whoami</span></div>
-      <div class="ph">
-        <picture><source srcset="/assets/profile-600.webp" type="image/webp"><img src="/assets/profile-600.jpg" alt="Elisha Amir" width="600" height="600" fetchpriority="high"></picture>
-        <figcaption class="me-cap"><b>Elisha Amir</b>RevOps &amp; data analytics<br><span class="str">ex-Riskified &middot; 7 years in data &middot; MBA</span></figcaption>
-      </div>
-    </figure>
   </div>
 </section>
 
