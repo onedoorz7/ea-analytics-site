@@ -239,7 +239,7 @@ footer{position:relative;z-index:1;background:var(--bg)}
 }
 @media (max-width:999px){
   .objcap{display:none}
-  .objspace{display:block;height:min(78vw,330px);margin:-10px 0 18px}
+  .objspace{display:block;height:min(92vw,380px);margin:-10px 0 14px}
   .quotes{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
@@ -447,7 +447,8 @@ footer{position:relative;z-index:1;background:var(--bg)}
   /* funnel: stage leak points and pass rates (today vs improved) */
   var U=[.17,.35,.53,.71],K1=[.55,.62,.55,.45],K2=[.8,.85,.8,.72];
   var RINGS=[0,U[0],U[1],U[2],U[3],1];
-  var seed=new Float32Array(N),ang=new Float32Array(N),ring=new Float32Array(N),e1=new Uint8Array(N),e2=new Uint8Array(N);
+  var seed=new Float32Array(N),ang=new Float32Array(N),ring=new Float32Array(N),e1=new Uint8Array(N),e2=new Uint8Array(N),Q=new Float32Array(N*4),rj=new Int8Array(N),pu=new Float32Array(N);
+  var fx=[0,0,0,0],fTop=0,fBot=0,won=0,phase=0,scanU=-1,cyc0=performance.now();
   var tB=new Float32Array(N*3),gB=new Int8Array(N),tG=new Float32Array(N*3),gG=new Int8Array(N),tS=new Float32Array(N*3),gS=new Uint8Array(N);
   /* Faddom tiers: conversion = wins / leads */
   var conv=[23/458,30/1452,4/1698,0],avg=57/4273,BX=[-.84,-.28,.28,.84],BW=.15,Y0=.68,HM=1.5;
@@ -458,11 +459,11 @@ footer{position:relative;z-index:1;background:var(--bg)}
   var bw=0;for(j=0;j<4;j++)bw+=BH[j]+.12;
   for(var i=0;i<N;i++){
     var k=i*3,q=[rnd(),rnd(),rnd(),rnd()],x;
-    seed[i]=rnd();ang[i]=rnd()*6.2832;
+    seed[i]=rnd();ang[i]=rnd()*6.2832;Q[i*4]=q[0];Q[i*4+1]=q[1];Q[i*4+2]=q[2];Q[i*4+3]=q[3];
     x=0;while(x<4&&q[x]<K1[x])x++;e1[i]=x;
     x=0;while(x<4&&q[x]<K2[x])x++;e2[i]=x;
     ring[i]=-1;
-    if(rnd()<.22){var p=rnd()*tot;for(j=0;j<5;j++){p-=fr(RINGS[j]);if(p<=0)break}ring[i]=RINGS[j]}
+    if(rnd()<.22){var p=rnd()*tot;for(j=0;j<5;j++){p-=fr(RINGS[j]);if(p<=0)break}ring[i]=RINGS[j];rj[i]=j}
     /* bars */
     var r=rnd();
     if(r<.15){gB[i]=-1;if(rnd()<.5){tB[k]=-1.2+2.4*rnd();tB[k+2]=[-.45,-.15,.15,.45][rnd()*4|0]}else{tB[k]=-1.2+(rnd()*6|0)*.48;tB[k+2]=-.45+.9*rnd()}tB[k+1]=Y0}
@@ -483,18 +484,19 @@ footer{position:relative;z-index:1;background:var(--bg)}
   }
   var hlB=-1,hlN=-1;
   var o={x:0,y:0,z:0,a:0,c:0};
-  function funnel(i,t,E){
+  function funnel(i,t,all){
     var u,th;
-    if(ring[i]>=0){u=ring[i];th=ang[i];o.x=fr(u)*Math.cos(th);o.y=fy(u);o.z=fr(u)*Math.sin(th);o.a=.3;o.c=0;return}
-    u=frac(seed[i]+t*.055);th=ang[i]+u*2.4;var e=E[i],r,y;
+    if(ring[i]>=0){u=ring[i];th=ang[i];var rr=rj[i],f=all||(rr===0?fTop:rr===5?fBot:fx[rr-1]);o.x=fr(u)*Math.cos(th);o.y=fy(u);o.z=fr(u)*Math.sin(th);o.a=f?.55:.3;o.c=f?1:0;return}
+    u=frac(seed[i]+t*.055);th=ang[i]+u*2.4;var e=0,b4=i*4,r,y;while(e<4&&Q[b4+e]<((all||fx[e])?K2[e]:K1[e]))e++;
+    if(!all){if(e===4&&u<pu[i])won++;pu[i]=u}
     if(e<4&&u>U[e]){var d=(u-U[e])/.22;if(d>1){o.a=0;o.x=o.y=o.z=0;return}r=fr(U[e])+d*.75;y=fy(U[e])+d*d*.6;o.a=.7*(1-d);o.c=2}
     else{r=fr(u);y=fy(u);o.a=.85;o.c=(e===4&&u>U[3])?1:0;if(e===4&&u>.9){y+=(u-.9)*2.6;o.a=.95*(1-(u-.9)/.1)}}
     o.a*=Math.min(1,u*14);o.x=r*Math.cos(th);o.y=y;o.z=r*Math.sin(th);
   }
   function shape(s,i,t){
     var k=i*3;
-    if(s===0){funnel(i,t,e1);return}
-    if(s===4){funnel(i,t,e2);return}
+    if(s===0){funnel(i,t,false);return}
+    if(s===4){funnel(i,t,true);return}
     if(s===1){o.x=tB[k];o.y=tB[k+1];o.z=tB[k+2];var g=gB[i];
       if(g===-1){o.a=.28;o.c=0}else if(g===-2){o.a=.8;o.c=2}else{o.a=.85;o.c=(g===0||g===hlB)?1:0;if(hlB>=0&&g!==hlB&&g!==0)o.a=.4}
       var w=Math.sin(t*1.3+seed[i]*6)*.006;o.x+=w;return}
@@ -506,16 +508,16 @@ footer{position:relative;z-index:1;background:var(--bg)}
     var b=1+.035*Math.sin(tS[k+1]*5+t*1.4);o.x=tS[k]*b;o.y=tS[k+1]*b;o.z=tS[k+2]*b;o.a=.55;o.c=gS[i];
   }
   var LB={
-    0:[[0,'leads'],[U[0],'MQL'],[U[1],'SQL'],[U[2],'opportunity'],[U[3],'proposal'],[1,'won']],
+    0:[[0,'leads',''],[U[0],'MQL','scored'],[U[1],'SQL','routed'],[U[2],'opportunity','prioritized'],[U[3],'proposal','forecast'],[1,'won','']],
     1:[[BX[0],Y0+.12,-.62,'Prime ICP','5.0%'],[BX[1],Y0+.12,-.62,'Strong ICP','2.1%'],[BX[2],Y0+.12,-.62,'ACP','0.2%'],[BX[3],Y0+.12,-.62,'Out of scope','0%'],[-1.05,Y0-AH-.09,-.3,'avg 1.3%','']],
     2:[[0,.5,0,'RevOps',''],[SAT[1][0],SAT[1][1]-.28,SAT[1][2],'Lead scoring',''],[SAT[2][0],SAT[2][1]-.28,SAT[2][2],'Attribution',''],[SAT[3][0],SAT[3][1]-.28,SAT[3][2],'Forecasting','']]
   };
   LB[4]=LB[0];
-  var CAP=["<b>fig. 1</b> Your funnel. Each dot is a lead. Most leak out on the way down; the <i class=hc></i> ones close.",
+  var CAP=["<b>fig. 1</b> Your funnel, before and after. Each dot is a lead. With clean data, scoring and routing, far more of them reach won.",
     "<b>fig. 2</b> Faddom's leads by tier. Prime ICP converts at 3.8x the average.",
     "<b>fig. 3</b> RevOps at the core, with scoring, attribution and forecasting built on it.",
     "<b>fig. 4</b> One clean dataset the whole GTM team works from.",
-    "<b>fig. 5</b> The goal: fewer leaks, more <i class=hc></i> at the bottom."];
+    "<b>fig. 5</b> Your funnel with the leaks fixed. More <i class=hc></i> dots reach won."];
   var cap=document.getElementById('objcap'),capS=-1;
   var secs=[].slice.call(document.querySelectorAll('[data-shape]')),sp=document.querySelector('.objspace'),ft=document.querySelector('footer');
   var W,H,D,buf=[],cnt=[];for(j=0;j<15;j++){buf.push(new Float32Array(N*3));cnt.push(0)}
@@ -537,6 +539,8 @@ footer{position:relative;z-index:1;background:var(--bg)}
   function draw(now){
     now=now||performance.now();var dt=Math.min(.05,(now-last)/1000);last=now;
     var t=reduced?0:(now-t0)/1000;
+    var ct=reduced?99:(now-cyc0)/1000;if(!reduced&&ct>24){cyc0=now;ct=0;won=0}
+    scanU=(ct-5)/4;fTop=scanU>=0;fBot=scanU>=1;for(var x=0;x<4;x++)fx[x]=scanU>=U[x];phase=scanU<0?0:scanU<1?1:2;
     if(!reduced&&!drag){spin+=dt*.2+vY;vY*=.92}else if(drag)spin+=0;
     /* scroll state */
     var focus=H*.5,idx=0;for(var s=0;s<secs.length;s++)if(secs[s].getBoundingClientRect().top<=focus)idx=s;
@@ -548,7 +552,8 @@ footer{position:relative;z-index:1;background:var(--bg)}
     /* layout */
     var mob=W<1000,ox,oy,S,ga=1,la=1;
     if(!mob){var cr=Math.max(0,(W-1240)/2)+28+Math.min(560,W*.46);ox=(cr+W)/2+10;oy=H*.53;S=Math.min((W-cr)/2.9,H*.34,300)}
-    else{var r=sp.getBoundingClientRect(),c0=r.top+r.height/2,kk=cl((50-r.top)/(H*.6),0,1);ox=W*.45;oy=c0+(H*.5-c0)*kk;S=Math.min(W*.3,r.height*.44);ga=1-.85*kk;la=(1-kk)*(1-kk)}
+    else{var r=sp.getBoundingClientRect(),c0=r.top+r.height/2,kk=cl((50-r.top)/(H*.6),0,1);ox=W*.4;oy=c0+(H*.5-c0)*kk;S=Math.min(W*.28,r.height*.38);ga=1-kk;la=(1-kk)*(1-kk)}
+    if(ga<.01){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!reduced)requestAnimationFrame(draw);return}
     var wb=(A===1?1-w:0)+(B===1?w:0);
     var by=-.24+.12*Math.sin(t*.45);
     var yaw=spin+dYaw+angD(spin+dYaw,by+dYaw*.0)*wb+mx*.35,pit=.3+dPit+my*.14-.08*wb;
@@ -573,12 +578,24 @@ footer{position:relative;z-index:1;background:var(--bg)}
     cx.globalCompositeOperation='source-over';
     /* labels */
     var fs=(mob?10:11.5)*D;cx.font=(dark?'500 ':'600 ')+fs+'px '+(dark?"'JetBrains Mono',monospace":"Inter,sans-serif");cx.textBaseline='middle';
-    var dim=dark?'rgba(232,234,240,':'rgba(21,26,38,';
+    var dim=dark?'rgba(232,234,240,':'rgba(21,26,38,',gold=dark?'rgba(242,197,106,':'rgba(36,89,214,';
+    var w0=((A===0?1-w:0)+(B===0?w:0))*la;
+    if(w0>.03){
+      if(phase===1){var su=scanU,sr=fr(su),sY=fy(su);cx.beginPath();for(var a2=0;a2<=72;a2++){var th2=a2/72*6.2832,X2=sr*Math.cos(th2),Z2=sr*Math.sin(th2),xa=X2*cy-Z2*sy,za=X2*sy+Z2*cy,ya=sY*cp-za*spn,zb=sY*spn+za*cp,pq=Dp/(Dp+zb);var qx=(ox+xa*S*pq)*D,qy=(oy+ya*S*pq)*D;a2?cx.lineTo(qx,qy):cx.moveTo(qx,qy)}
+        cx.strokeStyle=gold+(.9*w0)+')';cx.lineWidth=2*D;cx.shadowColor=dark?'#f2c56a':'#2459d6';cx.shadowBlur=14*D;cx.stroke();cx.shadowBlur=0}
+      var hx=(ox-(mob?.98:1.05)*S)*D,hy=(oy-S*(mob?1.02:1.0)-(mob?40:62))*D;cx.textAlign='left';
+      cx.fillStyle=(phase===2?gold:dim)+(.8*w0)+')';cx.fillText(['today \u00b7 leads leak at every stage','applying RevOps\u2026','with EA Analytics \u00b7 clean, scored, routed, forecast'][phase],hx,hy);
+      cx.font=(dark?'700 ':'700 ')+(mob?15:19)*D+'px '+(dark?"'JetBrains Mono',monospace":"Inter,sans-serif");
+      cx.fillStyle=dim+(.9*w0)+')';cx.fillText('closed-won ',hx,hy+(mob?20:26)*D);var cw=cx.measureText('closed-won ').width;
+      cx.fillStyle=gold+w0+')';cx.fillText(String(Math.floor(won/3)).padStart(4,'0')+(phase===2?'  \u25b2':''),hx+cw,hy+(mob?20:26)*D);
+      cx.font=(dark?'500 ':'600 ')+fs+'px '+(dark?"'JetBrains Mono',monospace":"Inter,sans-serif");
+    }
     [[A,1-w],[B,w]].forEach(function(p,pi){
       if(pi===1&&B===A)return;var L=LB[p[0]],al=p[1]*la;if(!L||al<.05)return;al=A===B?la:al;
       L.forEach(function(lb){var X,Y,Z;
-        if(lb.length===2){/* funnel: screen-aligned, right side */var u=lb[0];X=fr(u)+.14;Y=fy(u)+(u===1?.02:0);Z=0;
-          var y3=Y*cp,z3=Y*spn,p3=Dp/(Dp+z3);cx.textAlign='left';cx.fillStyle=dim+(.55*al)+')';cx.fillText(lb[1],(ox+X*S*p3)*D,(oy+y3*S*p3)*D);
+        if(lb.length===3){/* funnel: screen-aligned, right side */var u=lb[0];X=fr(u)+.14;Y=fy(u)+(u===1?.02:0);Z=0;
+          var fxd=p[0]===4||(u===0?fTop:u===1?fBot:fx[U.indexOf(u)]);
+          var y3=Y*cp,z3=Y*spn,p3=Dp/(Dp+z3);cx.textAlign='left';cx.fillStyle=fxd&&lb[2]&&!(mob&&u===0)?gold+(.95*al)+')':dim+(.55*al)+')';var sfx=fxd&&lb[2]&&!(mob&&u===0);cx.fillText(sfx?lb[1]+' \u00b7 '+lb[2]:lb[1],(ox+X*S*p3)*D,(oy+y3*S*p3)*D);
           cx.fillStyle=dim+(.25*al)+')';cx.fillRect((ox+(fr(u)+.02)*S*p3)*D,(oy+y3*S*p3)*D,(.09*S*p3)*D,D);return}
         X=lb[0];Y=lb[1];Z=lb[2];var x1=X*cy-Z*sy,z1=X*sy+Z*cy,y2=Y*cp-z1*spn,z2=Y*spn+z1*cp,p3=Dp/(Dp+z2);
         var sx=(ox+x1*S*p3)*D,syy=(oy+y2*S*p3)*D;cx.textAlign='center';
