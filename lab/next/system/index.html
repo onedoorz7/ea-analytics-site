@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design system | EA Analytics</title>
+<meta name="description" content="Design system preview for the EA Analytics site.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Design system | EA Analytics">
+<meta property="og:description" content="Design system preview for the EA Analytics site.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ea-analytics.com/system/">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/system/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/lab/next/"><i></i>EA<span>&nbsp;Analytics</span></a>
+  <nav class="links" aria-label="Main"><a href="/lab/next/case-studies/">Work</a><a href="/lab/next/#services">Services</a><a href="/lab/next/resources">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/lab/next/case-studies/">Work</a><a href="/lab/next/#services">Services</a><a href="/lab/next/resources">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a><a href="/lab/next/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> open design_system.md</div>
+    <div class="kick dash-only">Design system</div>
+    <h1>One system, <em>every page.</em></h1>
+    <p class="sub">Every building block of the new site in one place. Switch between Code and Dashboard at the top to see both views.</p>
+    <div class="ctas"><a class="btn pri" href="#blocks">See the blocks <span class="ar">&darr;</span></a><a class="tl" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Text link style</a></div>
+  </div>
+</section>
+
+<section id="blocks">
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- type</span><span class="dash-only">Type</span></div>
+    <h2 class="rv">Headings carry the page. <em>One accent word at most.</em></h2>
+    <p class="lede rv">Body copy stays in Inter at a comfortable size, with dimmed colour for supporting text so the headings and numbers lead. Kicker labels above each section read like code comments in the dark view and like dashboard labels in the light view.</p>
+    <div class="ctas rv" style="margin-top:26px"><a class="btn pri" href="#">Primary button <span class="ar">&rarr;</span></a><a class="btn ghost" href="#">Secondary button</a><a class="btn pri sm" href="#">Small</a><a class="more" href="#">Card link &rarr;</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- numbers</span><span class="dash-only">Numbers</span></div>
+    <h2 class="rv">Numbers count up when they arrive.</h2>
+    <div class="stats rv">
+      <div class="stat"><b data-count="3.8" data-suf="x">3.8x</b><span>top tier vs average</span></div>
+      <div class="stat"><b data-count="4273">4,273</b><span>leads scored</span></div>
+      <div class="stat"><b data-count="21" data-suf=" days">21 days</b><span>to first findings</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- cards</span><span class="dash-only">Cards</span></div>
+    <h2 class="rv">Cards lift a little on hover.</h2>
+    <div class="cards rvs">
+      <a class="card" href="#"><span class="tag">Guide</span><h3>How to find your ICP</h3><p>A short description of two lines, enough to decide whether to click.</p><span class="more">Read the guide &rarr;</span></a>
+      <a class="card feat" href="#"><span class="tag">Main offer</span><h3>Featured card</h3><p>A gold top edge marks the one card on a page that matters most.</p><ul class="ul"><li>List item</li><li>Another item</li></ul><span class="more">Learn more &rarr;</span></a>
+      <a class="card" href="#"><span class="tag g">Free tool</span><h3>Tool card</h3><p>Green tags mark free tools and interactive pieces.</p><span class="more">Try it &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- live pieces</span><span class="dash-only">Live pieces</span></div>
+    <h2 class="rv">Small charts draw themselves in.</h2>
+    <div class="cards">
+      <div class="card rv">
+        <svg class="spark" viewBox="0 0 300 110" role="img" aria-label="Line rising over time">
+          <line class="gd" x1="0" y1="100" x2="300" y2="100"/><line class="gd" x1="0" y1="55" x2="300" y2="55"/>
+          <path class="ar" d="M0 92 L40 88 L80 90 L120 76 L160 70 L200 52 L240 40 L300 18 L300 100 L0 100Z"/>
+          <path class="ln" d="M0 92 L40 88 L80 90 L120 76 L160 70 L200 52 L240 40 L300 18"/>
+          <circle class="pt" cx="300" cy="18" r="4"/>
+        </svg>
+      </div>
+      <div class="card rv">
+        <svg class="spark" viewBox="0 0 300 110" role="img" aria-label="Bars, the first one highlighted">
+          <line class="gd" x1="0" y1="100" x2="300" y2="100"/>
+          <rect class="bx hi" x="10" y="14" width="56" height="86" rx="3"/><rect class="bx" x="82" y="64" width="56" height="36" rx="3" style="transition-delay:.12s"/><rect class="bx" x="154" y="92" width="56" height="8" rx="3" style="transition-delay:.24s"/><rect class="bx" x="226" y="98" width="56" height="2" rx="1" style="transition-delay:.36s"/>
+        </svg>
+      </div>
+    </div>
+    <div class="term rv">
+      <div class="term-top"><span>replay.sql</span></div>
+      <div class="term-b">
+        <div class="tq"><span class="kw">SELECT</span> tier, COUNT(*) AS leads, SUM(won) AS wins
+<span class="kw">FROM</span> leads_scored  <span class="cm">-- 2 years of inbound</span>
+<span class="kw">GROUP BY</span> tier;</div>
+        <div class="to">
+          <div class="tr hd"><span>tier</span><span>leads</span><span>wins</span><span>conversion</span></div>
+          <div class="tr hot" style="--w:100%"><span>Prime ICP</span><span>458</span><span>23</span><span class="tb"><i></i></span></div>
+          <div class="tr" style="--w:41%"><span>Strong ICP</span><span>1,452</span><span>30</span><span class="tb"><i></i></span></div>
+          <div class="tf">Typed once when it scrolls into view, then the rows slide in.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- ownership</span><span class="dash-only">Ownership</span></div>
+    <h2 class="rv">Rows, splits and steps.</h2>
+    <div class="svc rv">
+      <div class="sv"><h3>Your CRM and funnel</h3><p>Responsibility rows: a name on the left, the standing work on the right.</p></div>
+      <div class="sv"><h3>Your lead flow</h3><p>They nudge on hover so the list feels responsive.</p></div>
+    </div>
+    <div class="split rv">
+      <div><h3><span class="code-only">// your team</span><span class="dash-only">Your team</span></h3><ul><li>Sells and closes</li><li>Runs campaigns</li></ul></div>
+      <div><h3><span class="code-only">// elisha</span><span class="dash-only">Elisha</span></h3><ul><li>Keeps the CRM clean</li><li>Scores and routes every lead</li></ul></div>
+    </div>
+    <ol class="steps">
+      <li><b>Step one</b><p>The gold line on each step draws in, one after another.</p></li>
+      <li><b>Step two</b><p>Used for "what the first months look like".</p></li>
+      <li><b>Step three</b><p>Three steps at most.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- faq + form</span><span class="dash-only">FAQ and forms</span></div>
+    <h2 class="rv">Questions and forms.</h2>
+    <div class="faq rv">
+      <details><summary>A question people ask</summary><p>The answer fades in when the question opens.</p></details>
+      <details><summary>Another question</summary><p>One or two sentences per answer.</p></details>
+    </div>
+    <form class="form panel rv" style="padding:26px;margin-top:34px;max-width:620px" onsubmit="return false">
+      <div class="row2"><div class="field"><label for="f1">Name</label><input id="f1" autocomplete="name"></div><div class="field"><label for="f2">Work email</label><input id="f2" type="email" autocomplete="email"></div></div>
+      <div class="field"><label for="f3">What's on your mind? <small>(optional)</small></label><textarea id="f3"></textarea></div>
+      <button class="btn pri" type="submit">Send message</button>
+      <p class="note">Form style only on this page; nothing is sent.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick"><span class="code-only">-- article</span><span class="dash-only">Article</span></div>
+    <h2 class="rv">Long reads stay calm.</h2>
+    <div class="prose rv" style="max-width:720px;margin-top:26px">
+      <p>Article body text is larger, with more line height, and supporting colour. <strong>Bold text</strong> comes up to full contrast, and <a href="#">links</a> use the accent.</p>
+      <div class="callout"><p>Callouts hold the one idea a reader should keep.</p></div>
+      <ul><li>Lists use accent markers</li><li>Tables scroll sideways on phones</li></ul>
+      <table><thead><tr><th>Tier</th><th>Leads</th><th>Conversion</th></tr></thead><tbody><tr><td>Prime ICP</td><td>458</td><td>5.0%</td></tr><tr><td>Strong ICP</td><td>1,452</td><td>2.1%</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Final call to action, <em>one per page.</em></p>
+    <p class="rv">A short line under it, then the booking button.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/lab/next/case-studies/">Case studies</a><a href="/lab/next/resources">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a><a href="/lab/next/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/lab/next/contact">Message</a></div>
+<script src="/js/site.js?v=1" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
