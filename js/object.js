@@ -92,7 +92,7 @@
     var b=1+.035*Math.sin(tS[k+1]*5+t*1.4);o.x=tS[k]*b;o.y=tS[k+1]*b;o.z=tS[k+2]*b;o.a=.55;o.c=gS[i];
   }
   var LB={
-    0:[[0,'leads',''],[U[0],'MQL','scored'],[U[1],'SQL','routed'],[U[2],'opportunity','prioritized'],[U[3],'proposal','forecast'],[1,'won','']],
+    0:[[0,'leads','scored automatically'],[U[0],'MQL','routed to the right rep'],[U[1],'SQL','worked by fit, best first'],[U[2],'opportunity','priced the day of the demo'],[U[3],'proposal','in this week\'s forecast'],[1,'won','fed back into the model']],
     1:[[BX[0],Y0+.12,-.62,'Prime ICP','5.0%'],[BX[1],Y0+.12,-.62,'Strong ICP','2.1%'],[BX[2],Y0+.12,-.62,'ACP','0.2%'],[BX[3],Y0+.12,-.62,'Out of scope','0%'],[-1.05,Y0-AH-.09,-.3,'avg 1.3%','']],
     2:[[0,.5,0,'CRM',''],[SAT[1][0],SAT[1][1]-.28,SAT[1][2],'Lead flow',''],[SAT[2][0],SAT[2][1]-.28,SAT[2][2],'Channels',''],[SAT[3][0],SAT[3][1]-.28,SAT[3][2],'Reporting','']]
   };
@@ -108,11 +108,13 @@
   function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D|0;cv.height=H*D|0}
   size();addEventListener('resize',function(){size();if(reduced)draw()});
   var mx=0,my=0,dYaw=0,dPit=0,vY=0,drag=null,dragged=false;
-  addEventListener('mousemove',function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+  var rmx=-1e4,rmy=-1e4,hA=[0,0,0,0,0,0],hovW=-1,hovSeen=false;
+  addEventListener('mousemove',function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5;rmx=e.clientX*D;rmy=e.clientY*D;if(reduced)draw()},{passive:true});
   cv.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;drag={x:e.clientX,y:e.clientY};cv.classList.add('drag');cv.setPointerCapture(e.pointerId);
     if(!dragged){dragged=true;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'object-drag / home',title:document.title,event:true})}catch(x){}}});
   cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};vY=dx*.008;dYaw+=vY;dPit=cl(dPit+dy*.005,-.5,.6);if(reduced)draw()});
   function up(){drag=null;cv.classList.remove('drag')}
+  setInterval(function(){cv.style.cursor=hovW>=0&&!drag?'help':''},120);
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   [].forEach.call(document.querySelectorAll('.xr'),function(r,k){r.addEventListener('mouseenter',function(){hlB=k});r.addEventListener('mouseleave',function(){hlB=-1})});
   [].forEach.call(document.querySelectorAll('#faq details'),function(d,k){var sm=d.querySelector('summary');sm.addEventListener('mouseenter',function(){hovQ=k});sm.addEventListener('mouseleave',function(){hovQ=-1});d.addEventListener('toggle',function(){if(d.open)opQ=k;else if(opQ===k)opQ=-1})});
@@ -185,7 +187,14 @@
       if(pi===1&&B===A)return;var L=LB[p[0]],al=p[1]*la;if(!L||al<.05)return;al=A===B?la:al;
       L.forEach(function(lb){var X,Y,Z;
         if(lb.length===3){/* funnel: screen-aligned, right side */var u=lb[0];X=fr(u)+.14;Y=fy(u)+(u===1?.02:0);Z=0;
-          var y3=Y*cp,z3=Y*spn,p3=Dp/(Dp+z3);cx.textAlign='left';cx.fillStyle=dim+(.55*al)+')';cx.fillText(lb[1],(ox+X*S*p3)*D,(oy+y3*S*p3)*D);
+          var y3=Y*cp,z3=Y*spn,p3=Dp/(Dp+z3),tx=(ox+X*S*p3)*D,ty=(oy+y3*S*p3)*D,li=L.indexOf(lb),tw=cx.measureText(lb[1]).width;cx.textAlign='left';
+          var aw=cx.measureText(lb[2]).width,ax=Math.min(tx,W*D-18*D-aw),ay=ty+fs*1.45;
+          var hit=al>.5&&((rmx>tx-8*D&&rmx<tx+tw+8*D&&Math.abs(rmy-ty)<11*D)||(hA[li]>.3&&rmx>ax-8*D&&rmx<ax+aw+8*D&&Math.abs(rmy-ay)<11*D));
+          if(hit&&hovW!==li){hovW=li;if(!hovSeen){hovSeen=true;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'funnel-hover / home',title:document.title,event:true})}catch(x){}}}
+          if(!hit&&hovW===li)hovW=-1;
+          hA[li]+=((hit?1:0)-hA[li])*(reduced?1:.14);
+          cx.fillStyle=dim+((.55+.4*hA[li])*al)+')';cx.fillText(lb[1],tx,ty);
+          if(hA[li]>.02){cx.fillStyle=gold+(hA[li]*al)+')';cx.fillText(lb[2],ax,ay-(1-hA[li])*5*D)}
           cx.fillStyle=dim+(.25*al)+')';cx.fillRect((ox+(fr(u)+.02)*S*p3)*D,(oy+y3*S*p3)*D,(.09*S*p3)*D,D);return}
         X=lb[0];Y=lb[1];Z=lb[2];var x1=X*cy-Z*sy,z1=X*sy+Z*cy,y2=Y*cp-z1*spn,z2=Y*spn+z1*cp,p3=Dp/(Dp+z2);
         var sx=(ox+x1*S*p3)*D,syy=(oy+y2*S*p3)*D;cx.textAlign='center';
