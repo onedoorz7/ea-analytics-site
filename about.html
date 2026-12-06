@@ -3,190 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
-<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a1652">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About | EA Analytics</title>
-<meta name="description" content="Meet Elisha Amir, Fractional Head of RevOps &amp; Analytics for B2B startups. Ex-Riskified product analytics, MBA, based in Tel Aviv and working globally.">
+<meta name="description" content="Meet Elisha Amir, the analyst behind EA Analytics. From Riskified NYC to helping B2B startups turn CRM data into revenue decisions.">
 <meta property="og:title" content="About | EA Analytics">
-<meta property="og:description" content="Meet Elisha Amir, Fractional Head of RevOps &amp; Analytics for B2B startups. Ex-Riskified product analytics, MBA, based in Tel Aviv and working globally.">
+<meta property="og:description" content="Meet Elisha Amir, the analyst behind EA Analytics. From Riskified NYC to helping B2B startups turn CRM data into revenue decisions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ea-analytics.com/about">
 <meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ea-analytics.com/about","mainEntity":{"@type":"Person","@id":"https://ea-analytics.com/#elisha","name":"Elisha Amir","url":"https://ea-analytics.com/about","image":"https://ea-analytics.com/assets/profile-600.jpg","jobTitle":"RevOps & Data Analytics Consultant","description":"RevOps and data analytics consultant for B2B startups. 7+ years in data and product analytics, ex-Riskified, MBA.","worksFor":{"@id":"https://ea-analytics.com/#business"},"knowsAbout":["RevOps","Lead scoring","Pipeline attribution","Ideal customer profile","Marketing ROI","GTM analytics"],"sameAs":["https://www.linkedin.com/in/elisha-amir/"]}}
+</script>
 <link rel="canonical" href="https://ea-analytics.com/about">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0b0f1a">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
-.me-photo{width:clamp(150px,22vw,220px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--kw);filter:grayscale(1) sepia(.3) contrast(1.08);transition:filter .6s;height:auto};height:auto}
-.me-photo:hover{filter:none}
-[data-theme=light] .me-photo{filter:none;border-color:#fff;box-shadow:0 8px 30px -10px rgba(20,24,35,.35)}
-.intro{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.chip{font:500 12.5px var(--head);color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:6px 12px}
-.exp{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 24px}
-.exp div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:8px 12px;font:12px/1.3 var(--sans);color:#4c5467}
-.exp img{height:22px;width:auto}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.two .card ul{list-style:none;margin-top:6px}
-.two li{padding:12px 0;border-top:1px solid var(--line)}
-.two li:first-child{border-top:0}
-.two li b{display:block;font:600 15px var(--head);margin-bottom:3px}
-.two li span{color:var(--dim);font-size:14.5px}
-.off{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.off span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;color:var(--dim)}
-.off b{color:var(--ink);font-weight:600}
-@media(max-width:760px){.intro{grid-template-columns:1fr;gap:26px}.two{grid-template-columns:1fr}}
-</style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "ProfilePage",
- "url": "https://ea-analytics.com/about",
- "mainEntity": {
-  "@type": "Person",
-  "@id": "https://ea-analytics.com/#elisha",
-  "name": "Elisha Amir",
-  "url": "https://ea-analytics.com/about",
-  "image": "https://ea-analytics.com/assets/profile-600.jpg",
-  "jobTitle": "Fractional Head of RevOps & Analytics",
-  "description": "Fractional Head of RevOps & Analytics for B2B startups. 7+ years in data and product analytics, ex-Riskified, MBA.",
-  "worksFor": {
-   "@id": "https://ea-analytics.com/#business"
-  },
-  "knowsAbout": [
-   "RevOps",
-   "Lead scoring",
-   "Pipeline attribution",
-   "Ideal customer profile",
-   "Marketing ROI",
-   "GTM analytics"
-  ],
-  "sameAs": [
-   "https://www.linkedin.com/in/elisha-amir/"
-  ]
- }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="/"><i></i>EA<span>&nbsp;Analytics</span></a>
-  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about" aria-current="page">About</a></nav>
-  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
-  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
-</header>
-<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
-<main id="main">
-<section class="hero" data-dots>
-  <div class="wrap">
-    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> whoami</div>
-    <div class="kick dash-only">About</div>
-    <h1>I run RevOps and analytics <em>for B2B startups.</em></h1>
-    <p class="sub">So founders and GTM teams can focus on selling. Seven years in data and product analytics, most recently at Riskified.</p>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="/" class="nav-logo">EA <span>Data & Analytics</span></a>
+  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-links">
+    <a href="/#outcomes">Services</a>
+    <a href="resources">Resources</a>
+    <a href="blog">Blog</a>
+    <a href="about" class="active">About</a>
+    <a href="contact">Contact</a>
+    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>About</h1>
+    <p>I help B2B startups make better decisions, using the data they already have.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="intro">
-      <picture><source srcset="/assets/profile-600.webp" type="image/webp"><img class="me-photo" src="/assets/profile-600.jpg" alt="Elisha Amir" width="220" height="220" fetchpriority="high"></picture>
-      <div>
-        <h2>Elisha Amir</h2>
-        <p class="lede">My background is product analytics, most recently at Riskified in Tel Aviv and New York. Today I own RevOps and analytics for B2B startups: the CRM, lead scoring and routing, channel performance and the revenue numbers the board sees.</p>
-        <div class="chips"><span class="chip">7+ years in data &amp; product analytics</span><span class="chip">Based in Tel Aviv &middot; working globally</span></div>
-        <div class="exp" aria-label="Experience and education">
-          <div><img src="/assets/logo-riskified.svg" alt="Riskified" width="120" height="19" loading="lazy"><span>Product Analytics<br>TLV &amp; NYC</span></div>
-          <div><img src="/assets/logo-tau.png" alt="Tel Aviv University" width="63" height="36" loading="lazy"><span>MBA</span></div>
-          <div><img src="/assets/logo-cbs.svg" alt="Copenhagen Business School" width="180" height="27" loading="lazy"><span>MBA Exchange</span></div>
-          <div><img src="/assets/logo-coreangels.svg" alt="COREangels" width="52" height="30" loading="lazy"><span>Angel Investor</span></div>
+<!-- PHOTO + INTRODUCTION -->
+<section class="content-section">
+  <div class="two-col-40">
+    <div>
+      <div class="profile-photo-wrap">
+        <img src="assets/profile-tiny.jpg" alt="" class="profile-photo profile-blur" aria-hidden="true">
+        <picture>
+          <source srcset="assets/profile-600.webp" type="image/webp">
+          <img src="assets/profile-600.jpg" alt="Elisha Amir" class="profile-photo" loading="eager" width="600" height="600" onload="this.parentElement.parentElement.classList.add('loaded')">
+        </picture>
+      </div>
+    </div>
+    <div class="about-intro">
+      <h2>Elisha Amir</h2>
+      <p>I'm a RevOps and data analytics consultant for B2B startups. My background is product analytics, most recently at Riskified. Today I work with founders and GTM teams on RevOps, lead scoring, pipeline attribution, and marketing ROI.</p>
+      <div class="fact-chips">
+        <span class="fact-chip">7+ years in data &amp; product analytics</span>
+        <span class="fact-chip">Based in Tel Aviv &middot; working globally</span>
+      </div>
+
+      <div class="exp-strip" aria-label="Experience and education">
+        <div class="exp-item">
+          <img src="assets/logo-riskified.svg" alt="Riskified" width="120" height="19" loading="lazy">
+          <span>Product Analytics<br>TLV &amp; NYC</span>
         </div>
-        <a class="btn ghost" href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> Connect on LinkedIn</a>
+        <div class="exp-item">
+          <img src="assets/logo-tau.png" alt="Tel Aviv University" width="63" height="36" loading="lazy">
+          <span>MBA</span>
+        </div>
+        <div class="exp-item">
+          <img src="assets/logo-cbs.svg" alt="Copenhagen Business School" width="180" height="27" loading="lazy">
+          <span>MBA Exchange</span>
+        </div>
+        <div class="exp-item">
+          <img src="assets/logo-coreangels.svg" alt="COREangels" width="52" height="30" loading="lazy">
+          <span>Angel Investor</span>
+        </div>
+      </div>
+
+      <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener" class="li-button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        Connect on LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I BELIEVE -->
+<section class="content-section" style="background: var(--navy-50);">
+  <div class="section-label">What I Believe</div>
+  <div class="outcome-grid">
+    <div class="outcome-card">
+      <h3>Data over gut feeling</h3>
+      <p>Decisions should be backed by evidence. Your CRM already has the answers. Most teams just aren't looking in the right places.</p>
+    </div>
+    <div class="outcome-card">
+      <h3>Outcomes over dashboards</h3>
+      <p>A dashboard nobody acts on is decoration. I focus on what changes behavior. The insight that makes your team do something different tomorrow.</p>
+    </div>
+    <div class="outcome-card">
+      <h3>Clarity over polish</h3>
+      <p>If the data says your campaign isn't working, I'll tell you, early and plainly. You get the numbers that matter for your decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="content-section">
+  <div class="section-label">How I Work</div>
+  <div class="outcome-grid">
+    <div class="outcome-card">
+      <h3>I embed with your team</h3>
+      <p>I join your Slack and work alongside your people. Fully integrated, like an in-house analyst.</p>
+    </div>
+    <div class="outcome-card">
+      <h3>I move fast</h3>
+      <p>First insights in weeks. I dive into your data and surface what matters immediately.</p>
+    </div>
+    <div class="outcome-card">
+      <h3>My success is tied to yours</h3>
+      <p>I'm invested in your results. If your GTM isn't improving, I'm not doing my job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFF THE CLOCK -->
+<section class="personal-section">
+  <div class="personal-inner">
+    <div class="section-label">Off the Clock</div>
+    <h2 class="section-title">When I'm not in your CRM</h2>
+    <div class="personal-grid">
+      <div class="personal-item">
+        <div class="pi-icon">&#9917;</div>
+        <div class="pi-text"><strong>Football fan.</strong> Hapoel Tel Aviv and LFC</div>
+      </div>
+      <div class="personal-item">
+        <div class="pi-icon">&#128161;</div>
+        <div class="pi-text"><strong>Angel investor</strong> through CoreAngels.</div>
+      </div>
+      <div class="personal-item">
+        <div class="pi-icon">&#128202;</div>
+        <div class="pi-text"><strong>Interested in economics, technology &amp; politics.</strong></div>
+      </div>
+      <div class="personal-item">
+        <div class="pi-icon">&#128205;</div>
+        <div class="pi-text"><strong>Currently based in Tel Aviv.</strong> Happy to work across time zones.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="kick"><span class="code-only">-- how I work</span><span class="dash-only">How I work</span></div>
-    <h2 class="rv">Your in-house head of the function, part time.</h2>
-    <ol class="steps">
-      <li><b>I join your team</b><p>I join your Slack and run RevOps and analytics like your in-house head of the function.</p></li>
-      <li><b>I move fast</b><p>First findings in weeks, and the weekly rhythm running by month two.</p></li>
-      <li><b>My success is tied to yours</b><p>I measure my work by your pipeline and revenue, and I stay close to both.</p></li>
-    </ol>
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="footer-cta-inner">
+    <h2>Let's talk about your GTM data.</h2>
+    <p>30-minute call. I'll look at your data and tell you where the opportunities are.</p>
+    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="hero-cta" target="_blank" rel="noopener">Book a free data audit call</a>
+    <p class="alt-contact">Or reach out: <a href="mailto:info@ea-analytics.com?subject=GTM%20Analytics%20Inquiry&body=Hi%20Elisha%2C%0A%0AI%20run%20a%20%5Bstage%5D%20B2B%20SaaS%20company%20with%20about%20%5BX%5D%20employees.%20We%E2%80%99re%20looking%20to%20get%20better%20insights%20from%20our%20GTM%20data.%0A%0AWould%20love%20to%20chat%20about%20how%20you%20could%20help.">info@ea-analytics.com</a> &bull; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="kick"><span class="code-only">-- what I believe</span><span class="dash-only">What I believe</span></div>
-    <h2 class="rv">Three rules I work by</h2>
-    <div class="svc rv">
-      <div class="sv"><h3>Evidence first</h3><p>Decisions should be backed by evidence. Your CRM already holds most of the answers, so that's where I start.</p></div>
-      <div class="sv"><h3>Work that changes behaviour</h3><p>I focus on the finding that makes your team do something different tomorrow, and on keeping it running after that.</p></div>
-      <div class="sv"><h3>Plain answers, early</h3><p>If the data says a campaign is underperforming, you hear it from me early and plainly, with the numbers that matter for the decision.</p></div>
-    </div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">EA Analytics</div>
+  <div class="footer-links">
+    <a href="resources">Resources</a>
+    <a href="blog">Blog</a>
+    <a href="about">About</a>
+    <a href="contact">Contact</a>
+    <a href="privacy-policy">Privacy Policy</a>
+    <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>
   </div>
-</section>
-
-<section id="beyond">
-  <div class="wrap">
-    <div class="kick"><span class="code-only">-- beyond analytics</span><span class="dash-only">Beyond analytics</span></div>
-    <h2 class="rv">When the function needs more, I take it on, <em>or bring the right person.</em></h2>
-    <p class="lede rv">RevOps and analytics is my core work. Around it, I take on a few hands-on projects myself, and I work with specialists I trust. For startups, small businesses and nonprofits alike.</p>
-    <div class="two rvs">
-      <div class="card"><span class="tag">I take on</span><ul>
-        <li><b>LinkedIn growth for companies</b><span>I run your founder profile and company page: strategy, ICP, content angles, regular posting and growing the right network, with analytics throughout. For pipeline or for awareness.</span></li>
-        <li><b>CRM setup and cleanup</b><span>HubSpot or Salesforce set up so the data is usable from day one: fields, stages, lifecycle and reporting.</span></li>
-        <li><b>GTM engineering and automations</b><span>Lead routing, enrichment and the workflows that connect your forms, CRM and Slack.</span></li>
-        <li><b>AI assistants and bots</b><span>Simple bots that answer customers, qualify leads or handle internal questions.</span></li>
-        <li><b>BizOps</b><span>Operational reporting, planning and process as the team grows.</span></li>
-      </ul></div>
-      <div class="card"><span class="tag g">Specialists I work with</span><ul>
-        <li><b>Fractional CFO</b><span>Financial models, fundraising prep, cash planning and board reporting.</span></li>
-        <li><b>Fractional CMO</b><span>Positioning, demand generation and marketing leadership.</span></li>
-        <li><b>Developers and product people</b><span>Internal tools, integrations and product features.</span></li>
-        <li><b>Designers</b><span>Brand, web and product design.</span></li>
-      </ul><p class="note" style="margin-top:14px">I introduce people I've worked with directly.</p></div>
-    </div>
-    <p class="lede rv"><a class="tl" href="/contact">Tell me what you need</a></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="kick"><span class="code-only">-- off the clock</span><span class="dash-only">Off the clock</span></div>
-    <h2 class="rv">When I'm out of your CRM</h2>
-    <div class="off rvs"><span>&#9917; <b>Football fan.</b> Hapoel Tel Aviv and LFC</span><span>&#128161; <b>Angel investor</b> through CoreAngels</span><span>&#128202; <b>Economics, technology &amp; politics</b></span><span>&#128205; <b>Tel Aviv.</b> Happy to work across time zones</span></div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <p class="big rv">Let's take RevOps off your plate.</p>
-    <p class="rv">30 minutes. We look at your CRM and funnel together, and I show you what I'd own first.</p>
-    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
-    <div class="ways rv"><span>Or email <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span><span><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></span></div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
-  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+  <div class="footer-right">&copy; 2026 EA Analytics</div>
 </footer>
-<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/contact">Message</a></div>
-<script src="/js/site.js?v=2" defer></script>
+
 <script src="/js/track.js" defer></script>
-<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

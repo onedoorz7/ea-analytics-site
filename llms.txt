@@ -1,6 +1,6 @@
 # EA Analytics
 
-> EA Analytics is Elisha Amir's practice as a Fractional Head of RevOps & Analytics for B2B startups (seed to Series B). Elisha owns and runs the function end to end: the CRM and funnel, lead scoring and routing, channel performance measured by pipeline and revenue, and revenue reporting (a weekly pipeline view, and a board-ready forecast once there is enough history), so the client's team can focus on selling and marketing. Based in Tel Aviv, working with teams in Israel, the US and Europe.
+> EA Analytics is Elisha Amir's RevOps and data analytics consultancy for B2B startups (seed to Series B). It sets up the RevOps foundation (clean CRM data, funnel and lifecycle, lead routing, pipeline reporting) and builds lead scoring, pipeline attribution, forecasts and marketing ROI analysis from the CRM and marketing data a company already has. Based in Tel Aviv, working with teams in Israel, the US and Europe.
 
 Elisha works directly with founders and GTM teams. Background: 7+ years in data and product analytics, ex-Riskified, MBA. Works with Salesforce, HubSpot, Google Analytics, Looker, Tableau, Snowflake, Databricks and spreadsheets.
 
@@ -8,14 +8,14 @@ Clients include Faddom, Formsort and Courtmaster. In the Faddom engagement, 4,27
 
 Beyond analytics, Elisha takes on hands-on projects: LinkedIn growth for companies (running the founder profile and company page: strategy, ICP, content, posting, network growth and analytics), CRM setup and cleanup, GTM engineering and automations, AI assistants and bots, and BizOps. Elisha also introduces trusted specialists: fractional CFOs, fractional CMOs, developers and product people, and designers. This applies to startups, small businesses and nonprofits.
 
-Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the main offer, a monthly RevOps & analytics seat. To start: book a free 30-minute call at https://calendar.app.google/98h6wsskR4FHqk9q7 or email info@ea-analytics.com.
+To start: book a free 30-minute data audit call at https://calendar.app.google/98h6wsskR4FHqk9q7 or email info@ea-analytics.com.
 
 ## Services
 
-- [What Elisha owns](https://ea-analytics.com/#services): the CRM and funnel, lead flow (scoring and routing), channel performance and revenue reporting, run every week
-- [The 21-day start](https://ea-analytics.com/report/): a fixed-fee start on your existing CRM; the leads worth calling, the channels worth funding, and a forecast you can defend to the board
+- [Lead Scoring, Pipeline Attribution, Marketing ROI](https://ea-analytics.com/#outcomes): the core GTM analytics services
+- [The Report: 21-day pilot](https://ea-analytics.com/report/): a fixed-fee pilot on your existing CRM; the leads worth calling, the channels worth funding, and a forecast you can defend to the board
 - [Beyond analytics](https://ea-analytics.com/#other-work): LinkedIn growth for companies, CRM setup, GTM engineering, AI bots, BizOps, and partner specialists
-- [What the first months look like](https://ea-analytics.com/#start): weeks 1-3 take over the CRM and tools, month 2 the weekly rhythm runs, then monthly improvement
+- [How it works](https://ea-analytics.com/#how): data audit, analysis and insights, revenue decisions; first insights within weeks
 
 ## Proof
 
@@ -27,8 +27,6 @@ Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the 
 - [When Does a Startup Need RevOps?](https://ea-analytics.com/resources/when-startups-need-revops): the signs a B2B startup is ready for RevOps, what to set up first, and how to staff it
 - [How to Find Your ICP Using Your Own Data](https://ea-analytics.com/resources/finding-your-icp): a 5-step process for defining your ideal customer profile from CRM data
 - [The Lead Quality Measurement Framework](https://ea-analytics.com/resources/lead-quality-measurement): turning raw lead volume into a quality score
-- [How to Build a Sales Forecast From Your CRM Data](https://ea-analytics.com/resources/sales-forecast-from-crm-data): for teams past the early stage; weighted pipeline, run-rate and rep commit, pipeline coverage and accuracy tracking
-- [B2B Marketing Attribution for Startups](https://ea-analytics.com/resources/b2b-attribution-for-startups): source capture, connecting leads to revenue, self-reported attribution and choosing a model
 - [Funnel Score](https://ea-analytics.com/funnel-score): a 2-minute self-assessment for B2B GTM teams
 - [Resources](https://ea-analytics.com/resources): all frameworks and guides
 
