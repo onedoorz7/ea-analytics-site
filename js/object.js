@@ -114,7 +114,7 @@
   cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};vY=dx*.008;dYaw+=vY;dPit=cl(dPit+dy*.005,-.5,.6);if(reduced)draw()});
   function up(){drag=null;cv.classList.remove('drag')}
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  [].forEach.call(document.querySelectorAll('.to .tr:not(.hd)'),function(r,k){r.addEventListener('mouseenter',function(){hlB=k});r.addEventListener('mouseleave',function(){hlB=-1})});
+  [].forEach.call(document.querySelectorAll('.xr'),function(r,k){r.addEventListener('mouseenter',function(){hlB=k});r.addEventListener('mouseleave',function(){hlB=-1})});
   [].forEach.call(document.querySelectorAll('#faq details'),function(d,k){var sm=d.querySelector('summary');sm.addEventListener('mouseenter',function(){hovQ=k});sm.addEventListener('mouseleave',function(){hovQ=-1});d.addEventListener('toggle',function(){if(d.open)opQ=k;else if(opQ===k)opQ=-1})});
   [].forEach.call(document.querySelectorAll('.sv'),function(r,k){r.addEventListener('mouseenter',function(){hlN=k});r.addEventListener('mouseleave',function(){hlN=-1})});
   var SB=[];for(j=0;j<110;j++)SB.push([rnd(),rnd(),.4+rnd()*.6,rnd()<.14]);
