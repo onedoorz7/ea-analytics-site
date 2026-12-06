@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B Marketing Attribution for Startups: What to Measure First | EA Analytics</title>
+<meta name="description" content="A practical guide to marketing attribution for B2B startups: source capture, connecting leads to revenue, self-reported attribution and choosing a model.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="B2B Marketing Attribution for Startups: What to Measure First">
+<meta property="og:description" content="Source capture, leads connected to revenue, and self-reported attribution: the first layer of B2B attribution for startups.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/b2b-attribution-for-startups">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/b2b-attribution-for-startups">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "B2B Marketing Attribution for Startups: What to Measure First",
+   "description": "A practical guide to marketing attribution for B2B startups: source capture, connecting leads to revenue, self-reported attribution and choosing a model.",
+   "image": "https://ea-analytics.com/assets/og-image.png",
+   "url": "https://ea-analytics.com/resources/b2b-attribution-for-startups",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/b2b-attribution-for-startups",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "inLanguage": "en",
+   "about": [
+    "Marketing attribution",
+    "Pipeline attribution",
+    "B2B marketing",
+    "Marketing ROI",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/og-image.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between first-touch and last-touch attribution?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "First touch credits the channel that brought a buyer in for the first time. Last touch credits the step right before they converted, such as a demo request. First touch shows where demand starts, and last touch shows what moves buyers to act."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should a startup use multi-touch attribution?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Once source tracking has been consistent for a few quarters and each main channel has enough closed deals to compare. Before that, first touch plus self-reported attribution gives clearer answers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we need an attribution tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually no at seed to Series B. UTMs, hidden form fields and source fields in HubSpot or Salesforce cover most of what you need. A tool helps later, with many channels and high volume."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you attribute referrals and LinkedIn?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ask. A required “How did you hear about us?” field on the demo form captures referrals, posts and conversations that tracking links miss. Group the answers into your CRM channels every month."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "B2B Marketing Attribution for Startups: What to Measure First",
+     "item": "https://ea-analytics.com/resources/b2b-attribution-for-startups"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/lab/next/"><i></i>EA<span>&nbsp;Analytics</span></a>
+  <nav class="links" aria-label="Main"><a href="/lab/next/case-studies/">Work</a><a href="/lab/next/#services">Services</a><a href="/lab/next/resources" aria-current="page">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/lab/next/case-studies/">Work</a><a href="/lab/next/#services">Services</a><a href="/lab/next/resources">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a><a href="/lab/next/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat b2b-attribution-for-startups.md</div>
+    <div class="kick dash-only"><a class="tl" href="/lab/next/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">B2B Marketing Attribution for Startups: What to Measure First</h1>
+    <div class="meta"><span><a href="/lab/next/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 6 min read</span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> Start simple. Capture a source on every lead, connect every lead to the deal it became, and report pipeline and revenue by source. Add a "How did you hear about us?" field to catch referrals and word of mouth. Multi-touch models come later, once you have enough closed deals per channel to compare.
+    </div>
+
+    <h2 id="why-attribution-is-hard-at-a-startup">Why attribution is hard at a startup</h2>
+    <div class="article-grid-2">
+        <div class="article-card">
+            <h4>Small numbers</h4>
+            <p>A few dozen deals a quarter, spread across many channels, leaves little data per channel.</p>
+        </div>
+        <div class="article-card">
+            <h4>Long cycles</h4>
+            <p>A deal that closes this month may have started with a webinar two quarters ago.</p>
+        </div>
+        <div class="article-card">
+            <h4>Invisible touches</h4>
+            <p>Referrals, podcasts, LinkedIn posts and conversations leave no click to track.</p>
+        </div>
+        <div class="article-card">
+            <h4>Leads and deals live apart</h4>
+            <p>Marketing tracks leads, sales tracks opportunities, and the link between them is missing.</p>
+        </div>
+    </div>
+    <p>The good news: the first, most useful layer of attribution solves the last problem, and it needs no new tools.</p>
+
+    <h2 id="step-1-capture-a-source-on-every-lead">Step 1: Capture a source on every lead</h2>
+    <p>Pass UTM parameters from your links into hidden form fields, and from there into the CRM. Keep two levels: a channel (paid search, paid social, organic, referral, events, outbound) and a detail (the campaign or partner name). Lock the original source so later activity never overwrites it, and store the latest source in a separate field.</p>
+
+    <h2 id="step-2-connect-leads-to-revenue">Step 2: Connect leads to revenue</h2>
+    <p>Every opportunity should carry the source of the contact or account it came from. In HubSpot and Salesforce this means associating contacts with deals and copying the original source onto the opportunity when it is created. Once this link exists, every revenue report can be split by source.</p>
+
+    <h2 id="step-3-ask-buyers-directly">Step 3: Ask buyers directly</h2>
+    <p>Add a free-text "How did you hear about us?" field to your demo or contact form. For referral-heavy businesses, this is often the most informative attribution data you have. Review the answers monthly and group them into the same channels you use in the CRM.</p>
+
+    <h2 id="step-4-report-by-source-all-the-way-to-revenue">Step 4: Report by source, all the way to revenue</h2>
+    <p>For each channel, track the full chain:</p>
+    <p><strong>Leads &rarr; qualified &rarr; pipeline &rarr; closed-won &rarr; revenue</strong></p>
+    <p>Add win rate, average deal size, sales cycle length and, for paid channels, cost per closed-won deal. Channels often rank differently at the revenue end than at the lead end, and the revenue end is where budget decisions belong.</p>
+
+    <h2 id="which-attribution-model-to-use">Which attribution model to use</h2>
+    <div class="article-grid">
+        <div class="article-card">
+            <h4>First touch</h4>
+            <p>Credits the channel that brought the buyer in. The best starting point for deciding where to invest in demand.</p>
+        </div>
+        <div class="article-card">
+            <h4>Last touch</h4>
+            <p>Credits the step right before the conversion. Useful for improving the final steps of the funnel.</p>
+        </div>
+        <div class="article-card">
+            <h4>Multi-touch</h4>
+            <p>Spreads credit across touches. Worth it once you have consistent tracking and enough closed deals per channel.</p>
+        </div>
+    </div>
+    <p>Report first touch and last touch side by side. Where they agree, the decision is easy. Where they differ, you learn which channels open conversations and which ones close them.</p>
+
+    <h2 id="from-attribution-to-budget">From attribution to budget</h2>
+    <p>Compare channels on cost per closed-won deal and on the quality of the leads they bring. The <a href="/lab/next/resources/lead-quality-measurement">lead quality framework</a> shows how to grade channels by lead quality, and the <a href="/lab/next/resources/finding-your-icp">ICP guide</a> shows which segments convert best. Shift budget in steps, then check the next quarter's pipeline by source.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>What is the difference between first-touch and last-touch attribution?</h3>
+    <p>First touch credits the channel that brought a buyer in for the first time. Last touch credits the step right before they converted, such as a demo request. First touch shows where demand starts, and last touch shows what moves buyers to act.</p>
+    <h3>When should a startup use multi-touch attribution?</h3>
+    <p>Once source tracking has been consistent for a few quarters and each main channel has enough closed deals to compare. Before that, first touch plus self-reported attribution gives clearer answers.</p>
+    <h3>Do we need an attribution tool?</h3>
+    <p>Usually no at seed to Series B. UTMs, hidden form fields and source fields in HubSpot or Salesforce cover most of what you need. A tool helps later, with many channels and high volume.</p>
+    <h3>How do you attribute referrals and LinkedIn?</h3>
+    <p>Ask. A required “How did you hear about us?” field on the demo form captures referrals, posts and conversations that tracking links miss. Group the answers into your CRM channels every month.</p>
+
+    <div class="article-callout">
+        <strong>Related:</strong> <a href="/lab/next/resources/when-startups-need-revops">When does a startup need RevOps?</a> and <a href="/lab/next/resources/sales-forecast-from-crm-data">How to build a sales forecast from your CRM data</a>.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#why-attribution-is-hard-at-a-startup">Why attribution is hard at a startup</a><a href="#step-1-capture-a-source-on-every-lead">Step 1: Capture a source on every lead</a><a href="#step-2-connect-leads-to-revenue">Step 2: Connect leads to revenue</a><a href="#step-3-ask-buyers-directly">Step 3: Ask buyers directly</a><a href="#step-4-report-by-source-all-the-way-to-revenue">Step 4: Report by source, all the way to revenue</a><a href="#which-attribution-model-to-use">Which attribution model to use</a><a href="#from-attribution-to-budget">From attribution to budget</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">30 minutes. We look at your CRM and funnel together, and I show you what I'd own first.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
+    <div class="ways rv"><span><a href="/lab/next/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/lab/next/case-studies/">Case studies</a><a href="/lab/next/resources">Resources</a><a href="/lab/next/blog">Blog</a><a href="/lab/next/about">About</a><a href="/lab/next/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/lab/next/contact">Message</a></div>
+<script src="/js/site.js?v=1" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
