@@ -350,3 +350,17 @@ footer a:hover{color:var(--kw)}
 }
 @media print{.bar,.mbar,.sheet,.dots,.progress,footer nav{display:none}body{background:#fff;color:#000}}
 .sheet .mode{margin-top:18px;align-self:flex-start;display:inline-flex}
+
+/* ---------- article components carried over from the guides ---------- */
+.prose{--white:var(--panel);--gray-50:var(--panel2);--gray-300:var(--line2);--gray-500:var(--mute);--gray-700:var(--dim);--navy-50:var(--panel2);--navy-100:var(--line2);--navy-200:var(--line2);--navy-500:var(--fn);--navy-700:var(--kw);--navy-900:var(--ink);--gold:var(--kw);--gold-dark:var(--kw);--gold-subtle:rgba(var(--kwrgb),.1)}
+.article-callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--kw);border-radius:8px;padding:18px 20px;color:var(--ink);box-shadow:var(--shadow)}
+.article-callout strong{color:var(--kw)}
+.article-grid,.article-grid-2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.article-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.article-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow);transition:transform .3s var(--ease),border-color .3s}
+.article-card:hover{transform:translateY(-2px);border-color:rgba(var(--kwrgb),.4)}
+.article-card h4{font:700 15.5px/1.35 var(--head);color:var(--ink);margin-bottom:6px}
+.article-card p{font-size:15px;margin:0}
+.prose h4{font:700 16px var(--head);color:var(--ink)}
+@media (max-width:700px){.article-grid,.article-grid-2{grid-template-columns:1fr}}
+.sheet .btn{justify-content:center}
