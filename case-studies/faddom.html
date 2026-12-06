@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
-<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a1652">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Faddom Case Study | EA Analytics</title>
 <meta name="description" content="Three months from manual lead prioritization to a funnel operating system. 4,273 leads scored, a forecast off by one win, and the charts to prove it. Client data, shared with permission.">
@@ -12,163 +14,181 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ea-analytics.com/case-studies/faddom">
 <meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Faddom Case Study","description":"Three months from manual lead prioritization to a funnel operating system. 4,273 leads scored, a forecast off by one win, and the charts to prove it. Client data, shared with permission.","image":"https://ea-analytics.com/assets/og-image.png","url":"https://ea-analytics.com/case-studies/faddom","mainEntityOfPage":"https://ea-analytics.com/case-studies/faddom","datePublished":"2026-07-07","dateModified":"2026-11-30","inLanguage":"en","author":{"@type":"Person","@id":"https://ea-analytics.com/#elisha","name":"Elisha Amir","url":"https://ea-analytics.com/about"},"publisher":{"@type":"Organization","@id":"https://ea-analytics.com/#business","name":"EA Analytics","logo":{"@type":"ImageObject","url":"https://ea-analytics.com/assets/og-image.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ea-analytics.com/"},{"@type":"ListItem","position":2,"name":"Case Files","item":"https://ea-analytics.com/case-studies/"},{"@type":"ListItem","position":3,"name":"Faddom Case Study","item":"https://ea-analytics.com/case-studies/faddom"}]}]}
+</script>
 <link rel="canonical" href="https://ea-analytics.com/case-studies/faddom">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0b0f1a">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
 <style>
-:root{--cg:var(--kw);--cb:var(--fn);--cgrgb:var(--kwrgb)}
-[data-theme=light]{--cg:#c4962f;--cb:#2459d6;--cgrgb:196,150,47}
-
-.chapter{max-width:900px;margin:0 auto;padding:96px 28px 0}
-.ch-head{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
-.ch-num{font:700 13px var(--mono);color:var(--kw)}
-.ch-head h2{font-size:clamp(24px,3vw,34px)}
-.ch-lead{color:var(--dim);max-width:680px;margin-bottom:22px}
-.ch-lead strong{color:var(--ink)}
-.exhibit-tag{font:600 12px var(--mono);color:var(--kw);margin-bottom:10px}
-[data-theme=light] .exhibit-tag{font-family:var(--sans);text-transform:uppercase;letter-spacing:.06em}
-.exhibit-cap{font-size:14px;color:var(--mute);margin-top:12px;max-width:680px}
-.mono-note{display:block;font:12px var(--mono);color:var(--mute);margin-top:10px}
-.xcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 14px;box-shadow:var(--shadow)}
-.xtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.xtab{font:600 12.5px var(--head);color:var(--dim);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .2s}
-.xtab:hover{border-color:var(--kw)}
-.xtab.on{background:var(--kw);border-color:var(--kw);color:var(--onkw)}
-.xchart{position:relative}
-.xchart svg{width:100%;height:auto;display:block;overflow:visible}
-.xtip{position:absolute;top:8px;right:8px;max-width:270px;background:var(--deep);color:var(--dim);font-size:13px;line-height:1.55;padding:11px 14px;border-radius:10px;border:1px solid rgba(var(--kwrgb),.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:3;box-shadow:var(--shadow)}
-.xtip.show{opacity:1}.xtip b{color:var(--kw)}
-.xread{font-size:14px;color:var(--mute);margin:10px 4px 2px}
-.axis-t,.axis-v{font:11px var(--mono);fill:var(--mute)}
-.hover-col{fill:transparent;cursor:pointer}.hover-col:hover{fill:rgba(var(--kwrgb),.08)}
-.tx-bar{cursor:pointer;transition:opacity .2s}
-.tx-bar rect{transition:y .7s var(--ease),height .7s var(--ease)}
-.tx-bar.dim{opacity:.4}
-.tx-val{font:700 15px var(--mono);fill:var(--ink)}.tx-name{font:13px var(--sans);fill:var(--dim)}
-.syscards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.sc{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-.sc-n{font:700 15px var(--mono);color:var(--kw);margin-top:2px}
-.sc h4{font:700 15.5px var(--head);margin-bottom:4px}.sc p{font-size:14.5px;color:var(--dim)}
-.stamp-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 4px}
-.stampb{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.stampb::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--kw)}
-.stampb h3{font-size:16px;margin-bottom:8px}
-.stampb .fig{font:14.5px/1.9 var(--mono)}.stampb .fig b{color:var(--kw)}
-.sn{font-size:13px;color:var(--mute);margin-top:6px}
-.sworn{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line2);max-width:680px}
-.sworn .lp{flex:none;margin:0;height:32px;padding:0 9px}.sworn .lp img{height:15px}
-.sworn .sq{font-size:18px;color:var(--ink);line-height:1.5}
-.sworn .sc-cite{font-size:13px;color:var(--mute);margin-top:4px}
-.sworn.big{border-top:0;border-left:3px solid var(--kw);padding:6px 0 6px 22px;margin-top:34px}
-.sworn.big .sq{font:700 clamp(20px,2.4vw,26px)/1.4 var(--head);letter-spacing:-.01em}
-.report-plug{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);border:1px solid rgba(var(--kwrgb),.5);border-radius:var(--r);padding:20px 22px;margin-top:40px;text-decoration:none;transition:transform .3s var(--ease)}
-.report-plug:hover{transform:translateY(-3px)}
-.rp-tag{font:600 11.5px var(--mono);color:var(--kw);margin-bottom:5px}
-.rp-title{font:700 17px var(--head)}.rp-sub{font-size:14px;color:var(--dim);margin-top:4px}
-.rp-arrow{font-size:24px;color:var(--kw)}
-.cc-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:36px}
-.cc-meta>div{background:var(--panel);padding:16px 18px}
-.cc-meta small{display:block;font:500 11.5px var(--mono);color:var(--mute);margin-bottom:4px}
-[data-theme=light] .cc-meta small{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.cc-meta b{font:700 16px var(--head)}.cc-meta em{font-style:normal;color:var(--kw)}
-@media(max-width:760px){.syscards,.stamp-row{grid-template-columns:1fr}.cc-meta{grid-template-columns:1fr 1fr}.chapter{padding:76px 18px 0}.xtip{position:static;max-width:none;margin-top:8px;display:none}.xtip.show{display:block}.axis-t,.axis-v{font-size:17px}.tx-name{font-size:20px}.tx-val{font-size:24px}}
-</style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "headline": "Faddom Case Study",
-   "description": "Three months from manual lead prioritization to a funnel operating system. 4,273 leads scored, a forecast off by one win, and the charts to prove it. Client data, shared with permission.",
-   "image": "https://ea-analytics.com/assets/og-image.png",
-   "url": "https://ea-analytics.com/case-studies/faddom",
-   "mainEntityOfPage": "https://ea-analytics.com/case-studies/faddom",
-   "datePublished": "2026-07-07",
-   "dateModified": "2026-11-30",
-   "inLanguage": "en",
-   "author": {
-    "@type": "Person",
-    "@id": "https://ea-analytics.com/#elisha",
-    "name": "Elisha Amir",
-    "url": "https://ea-analytics.com/about"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://ea-analytics.com/#business",
-    "name": "EA Analytics",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://ea-analytics.com/assets/og-image.png"
-    }
-   }
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://ea-analytics.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Case Files",
-     "item": "https://ea-analytics.com/case-studies/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Faddom Case Study",
-     "item": "https://ea-analytics.com/case-studies/faddom"
-    }
-   ]
-  }
- ]
+/* ======== report design language (matches /report/) ======== */
+:root {
+  --r-navy: #0a1652; --r-navy-deep: #071040; --r-navy-soft: #2541a8;
+  --r-gold: #c4a35a; --r-gold-light: #d4b76e; --r-gold-dark: #a88a3e;
+  --r-paper: #faf8f4; --r-ink: #171b2d; --r-ink-soft: #4c5165; --r-ink-mute: #8b8f9f;
+  --r-line: #e7e2d8; --r-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
-</script>
+body { background: var(--r-paper); }
+::selection { background: var(--r-gold); color: var(--r-navy); }
+
+/* cover */
+.case-cover {
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(51,86,192,0.20) 0%, transparent 50%),
+    linear-gradient(160deg, var(--r-navy-deep) 0%, var(--r-navy) 55%, #0d1c66 100%);
+  color: #fff; padding: 84px 24px 58px; position: relative; overflow: hidden;
+}
+.case-cover::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.cc-inner { max-width: 880px; margin: 0 auto; position: relative; z-index: 2; }
+.cc-rule { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+.cc-rule .cr-line { height: 1px; flex: 1; background: rgba(196,163,90,0.4); }
+.cc-rule .cr-tag { font-family: var(--r-mono); font-size: 0.68rem; letter-spacing: 0.28em; color: var(--r-gold-light); text-transform: uppercase; }
+.case-cover img.cc-logo { height: 30px; margin-bottom: 22px; }
+.case-cover h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 5.6vw, 4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; max-width: 720px; }
+.case-cover h1 em { font-style: italic; color: var(--r-gold-light); }
+.cc-sub { margin-top: 18px; font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.65; }
+.cc-meta { margin-top: 38px; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); }
+.cm { padding: 15px 24px 15px 0; margin-right: 24px; border-right: 1px solid rgba(255,255,255,0.1); }
+.cm:last-child { border-right: none; margin-right: 0; }
+.cm .cm-k { font-family: var(--r-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.cm .cm-v { font-size: 0.9rem; color: #fff; font-weight: 600; margin-top: 3px; }
+.cm .cm-v em { color: var(--r-gold-light); font-style: normal; }
+@media (max-width: 560px) { .cc-meta { border: none; } .cm { border-right: none; border-top: 1px solid rgba(255,255,255,0.12); width: 100%; margin-right: 0; padding: 11px 0; } }
+
+/* chapters */
+.chapter { max-width: 880px; margin: 0 auto; padding: 72px 24px 6px; }
+.ch-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px; }
+.ch-num { font-family: var(--r-mono); font-size: 0.8rem; color: var(--r-gold-dark); font-weight: 600; letter-spacing: 0.1em; }
+.ch-head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.5rem, 3.2vw, 2.1rem); color: var(--r-navy); font-weight: 600; }
+.chapter p.ch-lead { color: var(--r-ink-soft); font-size: 0.97rem; margin-bottom: 18px; max-width: 640px; line-height: 1.7; }
+.chapter p.ch-lead strong { color: var(--r-ink); }
+.exhibit-tag { font-family: var(--r-mono); font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--r-gold-dark); margin-bottom: 10px; }
+.exhibit-cap { font-size: 0.78rem; color: var(--r-ink-mute); margin-top: 12px; font-style: italic; max-width: 640px; }
+.mono-note { font-family: var(--r-mono); font-size: 0.66rem; color: var(--r-gold-dark); letter-spacing: 0.04em; display: block; margin-top: 8px; }
+
+/* chart card shell (shared by all exhibits) */
+.xcard { background: #fff; border: 1px solid var(--r-line); border-radius: 14px; padding: 22px 22px 16px; box-shadow: 0 14px 44px rgba(10,22,82,0.08); }
+.xtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.xtab { font-family: var(--r-mono); font-size: 0.68rem; letter-spacing: 0.04em; padding: 8px 14px; border-radius: 100px; border: 1.5px solid var(--r-line); background: none; color: var(--r-ink-soft); cursor: pointer; transition: all 0.2s ease; }
+.xtab:hover { border-color: var(--r-gold); }
+.xtab.on { background: var(--r-navy); color: #fff; border-color: var(--r-navy); }
+.xchart { position: relative; }
+.xchart svg { width: 100%; height: auto; display: block; }
+.xtip { position: absolute; top: 8px; right: 8px; max-width: 260px; background: var(--r-navy-deep); color: rgba(255,255,255,0.9); font-size: 0.75rem; line-height: 1.55; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(196,163,90,0.4); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 3; }
+.xtip.show { opacity: 1; }
+.xtip b { color: var(--r-gold-light); }
+.xread { font-size: 0.82rem; color: var(--r-ink-mute); font-style: italic; margin: 12px 4px 2px; }
+.axis-t { font-family: var(--r-mono); font-size: 11px; fill: var(--r-ink-mute); }
+.axis-v { font-family: var(--r-mono); font-size: 11px; fill: var(--r-ink-mute); }
+.hover-col { fill: transparent; cursor: pointer; }
+.hover-col:hover { fill: rgba(196,163,90,0.08); }
+@media (max-width: 680px) {
+  .xtip { position: static; max-width: none; margin-top: 8px; display: none; }
+  .xtip.show { display: block; }
+  .xtab { font-size: 0.62rem; padding: 7px 10px; }
+  .axis-t, .axis-v { font-size: 17px; }
+}
+
+/* tier explorer text sizing (inherits xcard shell) */
+.tx-bar { cursor: pointer; transition: opacity 0.2s ease; }
+.tx-bar rect { transition: y 0.7s cubic-bezier(0.22,1,0.36,1), height 0.7s cubic-bezier(0.22,1,0.36,1); }
+.tx-bar.dim { opacity: 0.45; }
+.tx-val { font-family: var(--r-mono); font-size: 15px; font-weight: 600; fill: var(--r-navy); }
+.tx-name { font-size: 13px; fill: var(--r-ink-soft); }
+@media (max-width: 560px) { .tx-name { font-size: 20px; } .tx-val { font-size: 24px; } }
+
+/* compact system cards */
+.syscards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.sc { display: flex; gap: 13px; background: #fff; border: 1px solid var(--r-line); border-radius: 12px; padding: 16px 18px; }
+.sc-n { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; color: var(--r-gold-dark); font-weight: 700; line-height: 1; margin-top: 2px; }
+.sc h4 { color: var(--r-navy); font-size: 0.92rem; margin-bottom: 3px; }
+.sc p { font-size: 0.8rem; margin: 0; color: var(--r-ink-soft); line-height: 1.55; }
+@media (max-width: 680px) { .syscards { grid-template-columns: 1fr; } }
+
+/* forecast stamp */
+.stamp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 22px 0 4px; }
+.stampb { background: #fff; border: 1px solid var(--r-line); border-radius: 14px; padding: 24px 26px; position: relative; overflow: hidden; }
+.stampb::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--r-gold), var(--r-navy-soft)); }
+.stampb h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--r-navy); font-size: 1.05rem; margin-bottom: 8px; }
+.stampb .fig { font-family: var(--r-mono); font-size: 0.95rem; color: var(--r-navy); line-height: 1.9; }
+.stampb .fig b { color: var(--r-gold-dark); }
+@media (max-width: 680px) { .stamp-row { grid-template-columns: 1fr; } }
+
+/* sworn statements */
+.sworn { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--r-line); max-width: 640px; }
+.sworn img { height: 18px; margin-top: 4px; }
+.sworn .sq { font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; color: var(--r-navy); font-style: italic; line-height: 1.5; }
+.sworn .sc-cite { font-size: 0.72rem; color: var(--r-ink-mute); margin-top: 4px; }
+.sworn.big { border-top: none; border-left: 3px solid var(--r-gold); padding: 6px 0 6px 22px; margin-top: 30px; max-width: 720px; }
+.sworn.big .sq { font-size: 1.55rem; line-height: 1.45; }
+.sworn.big img { height: 22px; margin-top: 10px; }
+
+/* report plug + commission */
+.report-plug { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--r-navy); border: 1.5px solid var(--r-gold); border-radius: 14px; padding: 20px 22px; margin: 40px 0 0; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.report-plug:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(10,22,82,0.25); }
+.rp-tag { font-family: var(--r-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--r-gold-light); margin-bottom: 5px; }
+.rp-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; font-weight: 600; color: #fff; }
+.rp-sub { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 4px; line-height: 1.5; }
+.rp-arrow { font-size: 1.5rem; color: var(--r-gold-light); flex-shrink: 0; }
+.commission { margin: 80px 0 0; padding: 72px 24px 80px; text-align: center; color: #fff;
+  background: radial-gradient(ellipse at 50% 0%, rgba(51,86,192,0.25) 0%, transparent 55%), linear-gradient(165deg, var(--r-navy) 0%, var(--r-navy-deep) 100%);
+  border-top: 2px solid var(--r-gold); }
+.commission .stamp { display: inline-block; font-family: var(--r-mono); font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--r-gold-light); border: 1.5px dashed rgba(196,163,90,0.5); padding: 8px 18px; border-radius: 6px; margin-bottom: 24px; }
+.commission h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 4.2vw, 2.7rem); font-weight: 600; max-width: 620px; margin: 0 auto 12px; }
+.commission h2 em { color: var(--r-gold-light); font-style: italic; }
+.commission > p { color: rgba(255,255,255,0.55); max-width: 460px; margin: 0 auto 30px; font-size: 0.95rem; }
+.c-btn { display: inline-block; background: #fff; color: var(--r-navy); font-weight: 700; padding: 15px 34px; border-radius: 9px; text-decoration: none; border: 1.5px solid var(--r-gold); font-size: 0.95rem; transition: transform 0.25s ease; }
+.c-btn:hover { transform: translateY(-2px); }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="/"><i></i>EA<span>&nbsp;Analytics</span></a>
-  <nav class="links" aria-label="Main"><a href="/case-studies/" aria-current="page">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
-  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
-  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
-</header>
-<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
-<main id="main">
-<section class="hero" data-dots>
-  <div class="wrap" style="max-width:900px">
-    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> open case_files/001_faddom</div>
-    <div class="kick dash-only"><a class="tl" href="/case-studies/">Case files</a> &middot; No. 001</div>
-    <span class="lp" style="margin-bottom:22px"><img src="/assets/logo-faddom-full.svg" alt="Faddom" width="82" height="28"></span>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">EA <span>Data & Analytics</span></a>
+  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="nav-links">
+    <a href="/#outcomes">Services</a>
+    <a href="/resources">Resources</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header class="case-cover">
+  <div class="cc-inner">
+    <div class="cc-rule"><span class="cr-tag">EA Analytics &middot; Case File No. 001</span><span class="cr-line"></span></div>
+    <img class="cc-logo" src="../assets/logo-faddom.svg?v=1" alt="Faddom">
     <h1>From gut feel to a system <em>the team runs itself.</em></h1>
-    <p class="sub">Series A, agentless IT infrastructure mapping, ~50 people. Three months of GTM analytics, shown below in the client's own numbers, shared with permission.</p>
-    <div class="cc-meta rvs">
-      <div><small>Leads scored</small><b><em data-count="4273">4,273</em> &middot; two years of CRM</b></div>
-      <div><small>Best segment</small><b><em>3.8x</em> average conversion</b></div>
-      <div><small>Forecast test</small><b>off by <em>one win</em></b></div>
-      <div><small>Engagement</small><b><em>3 months</em>, then self-running</b></div>
+    <p class="cc-sub">Series A, agentless IT infrastructure mapping, ~50 people. Three months of GTM analytics, shown below in the client's own numbers, shared with permission.</p>
+    <div class="cc-meta">
+      <div class="cm"><div class="cm-k">Leads scored</div><div class="cm-v"><em>4,273</em> &middot; two years of CRM</div></div>
+      <div class="cm"><div class="cm-k">Best segment</div><div class="cm-v"><em>3.8x</em> average conversion</div></div>
+      <div class="cm"><div class="cm-k">Forecast test</div><div class="cm-v">off by <em>one win</em></div></div>
+      <div class="cm"><div class="cm-k">Engagement</div><div class="cm-v"><em>3 months</em>, then self-running</div></div>
     </div>
   </div>
-</section>
+</header>
+
 <!-- CH 01: SCORED FUNNEL -->
 <section class="chapter" id="c1">
-  <div class="ch-head"><span class="ch-num">01</span><h2 class="rv">Every lead, scored against who actually buys</h2></div>
+  <div class="ch-head"><span class="ch-num">01</span><h2>Every lead, scored against who actually buys</h2></div>
   <p class="ch-lead">The sales team was prioritizing by hand. Two years of leads went through a scoring model built on closed-won evidence. This is what came out.</p>
   <div class="exhibit-tag">Exhibit A &middot; interactive &middot; 4,273 leads, four tiers</div>
-  <div class="xcard rv">
+  <div class="xcard">
     <div class="xtabs" role="group" aria-label="Choose a view of the tier data">
       <button class="xtab tx on" data-view="leads" aria-pressed="true">Where the leads are</button>
       <button class="xtab tx" data-view="wins" aria-pressed="false">Where the wins are</button>
@@ -177,7 +197,7 @@
     <div class="xchart">
       <svg viewBox="0 0 640 260" id="tierx-svg" aria-hidden="true">
         <g id="tx-bars"></g>
-        <line x1="30" y1="228" x2="610" y2="228" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/>
+        <line x1="30" y1="228" x2="610" y2="228" stroke="#d9d3c7" stroke-width="1.5"/>
       </svg>
       <div class="xtip" id="tierx-tip" role="status"></div>
     </div>
@@ -185,17 +205,17 @@
   </div>
   <p class="exhibit-cap">665 leads got two years of calls and produced zero revenue. The top tier converts at 3.8x the average, and nobody knew it existed. The score now runs live in Salesforce; the second finding, a separate 10,000+ employee "whale" segment with year-long cycles, gets its own playbook.</p>
   <div class="sworn">
-    <span class="lp"><img src="/assets/logo-faddom-full.svg" alt="Faddom" width="60" height="20"></span>
+    <img src="../assets/logo-faddom.svg?v=1" alt="Faddom">
     <div><div class="sq">"I don't dig into lead details anymore. I go straight to the score."</div><div class="sc-cite">Omer Rabinowitz, Co-Founder &amp; Chief Growth Officer, Faddom</div></div>
   </div>
 </section>
 
 <!-- CH 02: DEALS GETTING BIGGER -->
 <section class="chapter" id="c2">
-  <div class="ch-head"><span class="ch-num">02</span><h2 class="rv">Then the deals started getting bigger</h2></div>
+  <div class="ch-head"><span class="ch-num">02</span><h2>Then the deals started getting bigger</h2></div>
   <p class="ch-lead">Bigger deals were the company's stated goal when the engagement started. The scoring gave that goal teeth: targeting refined against the tiers that close big, and every demo priced so progress was visible. Quarter by quarter, the effort showed up in the data:</p>
   <div class="exhibit-tag">Exhibit B &middot; interactive &middot; deal size per demo, six quarters</div>
-  <div class="xcard rv">
+  <div class="xcard">
     <div class="xtabs" role="group" aria-label="Choose a metric">
       <button class="xtab rb on" data-m="srv" aria-pressed="true">Median servers / demo</button>
       <button class="xtab rb" data-m="arrp" aria-pressed="false">Pipeline potential / demo</button>
@@ -208,18 +228,18 @@
     <p class="xread" id="rhythm-read"></p>
   </div>
   <span class="mono-note">// hover any quarter &middot; pipeline potential = servers discussed on the demo &times; $40, deliberately conservative</span>
-  <div class="stamp-row rvs">
-    <div class="stampb"><h3>The closed-deal proof</h3><div class="fig">median deal, 2025&nbsp; $17.6K<br>median deal, 2026&nbsp; <b>$39.3K &middot; 2.2x</b></div><p class="sn">Mann-Whitney p = 0.009. Not noise.</p></div>
-    <div class="stampb"><h3>The demo-size proof</h3><div class="fig">median demo, 2025&nbsp; 150-200 servers<br>peak quarter, Q1 26&nbsp; <b>600 servers &middot; 3x</b></div><p class="sn">Enterprise (10k+ employee) leads: ~11% of intake in 2025, 2-3x that through 2026.</p></div>
+  <div class="stamp-row">
+    <div class="stampb"><h3>The closed-deal proof</h3><div class="fig">median deal, 2025&nbsp; $17.6K<br>median deal, 2026&nbsp; <b>$39.3K &middot; 2.2x</b></div><p style="font-size:0.78rem;color:var(--r-ink-mute);margin:6px 0 0;">Mann-Whitney p = 0.009. Not noise.</p></div>
+    <div class="stampb"><h3>The demo-size proof</h3><div class="fig">median demo, 2025&nbsp; 150-200 servers<br>peak quarter, Q1 26&nbsp; <b>600 servers &middot; 3x</b></div><p style="font-size:0.78rem;color:var(--r-ink-mute);margin:6px 0 0;">Enterprise (10k+ employee) leads: ~11% of intake in 2025, 2-3x that through 2026.</p></div>
   </div>
 </section>
 
 <!-- CH 03: FORECAST -->
 <section class="chapter" id="c3">
-  <div class="ch-head"><span class="ch-num">03</span><h2 class="rv">Every demo gets a price tag, in real time</h2></div>
+  <div class="ch-head"><span class="ch-num">03</span><h2>Every demo gets a price tag, in real time</h2></div>
   <p class="ch-lead">The day a demo happens, it gets a win probability and a conservative ARR estimate. The month's pipeline value exists immediately, and reality fills in behind it. No waiting a quarter to find out whether marketing delivered.</p>
   <div class="exhibit-tag">Exhibit C &middot; interactive &middot; live estimates vs what landed, 12 months</div>
-  <div class="xcard rv">
+  <div class="xcard">
     <div class="xtabs" role="group" aria-label="Choose estimate view">
       <button class="xtab fb on" data-f="wins" aria-pressed="true">Wins: estimated vs landed</button>
       <button class="xtab fb" data-f="arr" aria-pressed="false">Dollars: estimated vs landed</button>
@@ -231,18 +251,18 @@
     <p class="xread" id="fc-read"></p>
   </div>
   <span class="mono-note">// estimates are written the month the demos happen &middot; shaded cohorts still landing: enterprise deals take up to a year &middot; conservative on purpose</span>
-  <div class="stamp-row rvs">
-    <div class="stampb"><h3>The full-year test</h3><div class="fig">estimated&nbsp; 56 wins &middot; $3.47M<br>closed&nbsp;&nbsp;&nbsp;&nbsp; <b>57 wins &middot; $4.15M</b></div><p class="sn">Off by one win, with revenue landing higher because the deals grew.</p></div>
-    <div class="stampb"><h3>Conservative by design</h3><div class="fig">estimated, Mar-Dec 25&nbsp; $814K<br>closed&nbsp;&nbsp;&nbsp;&nbsp; <b>$974K &middot; 1.2x</b></div><p class="sn">The team quotes the number in real time, knowing reality lands above it.</p></div>
+  <div class="stamp-row">
+    <div class="stampb"><h3>The full-year test</h3><div class="fig">estimated&nbsp; 56 wins &middot; $3.47M<br>closed&nbsp;&nbsp;&nbsp;&nbsp; <b>57 wins &middot; $4.15M</b></div><p style="font-size:0.78rem;color:var(--r-ink-mute);margin:6px 0 0;">Off by one win, with revenue landing higher because the deals grew.</p></div>
+    <div class="stampb"><h3>Conservative by design</h3><div class="fig">estimated, Mar-Dec 25&nbsp; $814K<br>closed&nbsp;&nbsp;&nbsp;&nbsp; <b>$974K &middot; 1.2x</b></div><p style="font-size:0.78rem;color:var(--r-ink-mute);margin:6px 0 0;">The team quotes the number in real time, knowing reality lands above it.</p></div>
   </div>
 </section>
 
 <!-- CH 04: WATCHDOG -->
 <section class="chapter" id="c4">
-  <div class="ch-head"><span class="ch-num">04</span><h2 class="rv">The watchdog: drift caught, drift fixed</h2></div>
+  <div class="ch-head"><span class="ch-num">04</span><h2>The watchdog: drift caught, drift fixed</h2></div>
   <p class="ch-lead">Average ICP score of each week's qualified leads. In early July the line broke below its band. Flagged the same week. Two weeks later it was back in the zone.</p>
   <div class="exhibit-tag">Exhibit D &middot; weekly lead quality, 16 weeks</div>
-  <div class="xcard rv">
+  <div class="xcard">
     <div class="xchart">
       <svg viewBox="0 0 880 290" id="wd-svg" aria-hidden="true"></svg>
       <div class="xtip" id="wd-tip" role="status"></div>
@@ -253,16 +273,16 @@
 
 <!-- CH 05: WHAT STAYED -->
 <section class="chapter" id="c5">
-  <div class="ch-head"><span class="ch-num">05</span><h2 class="rv">What stayed when the engagement ended</h2></div>
+  <div class="ch-head"><span class="ch-num">05</span><h2>What stayed when the engagement ended</h2></div>
   <p class="ch-lead">The engagement wrapped in the summer of 2026. The scoring runs live in Salesforce. The team's own monthly metrics are defined in the model's terms: "good leads" means the top two tiers, and pipeline targets use the demo-level estimates. The forecasts stay on record for a scheduled review.</p>
-  <div class="syscards rvs">
+  <div class="syscards">
     <div class="sc"><div class="sc-n">I</div><div><h4>Monthly funnel report</h4><p>Spend, quality, demos, pipeline, wins. Operational and cohort views, so B2B lag stops distorting the story.</p></div></div>
     <div class="sc"><div class="sc-n">II</div><div><h4>Pipeline estimated per demo</h4><p>Deliberately conservative. Deals close above the estimate, so the number is one the team commits to.</p></div></div>
     <div class="sc"><div class="sc-n">III</div><div><h4>Weekly quality watchdog</h4><p>Lead-quality drift surfaces within weeks. Exhibit D shows it working.</p></div></div>
     <div class="sc"><div class="sc-n">IV</div><div><h4>The whale ledger</h4><p>Every 10,000+ employee lead tracked from lead to demo to opportunity, on milestones that respect a year-long cycle.</p></div></div>
   </div>
   <div class="sworn big">
-    <span class="lp"><img src="/assets/logo-faddom-full.svg" alt="Faddom" width="60" height="20"></span>
+    <img src="../assets/logo-faddom.svg?v=1" alt="Faddom">
     <div><div class="sq">"I can now show up at a conference and brag about how we measure our funnel."</div><div class="sc-cite">Omer Rabinowitz, Co-Founder &amp; Chief Growth Officer, Faddom</div></div>
   </div>
 
@@ -270,34 +290,43 @@
     <div>
       <div class="rp-tag">Interactive briefing</div>
       <div class="rp-title">Want the method behind these charts?</div>
-      <div class="rp-sub">The 21-day start page replays the analysis live: the scored funnel, the findings, and what runs in the first 21 days.</div>
+      <div class="rp-sub">The Report replays the analysis live: the scored funnel, the findings, the 21-day pilot.</div>
     </div>
     <span class="rp-arrow">&rarr;</span>
   </a>
 </section>
 
-
-<section class="final">
-  <div class="wrap" style="max-width:900px">
-    <p class="big rv">Your CRM has charts <em>like these</em> in it.</p>
-    <p class="rv">A free 30-minute call is enough to tell whether your data can support the same kind of system, and what I'd own first.</p>
-    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
-  </div>
+<!-- COMMISSION -->
+<section class="commission">
+  <span class="stamp">Case File No. 002 &middot; Yours</span>
+  <h2>Your CRM has charts <em>like these</em> in it.</h2>
+  <p>A free 30-minute call is enough to tell whether your data can support the same kind of system.</p>
+  <a class="c-btn" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free data audit call</a>
 </section>
-</main>
 
-<footer>
-  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
-  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+<footer class="footer">
+  <div class="footer-left">EA Analytics</div>
+  <div class="footer-links">
+    <a href="/resources">Resources</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>
+  </div>
+  <div class="footer-right">&copy; 2026 EA Analytics</div>
 </footer>
-<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/contact">Message</a></div>
-<script src="/js/site.js?v=1" defer></script>
+
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <script>
 /* ============ shared helpers ============ */
 var svgNS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent) {
   var e = document.createElementNS(svgNS, tag);
-  for (var k in attrs) { var v = String(attrs[k]); if ((k === 'fill' || k === 'stroke' || k === 'stop-color') && /var\(|color-mix/.test(v)) e.style.setProperty(k, v); else e.setAttribute(k, v); }
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
   if (parent) parent.appendChild(e);
   return e;
 }
@@ -343,7 +372,7 @@ function onSeen(id, fn) {
     var grp = el('g', { 'class': 'tx-bar' }, g);
     var x = X0 + i * (BW + GAP);
     var r = el('rect', { x: x, width: BW, y: BASE, height: 0, rx: 6,
-      fill: i === 0 ? 'var(--cg)' : (i === 1 ? 'var(--cb)' : 'rgba(var(--fg),.2)') }, grp);
+      fill: i === 0 ? '#c4a35a' : (i === 1 ? '#3356c0' : '#c9cfdd') }, grp);
     var val = el('text', { 'class': 'tx-val', x: x + BW/2, 'text-anchor': 'middle' }, grp);
     var nm = el('text', { 'class': 'tx-name', x: x + BW/2, y: BASE + 20, 'text-anchor': 'middle' }, grp);
     nm.textContent = d.name;
@@ -407,10 +436,10 @@ function onSeen(id, fn) {
     svg.innerHTML = '';
     var max = Math.max.apply(null, s.vals) * 1.14;
     var bw = plotW / Q.length;
-    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: 'var(--line2)', 'stroke-width': 1.5 }, svg);
+    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: '#d9d3c7', 'stroke-width': 1.5 }, svg);
     for (var i = 1; i <= 3; i++) {
       var gv = max * i / 4, gy = T + plotH - plotH * i / 4;
-      el('line', { x1: L, y1: gy, x2: W - R, y2: gy, stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+      el('line', { x1: L, y1: gy, x2: W - R, y2: gy, stroke: '#efeae0', 'stroke-width': 1 }, svg);
       var yl = el('text', { 'class': 'axis-v', x: L - 8, y: gy + 4, 'text-anchor': 'end' }, svg);
       yl.textContent = s.money ? fmtK(gv) : (Math.round(gv) + (s.pct ? '%' : ''));
     }
@@ -419,9 +448,9 @@ function onSeen(id, fn) {
       var x = L + i * bw + bw * 0.22;
       var is26 = i >= 4;
       el('rect', { x: x, y: T + plotH - h, width: bw * 0.56, height: h, rx: 5,
-        fill: is26 ? 'var(--cg)' : 'var(--cb)', opacity: is26 ? 1 : 0.55 }, svg);
+        fill: is26 ? '#c4a35a' : '#3356c0', opacity: is26 ? 1 : 0.55 }, svg);
       var vt = el('text', { 'class': 'axis-v', x: L + i * bw + bw / 2, y: T + plotH - h - 9,
-        'text-anchor': 'middle', 'font-weight': 600, fill: is26 ? 'var(--cg)' : 'var(--dim)' }, svg);
+        'text-anchor': 'middle', 'font-weight': 600, fill: is26 ? '#a88a3e' : '#4c5165' }, svg);
       vt.textContent = s.money ? fmtK(v) : (v.toLocaleString('en-US') + (s.pct ? '%' : ''));
       var tl = el('text', { 'class': 'axis-t', x: L + i * bw + bw / 2, y: H - 20, 'text-anchor': 'middle' }, svg);
       tl.textContent = Q[i];
@@ -454,7 +483,7 @@ function onSeen(id, fn) {
   var ARR  = [306700,233326,67350,28350,81500,106500,36850,59500,35700,17850,17850,17850];
   var MATURE_UNTIL = 9; // index of last mature month (Dec 25)
   var READS = {
-    wins: 'Gold line: the win value assigned to each month’s demos, the month they happened. Blue bars: what those demos actually delivered. Conservative by design: the spring cohorts closed at nearly double the estimate.',
+    wins: 'Gold line: the win value assigned to each month’s demos, the month they happened. Navy bars: what those demos actually delivered. Conservative by design: the spring cohorts closed at nearly double the estimate.',
     arr:  'The same ledger in dollars: pipeline estimated in real time (line) vs the ARR those demos produced (bars). Mature cohorts delivered 1.2x the estimate; the shaded months are still landing.'
   };
   var svg = document.getElementById('fc-svg');
@@ -473,13 +502,13 @@ function onSeen(id, fn) {
     var bw = plotW / M.length;
     // maturing shade
     var shadeX = L + (MATURE_UNTIL + 1) * bw;
-    el('rect', { x: shadeX, y: T, width: W - R - shadeX, height: plotH, fill: 'rgba(var(--cgrgb),0.10)' }, svg);
-    var shl = el('text', { 'class': 'axis-t', x: shadeX + (W - R - shadeX) / 2, y: T + 14, 'text-anchor': 'middle', fill: 'var(--cg)' }, svg);
+    el('rect', { x: shadeX, y: T, width: W - R - shadeX, height: plotH, fill: 'rgba(196,163,90,0.10)' }, svg);
+    var shl = el('text', { 'class': 'axis-t', x: shadeX + (W - R - shadeX) / 2, y: T + 14, 'text-anchor': 'middle', fill: '#a88a3e' }, svg);
     shl.textContent = 'still landing';
-    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: 'var(--line2)', 'stroke-width': 1.5 }, svg);
+    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: '#d9d3c7', 'stroke-width': 1.5 }, svg);
     for (var i = 1; i <= 3; i++) {
       var gv = max * i / 4, gy = T + plotH - plotH * i / 4;
-      el('line', { x1: L, y1: gy, x2: W - R, y2: gy, stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+      el('line', { x1: L, y1: gy, x2: W - R, y2: gy, stroke: '#efeae0', 'stroke-width': 1 }, svg);
       var yl = el('text', { 'class': 'axis-v', x: L - 8, y: gy + 4, 'text-anchor': 'end' }, svg);
       yl.textContent = money ? fmtK(gv) : Math.round(gv * 10) / 10;
     }
@@ -487,7 +516,7 @@ function onSeen(id, fn) {
     bars.forEach(function (v, i) {
       var h = Math.max(v / max * plotH, v > 0 ? 2 : 0.8);
       el('rect', { x: L + i * bw + bw * 0.2, y: T + plotH - h, width: bw * 0.6, height: h, rx: 2.5,
-        fill: i > MATURE_UNTIL ? 'color-mix(in srgb,var(--cb) 45%,transparent)' : 'var(--cb)' }, svg);
+        fill: i > MATURE_UNTIL ? 'rgba(37,65,168,0.45)' : '#2541a8' }, svg);
       var tl = el('text', { 'class': 'axis-t', x: L + i * bw + bw / 2, y: H - 20, 'text-anchor': 'middle' }, svg);
       tl.textContent = M[i];
     });
@@ -495,10 +524,10 @@ function onSeen(id, fn) {
     var pts = line.map(function (v, i) {
       return (L + i * bw + bw / 2) + ',' + (T + plotH - v / max * plotH);
     }).join(' ');
-    el('polyline', { points: pts, fill: 'none', stroke: 'var(--cg)', 'stroke-width': 2.5,
+    el('polyline', { points: pts, fill: 'none', stroke: '#c4a35a', 'stroke-width': 2.5,
       'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
     line.forEach(function (v, i) {
-      el('circle', { cx: L + i * bw + bw / 2, cy: T + plotH - v / max * plotH, r: 3, fill: 'var(--cg)' }, svg);
+      el('circle', { cx: L + i * bw + bw / 2, cy: T + plotH - v / max * plotH, r: 3, fill: '#c4a35a' }, svg);
     });
     // hover cols
     M.forEach(function (m, i) {
@@ -538,23 +567,23 @@ function onSeen(id, fn) {
   function draw() {
     svg.innerHTML = '';
     // normal band 65-72
-    el('rect', { x: L, y: y(72), width: plotW, height: y(65) - y(72), fill: 'rgba(var(--cgrgb),0.13)' }, svg);
-    var bl = el('text', { 'class': 'axis-v', x: W - R - 4, y: y(72) + 12, 'text-anchor': 'end', fill: 'var(--cg)' }, svg);
+    el('rect', { x: L, y: y(72), width: plotW, height: y(65) - y(72), fill: 'rgba(196,163,90,0.13)' }, svg);
+    var bl = el('text', { 'class': 'axis-v', x: W - R - 4, y: y(72) + 12, 'text-anchor': 'end', fill: '#a88a3e' }, svg);
     bl.textContent = 'normal zone 65-72';
-    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: 'var(--line2)', 'stroke-width': 1.5 }, svg);
+    el('line', { x1: L, y1: T + plotH, x2: W - R, y2: T + plotH, stroke: '#d9d3c7', 'stroke-width': 1.5 }, svg);
     [50, 55, 60, 65, 70, 75].forEach(function (gv) {
-      el('line', { x1: L, y1: y(gv), x2: W - R, y2: y(gv), stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+      el('line', { x1: L, y1: y(gv), x2: W - R, y2: y(gv), stroke: '#efeae0', 'stroke-width': 1 }, svg);
       var yl = el('text', { 'class': 'axis-v', x: L - 8, y: y(gv) + 4, 'text-anchor': 'end' }, svg);
       yl.textContent = gv;
     });
     var step = plotW / (WK.length - 1);
     var pts = ICP.map(function (v, i) { return (L + i * step) + ',' + y(v); }).join(' ');
-    el('polyline', { points: pts, fill: 'none', stroke: 'var(--cb)', 'stroke-width': 2.5,
+    el('polyline', { points: pts, fill: 'none', stroke: '#2541a8', 'stroke-width': 2.5,
       'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
     ICP.forEach(function (v, i) {
       var isLow = v < 61;
       el('circle', { cx: L + i * step, cy: y(v), r: isLow ? 5 : 3.5,
-        fill: isLow ? 'var(--num)' : 'var(--cb)' }, svg);
+        fill: isLow ? '#b0413e' : '#2541a8' }, svg);
       if (i % 2 === 0) {
         var tl = el('text', { 'class': 'axis-t', x: L + i * step, y: H - 20, 'text-anchor': 'middle' }, svg);
         tl.textContent = WK[i];
@@ -569,18 +598,16 @@ function onSeen(id, fn) {
     });
     // annotation on the break + the recovery
     var bx = L + 12 * step;
-    el('line', { x1: bx, y1: T + 4, x2: bx, y2: y(55.8) - 10, stroke: 'var(--num)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
-    var an = el('text', { 'class': 'axis-t', x: bx - 6, y: T + 16, fill: 'var(--num)', 'text-anchor': 'end' }, svg);
+    el('line', { x1: bx, y1: T + 4, x2: bx, y2: y(55.8) - 10, stroke: '#b0413e', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
+    var an = el('text', { 'class': 'axis-t', x: bx - 6, y: T + 16, fill: '#b0413e', 'text-anchor': 'end' }, svg);
     an.textContent = 'drift flagged here';
     var rx = L + 14 * step;
-    el('line', { x1: rx, y1: T + 4, x2: rx, y2: y(67.9) - 10, stroke: 'var(--str)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
-    var an2 = el('text', { 'class': 'axis-t', x: rx + 6, y: T + 16, fill: 'var(--str)' }, svg);
+    el('line', { x1: rx, y1: T + 4, x2: rx, y2: y(67.9) - 10, stroke: '#3d7a4f', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
+    var an2 = el('text', { 'class': 'axis-t', x: rx + 6, y: T + 16, fill: '#3d7a4f' }, svg);
     an2.textContent = 'back in the zone';
   }
   onSeen('wd-svg', function () { if (!drawn) { drawn = true; draw(); } });
 })();
 </script>
-<script src="/js/track.js" defer></script>
-<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
