@@ -364,3 +364,4 @@ footer a:hover{color:var(--kw)}
 .prose h4{font:700 16px var(--head);color:var(--ink)}
 @media (max-width:700px){.article-grid,.article-grid-2{grid-template-columns:1fr}}
 .sheet .btn{justify-content:center}
+.big em{font-style:normal;color:var(--kw)}
