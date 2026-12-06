@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 <script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0a1652">
-    <meta name="robots" content="noindex">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The ICP Lead Scoring Framework | EA Analytics</title>
-    <meta name="description" content="Score every lead on 6 dimensions. Prioritize what matters. Close more deals with a data-driven lead scoring system built from your CRM data.">
-    <meta property="og:title" content="The ICP Lead Scoring Framework | EA Analytics">
-    <meta property="og:description" content="A 6-dimension scoring system that tells you exactly which leads deserve attention, built from your own CRM data.">
-    <meta property="og:type" content="article">
-    <meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
-    <link rel="canonical" href="https://ea-analytics.com/resources/icp-scoring-framework">
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
+<title>The ICP Lead Scoring Framework | EA Analytics</title>
+<meta name="description" content="Score every lead on 6 dimensions. Prioritize what matters. Close more deals with a data-driven lead scoring system built from your CRM data.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The ICP Lead Scoring Framework | EA Analytics">
+<meta property="og:description" content="A 6-dimension scoring system that tells you exactly which leads deserve attention, built from your own CRM data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/icp-scoring-framework">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/icp-scoring-framework">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=2">
+<style>
         .score-label-row {
             display: flex;
             justify-content: space-between;
@@ -181,63 +184,58 @@
             font-size: 1.1rem;
             flex-shrink: 0;
         }
-    </style>
+    
+#email-gate{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#email-gate .panel{max-width:480px;padding:34px 28px;text-align:center}
+#email-gate form{display:grid;gap:10px;margin-top:20px}
+</style>
 </head>
 <body>
-
-<!-- EMAIL GATE OVERLAY -->
-<div id="email-gate" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;background:var(--white);display:flex;align-items:center;justify-content:center;">
-  <div style="max-width:480px;padding:40px 24px;text-align:center;">
-    <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--navy-900);margin-bottom:8px;">The ICP Lead Scoring Framework</div>
-    <p style="color:var(--gray-700);font-size:0.95rem;line-height:1.6;margin-bottom:28px;">Enter your email to access the full framework. The same system I implement for clients.</p>
-    <form action="https://api.web3forms.com/submit" method="POST" style="display:flex;flex-direction:column;gap:12px;">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><i></i>EA<span>&nbsp;Analytics</span></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div id="email-gate">
+  <div class="panel">
+    <div class="kick"><span class="code-only">-- framework</span><span class="dash-only">Framework</span></div>
+    <h2 style="font-size:28px">The ICP Lead Scoring Framework</h2>
+    <p class="lede">Enter your email to open the full framework: the same system I run for clients.</p>
+    <form action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="222acbc2-cfb5-4220-9954-fbd1d7c57043">
       <input type="hidden" name="subject" value="Lead magnet request | ICP Scoring Framework">
       <input type="hidden" name="redirect" value="https://ea-analytics.com/resources/icp-scoring-framework?unlocked=true">
-      <input type="checkbox" name="botcheck" style="display:none;">
-      <input type="email" name="email" placeholder="Your email address" required style="padding:14px 16px;border:1.5px solid var(--gray-300);border-radius:8px;font-size:1rem;font-family:inherit;outline:none;">
-      <button type="submit" style="padding:14px 24px;background:var(--navy-900);color:var(--white);border:none;border-radius:8px;font-size:0.95rem;font-weight:600;font-family:inherit;cursor:pointer;">Get Access</button>
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field"><label class="sr" for="gate-email">Work email</label><input id="gate-email" type="email" name="email" placeholder="Your work email" autocomplete="email" required></div>
+      <button class="btn pri" type="submit">Get access</button>
     </form>
-    <p style="color:var(--gray-500);font-size:0.8rem;margin-top:16px;">No spam. Just the framework.</p>
+    <p class="note" style="margin-top:14px">Just the framework, sent to nobody else. <a class="tl" href="/resources">Back to resources</a></p>
   </div>
 </div>
-
-<nav class="nav">
-  <a href="../" class="nav-logo">EA <span>Data & Analytics</span></a>
-  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </div>
-  <div class="nav-links">
-    <a href="../#outcomes">Services</a>
-    <a href="../resources" class="active">Resources</a>
-    <a href="../blog">Blog</a>
-    <a href="../about">About</a>
-    <a href="../contact">Contact</a>
-    <a href="../privacy-policy">Privacy Policy</a>
-    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
-  </div>
-</nav>
-
-<div class="breadcrumb">
-  <a href="../resources">Resources</a><span>&rarr;</span>The ICP Lead Scoring Framework
-</div>
-
-<section class="page-hero">
-  <div class="page-hero-content">
-    <h1>The ICP Lead Scoring Framework</h1>
-    <p>By Elisha Amir | EA Analytics</p>
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat icp-scoring-framework.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Framework</div>
+    <h1 style="max-width:900px">The ICP Lead Scoring Framework</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / framework</span><span>By Elisha Amir | EA Analytics</span></div>
   </div>
 </section>
-
-<div class="article-body">
-
-    <!-- PROBLEM -->
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<!-- PROBLEM -->
     <div class="article-callout">
         <strong>The problem:</strong> Most teams treat all leads equally. Your best reps waste hours on poor-fit leads while Prime ICPs wait in the queue. The fix: a data-driven scoring system that tells you <em>exactly</em> which leads deserve attention, built from your own CRM data.
     </div>
 
     <!-- 6 DIMENSIONS -->
-    <h2>The 6 Scoring Dimensions</h2>
+    <h2 id="the-6-scoring-dimensions">The 6 Scoring Dimensions</h2>
     <p>Every lead is scored across 6 dimensions. Each dimension gets weighted based on how strongly it predicts wins in <em>your</em> data.</p>
     <div class="article-grid">
         <div class="article-card">
@@ -280,7 +278,7 @@
     <p>The weights for each dimension come from your own win/loss data. Every business is different.</p>
 
     <!-- 4 TIERS -->
-    <h2>The 4-Tier System</h2>
+    <h2 id="the-4-tier-system">The 4-Tier System</h2>
     <p>Total score maps to a tier. Each tier triggers a different response from your team:</p>
     <div class="tier-grid">
         <div class="tier-card-item">
@@ -306,7 +304,7 @@
     </div>
 
     <!-- BONUS SYSTEM -->
-    <h2>The Bonus System: Reward Engagement</h2>
+    <h2 id="the-bonus-system-reward-engagement">The Bonus System: Reward Engagement</h2>
     <p>Demographics tell you who they are. Behavior tells you how serious they are. Leads earn <strong>bonus points</strong> as they move through your funnel:</p>
     <div class="bonus-flow">
         <div class="bonus-step">
@@ -331,7 +329,7 @@
     </div>
 
     <!-- IMMEDIATE IMPACT -->
-    <h2>Immediate Impact</h2>
+    <h2 id="immediate-impact">Immediate Impact</h2>
     <p>What changes the moment you implement lead scoring:</p>
     <div class="impact-item">
         <span class="check">&check;</span>
@@ -347,7 +345,7 @@
     </div>
 
     <!-- WORKED EXAMPLE -->
-    <h2>Worked Example</h2>
+    <h2 id="worked-example">Worked Example</h2>
     <div class="example-box">
         <h3>Scoring a lead: step by step</h3>
         <div class="example-row">
@@ -387,7 +385,7 @@
     <p>This scoring runs automatically on every lead. Zero manual effort after setup.</p>
 
     <!-- REFINEMENT -->
-    <h2>The Refinement Loop</h2>
+    <h2 id="the-refinement-loop">The Refinement Loop</h2>
     <p>Lead scoring is not set-and-forget. It's a living system that improves with data:</p>
     <div class="article-grid">
         <div class="article-card">
@@ -403,45 +401,30 @@
             <p>Layer in product usage, engagement depth, and funnel velocity.</p>
         </div>
     </div>
-
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#the-6-scoring-dimensions">The 6 Scoring Dimensions</a><a href="#the-4-tier-system">The 4-Tier System</a><a href="#the-bonus-system-reward-engagement">The Bonus System: Reward Engagement</a><a href="#immediate-impact">Immediate Impact</a><a href="#worked-example">Worked Example</a><a href="#the-refinement-loop">The Refinement Loop</a></aside>
+  </div>
 </div>
-
-<section class="footer-cta">
-  <div class="footer-cta-inner">
-    <h2>Want this built for your team?</h2>
-    <p>Book a free 30-minute data audit call. I'll take a look at your current setup and show you exactly where the opportunities are.</p>
-    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="hero-cta" target="_blank" rel="noopener">Book a free data audit call</a>
-    <p class="alt-contact">Or reach out: <a href="mailto:info@ea-analytics.com?subject=GTM%20Analytics%20Inquiry&body=Hi%20Elisha%2C%0A%0AI%20run%20a%20%5Bstage%5D%20B2B%20SaaS%20company%20with%20about%20%5BX%5D%20employees.%20We%E2%80%99re%20looking%20to%20get%20better%20insights%20from%20our%20GTM%20data.%0A%0AWould%20love%20to%20chat%20about%20how%20you%20could%20help.">info@ea-analytics.com</a> &bull; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">30 minutes. We look at your CRM and funnel together, and I show you what I'd own first.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
   </div>
 </section>
+</main>
 
-<footer class="footer">
-  <div class="footer-left">EA Analytics</div>
-  <div class="footer-links">
-    <a href="../resources">Resources</a>
-    <a href="../blog">Blog</a>
-    <a href="../about">About</a>
-    <a href="../contact">Contact</a>
-    <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>
-  </div>
-  <div class="footer-right">&copy; 2026 EA Analytics</div>
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
 </footer>
-
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=2" defer></script>
 <script>
-(function() {
-  var gate = document.getElementById('email-gate');
-  var params = new URLSearchParams(window.location.search);
-  if (params.get('unlocked') === 'true') {
-    localStorage.setItem('icp-framework-unlocked', 'true');
-    gate.style.display = 'none';
-  } else if (localStorage.getItem('icp-framework-unlocked') === 'true') {
-    gate.style.display = 'none';
-  }
-})();
+(function(){var g=document.getElementById('email-gate');if(!g)return;var q=new URLSearchParams(location.search);try{if(q.get('unlocked')==='true'){localStorage.setItem('icp-framework-unlocked','true');g.remove()}else if(localStorage.getItem('icp-framework-unlocked')==='true'){g.remove()}else{document.documentElement.style.overflow='hidden'}}catch(e){g.remove()}})();
 </script>
 <script src="/js/track.js" defer></script>
-<script data-goatcounter="https://ea-analytics.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 <script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lead Quality Measurement Framework | EA Analytics</title>
+<meta name="description" content="Stop counting leads and start measuring quality. A framework for turning raw lead volume into a quality score your team can actually act on.">
+<meta property="og:title" content="The Lead Quality Measurement Framework | EA Analytics">
+<meta property="og:description" content="The framework for converting raw lead volume into a quality metric that proves marketing ROI.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/lead-quality-measurement">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/lead-quality-measurement">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0a1652">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Lead Quality Measurement Framework | EA Analytics</title>
-    <meta name="description" content="Stop counting leads and start measuring quality. A framework for turning raw lead volume into a quality score your team can actually act on.">
-    <meta property="og:title" content="The Lead Quality Measurement Framework | EA Analytics">
-    <meta property="og:description" content="The framework for converting raw lead volume into a quality metric that proves marketing ROI.">
-    <meta property="og:type" content="article">
-    <meta property="og:image" content="https://ea-analytics.com/assets/og-image.png">
-    <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"The Lead Quality Measurement Framework","description":"Stop counting leads and start measuring quality. A framework for turning raw lead volume into a quality score your team can actually act on.","image":"https://ea-analytics.com/assets/og-image.png","url":"https://ea-analytics.com/resources/lead-quality-measurement","mainEntityOfPage":"https://ea-analytics.com/resources/lead-quality-measurement","datePublished":"2026-03-16","dateModified":"2026-11-30","inLanguage":"en","author":{"@type":"Person","@id":"https://ea-analytics.com/#elisha","name":"Elisha Amir","url":"https://ea-analytics.com/about"},"publisher":{"@type":"Organization","@id":"https://ea-analytics.com/#business","name":"EA Analytics","logo":{"@type":"ImageObject","url":"https://ea-analytics.com/assets/og-image.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ea-analytics.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://ea-analytics.com/resources"},{"@type":"ListItem","position":3,"name":"The Lead Quality Measurement Framework","item":"https://ea-analytics.com/resources/lead-quality-measurement"}]}]}
-</script>
-    <link rel="canonical" href="https://ea-analytics.com/resources/lead-quality-measurement">
-    <meta property="og:url" content="https://ea-analytics.com/resources/lead-quality-measurement">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=2">
+<style>
         .process-flow {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -125,7 +123,7 @@
             margin-bottom: 6px;
         }
         .northstar-box .ns-metric {
-            font-family: 'Playfair Display', serif;
+            font-family:var(--head);
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--navy-900);
@@ -231,45 +229,93 @@
             color: var(--navy-700);
         }
     </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "The Lead Quality Measurement Framework",
+   "description": "Stop counting leads and start measuring quality. A framework for turning raw lead volume into a quality score your team can actually act on.",
+   "image": "https://ea-analytics.com/assets/og-image.png",
+   "url": "https://ea-analytics.com/resources/lead-quality-measurement",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/lead-quality-measurement",
+   "datePublished": "2026-03-16",
+   "dateModified": "2026-11-30",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/og-image.png"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Lead Quality Measurement Framework",
+     "item": "https://ea-analytics.com/resources/lead-quality-measurement"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
-
-<nav class="nav">
-  <a href="../" class="nav-logo">EA <span>Data & Analytics</span></a>
-  <div class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </div>
-  <div class="nav-links">
-    <a href="../#outcomes">Services</a>
-    <a href="../resources" class="active">Resources</a>
-    <a href="../blog">Blog</a>
-    <a href="../about">About</a>
-    <a href="../contact">Contact</a>
-    <a href="../privacy-policy">Privacy Policy</a>
-    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
-  </div>
-</nav>
-
-<div class="breadcrumb">
-  <a href="../resources">Resources</a><span>&rarr;</span>The Lead Quality Measurement Framework
-</div>
-
-<section class="page-hero">
-  <div class="page-hero-content">
-    <h1>Stop Counting Leads. Start Measuring Quality.</h1>
-    <p>By Elisha Amir | EA Analytics</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><i></i>EA<span>&nbsp;Analytics</span></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat lead-quality-measurement.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Framework</div>
+    <h1 style="max-width:900px">Stop Counting Leads. Start Measuring Quality.</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / framework</span><span>By Elisha Amir | EA Analytics</span></div>
   </div>
 </section>
-
-<div class="article-body">
-
-    <!-- PROBLEM -->
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<!-- PROBLEM -->
     <div class="article-callout">
         <strong>The problem:</strong> A campaign that brings 500 Out-of-Scope leads is worse than one that brings 50 Prime ICPs. But most teams can't tell the difference. They just count leads. Volume &ne; quality. And without a quality metric, you're flying blind on marketing ROI.
     </div>
 
     <!-- THE 4-STEP FRAMEWORK -->
-    <h2>The 4-Step Quality Framework</h2>
+    <h2 id="the-4-step-quality-framework">The 4-Step Quality Framework</h2>
     <p>Turn any CRM dataset into a clear picture of lead quality in four steps:</p>
     <div class="process-flow">
         <div class="process-step">
@@ -324,7 +370,7 @@
     </div>
 
     <!-- NORTH STAR METRIC -->
-    <h2>Your North Star Metric</h2>
+    <h2 id="your-north-star-metric">Your North Star Metric</h2>
     <p>Once you've scored, segmented, and filtered, you need one number to track. This is it:</p>
     <div class="northstar-box">
         <div class="ns-label">The Quality Metric</div>
@@ -334,7 +380,7 @@
     <p>This single metric replaces "number of MQLs" as your marketing compass. It answers: <em>are we attracting the right people, or just more people?</em></p>
 
     <!-- THE FILTERING EFFECT -->
-    <h2>The Filtering Effect</h2>
+    <h2 id="the-filtering-effect">The Filtering Effect</h2>
     <p>When we applied this framework to a B2B client dataset, the results were dramatic. Filtering noise changed the quality picture:</p>
     <div class="comparison">
         <div class="comp-card before">
@@ -354,7 +400,7 @@
     </div>
 
     <!-- WHAT NOISE LOOKS LIKE -->
-    <h2>What "Noise" Actually Looks Like</h2>
+    <h2 id="what-noise-actually-looks-like">What "Noise" Actually Looks Like</h2>
     <p>These are common categories that pollute typical CRM datasets. Removing them is essential for accurate quality measurement:</p>
     <div class="filter-insight">
         <div class="filter-row">
@@ -377,7 +423,7 @@
     <p>In practice, these categories can account for more than half of your raw leads. Until they're filtered, your quality metrics are misleading.</p>
 
     <!-- THREE APPLICATIONS -->
-    <h2>Three Ways to Use This</h2>
+    <h2 id="three-ways-to-use-this">Three Ways to Use This</h2>
     <p>Once you have a quality score on every lead, three powerful applications open up:</p>
     <div class="article-grid">
         <div class="article-card">
@@ -395,7 +441,7 @@
     </div>
 
     <!-- REFINEMENT LOOP -->
-    <h2>The Refinement Loop</h2>
+    <h2 id="the-refinement-loop">The Refinement Loop</h2>
     <p>Your quality measurement system should get smarter over time, just like the scoring model it's built on:</p>
     <div class="article-grid">
         <div class="article-card">
@@ -416,7 +462,7 @@
     </div>
 
     <!-- WORKS WITH ANY CRM -->
-    <h2>Works With Any CRM</h2>
+    <h2 id="works-with-any-crm">Works With Any CRM</h2>
     <p>This framework was built on Salesforce, but the 6 scoring dimensions exist in every CRM. The logic is universal. Only the field names change.</p>
     <div class="crm-tags">
         <span class="crm-tag">Salesforce</span>
@@ -427,33 +473,27 @@
         <span class="crm-tag">Any CRM</span>
     </div>
     <p style="text-align: center;">Industry, Company Size, Job Title, Lead Source, Region, and Channel. These fields exist everywhere. Scoring logic is CRM-agnostic.</p>
-
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#the-4-step-quality-framework">The 4-Step Quality Framework</a><a href="#your-north-star-metric">Your North Star Metric</a><a href="#the-filtering-effect">The Filtering Effect</a><a href="#what-noise-actually-looks-like">What "Noise" Actually Looks Like</a><a href="#three-ways-to-use-this">Three Ways to Use This</a><a href="#the-refinement-loop">The Refinement Loop</a><a href="#works-with-any-crm">Works With Any CRM</a></aside>
+  </div>
 </div>
-
-<section class="footer-cta">
-  <div class="footer-cta-inner">
-    <h2>Want this built for your team?</h2>
-    <p>Book a free 30-minute data audit call. I'll take a look at your current setup and show you exactly where the opportunities are.</p>
-    <a href="https://calendar.app.google/98h6wsskR4FHqk9q7" class="hero-cta" target="_blank" rel="noopener">Book a free data audit call</a>
-    <p class="alt-contact">Or reach out: <a href="mailto:info@ea-analytics.com?subject=GTM%20Analytics%20Inquiry&body=Hi%20Elisha%2C%0A%0AI%20run%20a%20%5Bstage%5D%20B2B%20SaaS%20company%20with%20about%20%5BX%5D%20employees.%20We%E2%80%99re%20looking%20to%20get%20better%20insights%20from%20our%20GTM%20data.%0A%0AWould%20love%20to%20chat%20about%20how%20you%20could%20help.">info@ea-analytics.com</a> &bull; <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a></p>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">30 minutes. We look at your CRM and funnel together, and I show you what I'd own first.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
   </div>
 </section>
+</main>
 
-<footer class="footer">
-  <div class="footer-left">EA Analytics</div>
-  <div class="footer-links">
-    <a href="../resources">Resources</a>
-    <a href="../blog">Blog</a>
-    <a href="../about">About</a>
-    <a href="../contact">Contact</a>
-    <a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>
-  </div>
-  <div class="footer-right">&copy; 2026 EA Analytics</div>
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
 </footer>
-
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=2" defer></script>
 <script src="/js/track.js" defer></script>
-<script data-goatcounter="https://ea-analytics.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
