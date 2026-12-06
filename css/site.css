@@ -77,9 +77,14 @@ h3{font:700 18px/1.35 var(--head);letter-spacing:-.01em}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;height:60px;padding:0 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;font:800 16px var(--head);text-decoration:none;margin-right:auto}
-.brand i{width:9px;height:9px;border-radius:2px;background:var(--kw);transition:transform .5s var(--ease)}
-.brand:hover i{transform:rotate(90deg)}
+.brand{display:flex;align-items:center;font:500 17px var(--head);letter-spacing:-.01em;text-decoration:none;margin-right:auto;color:var(--ink)}
+.brand b{font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--dim)}
+.brand i{width:.5em;height:1.05em;margin-left:3px;border-radius:1.5px;background:var(--kw);animation:cur 1.6s ease-in-out infinite}
+[data-theme="light"] .brand i{width:.32em}
+[data-theme="light"] .brand{letter-spacing:-.02em}
+@keyframes cur{0%,45%{opacity:1}60%,85%{opacity:.35}100%{opacity:1}}
+.brand:hover i{animation-duration:.8s}
 .links{display:flex;gap:22px;font:500 13.5px var(--head)}
 .links a{text-decoration:none;color:var(--dim);position:relative;padding:4px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--kw);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -324,7 +329,7 @@ footer a:hover{color:var(--kw)}
   .wrap{padding:0 18px}
   .bar{padding:0 10px 0 16px;gap:8px}
   .bar>.btn{display:none}
-  .brand span{display:none}
+  .brand{font-size:15.5px}
   section{padding-top:76px}
   .hero{padding-top:40px}
   .cmd{font-size:12.5px}
@@ -507,3 +512,5 @@ footer a:hover{color:var(--kw)}
   #reads .cards::-webkit-scrollbar{display:none}
   #reads .card{flex:0 0 82%;scroll-snap-align:start}
 }
+
+@media (max-width:372px){.brand span{display:none}}
