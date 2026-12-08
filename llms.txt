@@ -30,6 +30,12 @@ Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the 
 - [The Lead Quality Measurement Framework](https://ea-analytics.com/resources/lead-quality-measurement): turning raw lead volume into a quality score
 - [How to Build a Sales Forecast From Your CRM Data](https://ea-analytics.com/resources/sales-forecast-from-crm-data): for teams past the early stage; weighted pipeline, run-rate and rep commit, pipeline coverage and accuracy tracking
 - [B2B Marketing Attribution for Startups](https://ea-analytics.com/resources/b2b-attribution-for-startups): source capture, connecting leads to revenue, self-reported attribution and choosing a model
+- [How to Add Score Decay to Your Lead Scoring](https://ea-analytics.com/resources/lead-score-decay): keep fit points, let engagement points fade on a window taken from won deals
+- [How to Keep Campaign Attribution When HubSpot Syncs to Salesforce](https://ea-analytics.com/resources/hubspot-salesforce-attribution): source and campaign carried in mapped fields, first touch protected, revenue reported by channel
+- [How to Define Your ICP Using Closed-Lost Deals](https://ea-analytics.com/resources/icp-from-closed-lost-deals): win rate by segment, cleaned loss reasons and an exclude list
+- [Lead Quality vs Lead Volume: What to Measure](https://ea-analytics.com/resources/lead-quality-vs-volume): good-fit leads and their pipeline per channel, a weekly quality check, cost per good lead
+- [How to Forecast Wins From Your Demo Data](https://ea-analytics.com/resources/forecast-wins-from-demos): a win probability and conservative deal size per demo, summed by month
+- [What Does a Fractional RevOps Consultant Do?](https://ea-analytics.com/resources/fractional-revops-consultant): what they own at a seed to Series B startup and how the cost compares with a full-time hire
 - [Funnel Score](https://ea-analytics.com/funnel-score): a 2-minute self-assessment for B2B GTM teams
 - [Resources](https://ea-analytics.com/resources): all frameworks and guides
 

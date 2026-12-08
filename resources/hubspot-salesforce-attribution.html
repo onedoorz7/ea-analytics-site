@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Keep Campaign Attribution When HubSpot Syncs to Salesforce | EA Analytics</title>
+<meta name="description" content="HubSpot campaigns do not sync to Salesforce. How to carry lead source and campaign in mapped fields, protect first touch, and report revenue by channel in Salesforce.">
+<meta property="og:title" content="How to Keep Campaign Attribution When HubSpot Syncs to Salesforce">
+<meta property="og:description" content="Carry source and campaign in mapped fields, protect first touch, and report revenue by channel in Salesforce.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/hubspot-salesforce-attribution">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/hubspot-salesforce-attribution">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to Keep Campaign Attribution When HubSpot Syncs to Salesforce",
+   "description": "HubSpot campaigns do not sync to Salesforce. How to carry lead source and campaign in mapped fields, protect first touch, and report revenue by channel in Salesforce.",
+   "image": "https://ea-analytics.com/assets/og-image-v2.png",
+   "url": "https://ea-analytics.com/resources/hubspot-salesforce-attribution",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/hubspot-salesforce-attribution",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "inLanguage": "en",
+   "about": [
+    "Marketing attribution",
+    "HubSpot",
+    "Salesforce",
+    "Campaign attribution",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why does original source show \"Offline\" in HubSpot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Records created by an integration sync or an import get offline sources. Capturing source on the form records the first touch before the sync runs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should HubSpot or Salesforce own the attribution fields?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "HubSpot fills them, since it sees the first web visit and the form fill. Salesforce keeps the first-touch values locked and owns the opportunity and the revenue."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we need an attribution tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually no at seed to Series B. Mapped fields and one revenue report in Salesforce answer most channel questions."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Keep Campaign Attribution When HubSpot Syncs to Salesforce",
+     "item": "https://ea-analytics.com/resources/hubspot-salesforce-attribution"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat hubspot-salesforce-attribution.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">How to Keep Campaign Attribution When HubSpot Syncs to Salesforce</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 3 min read</span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> HubSpot campaigns do not sync to Salesforce, so a lead's source has to travel in contact fields that both systems map. Capture source and campaign on the first form fill, write them to dedicated fields that are filled once and locked in Salesforce, then report on revenue in Salesforce using those fields.
+    </div>
+
+    <h2 id="where-attribution-gets-lost">Where attribution gets lost</h2>
+    <p>HubSpot sees the first visit, the ad click and the form fill. Salesforce holds the opportunity and the revenue. The <a href="https://knowledge.hubspot.com/campaigns/campaigns-faq" target="_blank" rel="noopener">HubSpot campaigns FAQ</a> states that HubSpot campaigns cannot sync to Salesforce, and Salesforce campaigns sync only limited data back, such as the Salesforce campaign ID. Unless source and campaign travel as fields, the revenue report in Salesforce has no channel to group by.</p>
+
+    <h2 id="seven-steps-to-keep-it">Seven steps to keep it</h2>
+    <ol>
+        <li><strong>Pick the fields that carry attribution.</strong> For example: first-touch source, first-touch campaign, latest source, latest campaign, and "How did you hear about us?".</li>
+        <li><strong>Fill them at capture.</strong> Hidden form fields read UTM parameters, and HubSpot fills its original source automatically. Copy the values into your own custom fields so they stay readable in Salesforce.</li>
+        <li><strong>Map them in the integration.</strong> Create matching fields on the Salesforce lead and contact, and map each one in HubSpot's Salesforce integration settings.</li>
+        <li><strong>Set the sync rule per field.</strong> First-touch fields: "Prefer Salesforce unless blank", so HubSpot fills the empty Salesforce field once, and make that field read-only for reps so it stays as captured. Latest-touch fields: "Two-way", so the most recent value wins (<a href="https://knowledge.hubspot.com/salesforce/map-hubspot-properties-to-salesforce-fields" target="_blank" rel="noopener">HubSpot's sync rules</a>).</li>
+        <li><strong>Carry the values to the opportunity.</strong> Map the fields on lead conversion, or copy them with a flow when the opportunity is created. That is where revenue sits.</li>
+        <li><strong>Add Salesforce campaigns where sales needs them.</strong> If your team reports on campaign influence in Salesforce, add leads to Salesforce campaigns from a HubSpot workflow.</li>
+        <li><strong>Audit monthly.</strong> Count opportunities with an empty first-touch source. Each blank one points at a form, an import or a manual entry to fix.</li>
+    </ol>
+
+    <h2 id="an-example">An example</h2>
+    <p>Say a buyer first arrives from a LinkedIn ad for a webinar, comes back three weeks later through a Google search and requests a demo. In Salesforce, the opportunity shows first touch "Paid social / webinar" and latest touch "Organic search". The monthly report can then credit the ad with starting the deal and search with bringing the buyer back.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>Why does original source show "Offline" in HubSpot?</h3>
+    <p>Records created by an integration sync or an import get offline sources. Capturing source on the form records the first touch before the sync runs.</p>
+    <h3>Should HubSpot or Salesforce own the attribution fields?</h3>
+    <p>HubSpot fills them, since it sees the first web visit and the form fill. Salesforce keeps the first-touch values locked and owns the opportunity and the revenue.</p>
+    <h3>Do we need an attribution tool?</h3>
+    <p>Usually no at seed to Series B. Mapped fields and one revenue report in Salesforce answer most channel questions.</p>
+
+    <div class="article-callout">
+        <strong>Related guide:</strong> <a href="/resources/b2b-attribution-for-startups">B2B marketing attribution for startups</a>. For a quick read on where your own funnel stands, the <a href="/funnel-score">Funnel Score</a> takes two minutes.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#where-attribution-gets-lost">Where attribution gets lost</a><a href="#seven-steps-to-keep-it">Seven steps to keep it</a><a href="#an-example">An example</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

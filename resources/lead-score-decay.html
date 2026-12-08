@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Add Score Decay to Your Lead Scoring | EA Analytics</title>
+<meta name="description" content="Score decay lowers engagement points as leads go quiet. How to split fit from engagement, pick a decay window from your own deals, and set it up in HubSpot or Salesforce.">
+<meta property="og:title" content="How to Add Score Decay to Your Lead Scoring">
+<meta property="og:description" content="Keep fit points, let engagement fade: how to add score decay to B2B lead scoring.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/lead-score-decay">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/lead-score-decay">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to Add Score Decay to Your Lead Scoring",
+   "description": "Score decay lowers engagement points as leads go quiet. How to split fit from engagement, pick a decay window from your own deals, and set it up in HubSpot or Salesforce.",
+   "image": "https://ea-analytics.com/assets/og-image-v2.png",
+   "url": "https://ea-analytics.com/resources/lead-score-decay",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/lead-score-decay",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "inLanguage": "en",
+   "about": [
+    "Lead scoring",
+    "Score decay",
+    "HubSpot",
+    "Salesforce",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Should fit scores decay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually no. Company size or industry rarely changes, so fit points stay until the data changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How fast should engagement decay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use your own sales cycle: the window in which won leads usually moved from their last engagement to a demo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can HubSpot do score decay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. HubSpot lead scoring has a \"Decay scores\" option that lowers a score by a set percentage after a set period. In Salesforce, a scheduled flow does the same."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does decay remove leads from the CRM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It lowers their priority. A lead that comes back to the site gets its points back."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Add Score Decay to Your Lead Scoring",
+     "item": "https://ea-analytics.com/resources/lead-score-decay"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat lead-score-decay.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">How to Add Score Decay to Your Lead Scoring</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 3 min read</span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> Score decay lowers the engagement part of a lead score as time passes without new activity, so last quarter's webinar click stops looking like today's buying intent. Keep fit points (who the company is) permanent, let engagement points fade on a set schedule, and pick the schedule from how long your own won deals took to move from last engagement to demo.
+    </div>
+
+    <h2 id="why-scores-need-decay">Why scores need decay</h2>
+    <p>A lead score usually adds points for every visit, download and email click, and never takes them away. After a year, the leads at the top of the list are often the ones that did the most a long time ago. Reps call them first, and the leads showing intent this week wait behind them.</p>
+    <p>Decay fixes the timing part of the score and leaves the fit part alone. Company size, industry and role still describe the account. Engagement describes when to call.</p>
+
+    <h2 id="six-steps-to-add-decay">Six steps to add decay</h2>
+    <ol>
+        <li><strong>Split the score in two.</strong> Fit points (industry, company size, role, tech stack) describe the account and stay. Engagement points (visits, downloads, email clicks, event sign-ups) describe timing and fade.</li>
+        <li><strong>Find your decay window in closed-won data.</strong> Look at how many days passed between a won lead's last engagement and its demo. If most demos follow within 30 days, engagement older than 60 to 90 days says little.</li>
+        <li><strong>Choose a decay rule.</strong> The simplest is a step: full points for 30 days, half for the next 30, zero after 90. A fixed percentage per period works too.</li>
+        <li><strong>Reset on new activity.</strong> A fresh high-intent action (demo request, pricing page visit, reply to a rep) restores engagement points straight away.</li>
+        <li><strong>Re-tier and route.</strong> Recalculate tiers after decay runs, so reps see the leads that are warm now at the top of their list.</li>
+        <li><strong>Check it monthly.</strong> Compare conversion by tier before and after decay. If the top tier converts better than it did, the rule works.</li>
+    </ol>
+
+    <h2 id="an-example">An example</h2>
+    <p>Say a lead downloads a guide in March and earns 40 engagement points on top of a fit score of 50. With the step rule above, the 40 points drop to 20 in April and to zero by June, and the lead sits on its fit score alone. If the same person visits the pricing page in July, the engagement points come back that day and the lead moves up the list again.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>Should fit scores decay?</h3>
+    <p>Usually no. Company size or industry rarely changes, so fit points stay until the data changes.</p>
+    <h3>How fast should engagement decay?</h3>
+    <p>Use your own sales cycle: the window in which won leads usually moved from their last engagement to a demo.</p>
+    <h3>Can HubSpot do score decay?</h3>
+    <p>Yes. HubSpot lead scoring has a "Decay scores" option that lowers a score by a set percentage after a set period. In Salesforce, a scheduled flow does the same.</p>
+    <h3>Does decay remove leads from the CRM?</h3>
+    <p>No. It lowers their priority. A lead that comes back to the site gets its points back.</p>
+
+    <div class="article-callout">
+        <strong>Related guide:</strong> <a href="/resources/finding-your-icp">How to find your ICP using your own data</a>. For a quick read on where your own funnel stands, the <a href="/funnel-score">Funnel Score</a> takes two minutes.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#why-scores-need-decay">Why scores need decay</a><a href="#six-steps-to-add-decay">Six steps to add decay</a><a href="#an-example">An example</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
