@@ -25,6 +25,7 @@ Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the 
 ## Guides and tools
 
 - [When Does a Startup Need RevOps?](https://ea-analytics.com/resources/when-startups-need-revops): the signs a B2B startup is ready for RevOps, what to set up first, and how to staff it
+- [What RevOps Looks Like in 2027](https://ea-analytics.com/resources/revops-in-2027): six shifts (AI-led buyer research, AI agents, data before AI, next best actions, GTM engineering, metered revenue) and what to focus on at each startup stage
 - [How to Find Your ICP Using Your Own Data](https://ea-analytics.com/resources/finding-your-icp): a 5-step process for defining your ideal customer profile from CRM data
 - [The Lead Quality Measurement Framework](https://ea-analytics.com/resources/lead-quality-measurement): turning raw lead volume into a quality score
 - [How to Build a Sales Forecast From Your CRM Data](https://ea-analytics.com/resources/sales-forecast-from-crm-data): for teams past the early stage; weighted pipeline, run-rate and rep commit, pipeline coverage and accuracy tracking
