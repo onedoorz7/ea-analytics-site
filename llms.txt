@@ -39,6 +39,7 @@ Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the 
 - [How to Forecast Wins From Your Demo Data](https://ea-analytics.com/resources/forecast-wins-from-demos): a win probability and conservative deal size per demo, summed by month
 - [What Does a Fractional RevOps Consultant Do?](https://ea-analytics.com/resources/fractional-revops-consultant): what they own at a seed to Series B startup and how the cost compares with a full-time hire
 - [Funnel Score](https://ea-analytics.com/funnel-score): a 2-minute self-assessment for B2B GTM teams
+- [Revenue plan calculator](https://ea-analytics.com/tools/revenue-plan): the leads, opportunities and deals a B2B revenue target takes each month, the gap against today's funnel, and the stage to work on first
 - [Resources](https://ea-analytics.com/resources): all frameworks and guides
 
 ## About and contact
