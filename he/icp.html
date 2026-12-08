@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איך מגדירים ICP (פרופיל לקוח אידיאלי) מתוך נתוני ה-CRM | EA Analytics</title>
+<meta name="description" content="מדריך בחמישה שלבים להגדרת ICP לסטארטאפ B2B מתוך עסקאות שנסגרו ועסקאות שהפסדתם: אחוזי סגירה לפי ממד, שכבות ICP ורשימת החרגה.">
+<meta property="og:title" content="איך מגדירים ICP (פרופיל לקוח אידיאלי) מתוך נתוני ה-CRM | EA Analytics">
+<meta property="og:description" content="מדריך בחמישה שלבים להגדרת ICP לסטארטאפ B2B מתוך עסקאות שנסגרו ועסקאות שהפסדתם: אחוזי סגירה לפי ממד, שכבות ICP ורשימת החרגה.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/he/icp">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/he/icp">
+<link rel="alternate" hreflang="he" href="https://ea-analytics.com/he/icp">
+<link rel="alternate" hreflang="en" href="https://ea-analytics.com/resources/finding-your-icp">
+<link rel="alternate" hreflang="x-default" href="https://ea-analytics.com/resources/finding-your-icp">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<link rel="stylesheet" href="/css/he.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ea-analytics.com/he/icp#article",
+   "headline": "איך מגדירים ICP (פרופיל לקוח אידיאלי) מתוך נתוני ה-CRM",
+   "description": "מדריך בחמישה שלבים להגדרת ICP לסטארטאפ B2B מתוך עסקאות שנסגרו ועסקאות שהפסדתם: אחוזי סגירה לפי ממד, שכבות ICP ורשימת החרגה.",
+   "inLanguage": "he",
+   "url": "https://ea-analytics.com/he/icp",
+   "mainEntityOfPage": "https://ea-analytics.com/he/icp",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "alternateName": "אלישע אמיר",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "url": "https://ea-analytics.com/",
+    "logo": "https://ea-analytics.com/assets/icon-512.png"
+   },
+   "image": "https://ea-analytics.com/assets/og-image-v2.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "EA Analytics",
+     "item": "https://ea-analytics.com/he/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "הגדרת ICP",
+     "item": "https://ea-analytics.com/he/icp"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "he",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "כמה עסקאות צריך כדי להגדיר ICP מהדאטה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "בערך 30 עסקאות שהסתיימו לכל סגמנט שרוצים לשפוט. עם פחות מזה, מאחדים סגמנטים או מאריכים את חלון הזמן."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "עסקאות שהפסדנו בגלל \"תזמון\" הן חוסר התאמה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "לרוב הן התאמה טובה שהגיעה מוקדם מדי. משאירים אותן ברשימת טיפוח, מחוץ לכללי ההחרגה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "כל כמה זמן צריך לעדכן את ה-ICP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "פעם ברבעון, כשנכנסות עסקאות חדשות והדאטה גדל. שינוי גדול במוצר או בשוק הוא סיבה לבדוק מוקדם יותר."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה עושים עם ה-ICP אחרי שהוא מוגדר?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "מחברים אותו לדירוג הלידים: כל ליד חדש מקבל ציון על אותם ממדים, והנציגים רואים את רמת ההתאמה לפני השיחה הראשונה. המדריך על דירוג לידים מסביר איך."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="bar">
+  <a class="brand" href="/he/" aria-label="EA Analytics, דף הבית בעברית" dir="ltr"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <a class="lang" href="/resources/finding-your-icp" hreflang="en" lang="en">English</a>
+  <div class="mode" role="group" aria-label="תצוגה"><button type="button" data-m="dark" aria-pressed="true">קוד</button><button type="button" data-m="light" aria-pressed="false">דשבורד</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">קביעת שיחה</a>
+</header>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true" dir="ltr" style="text-align:right"><span class="p">$</span> cat icp.md</div>
+    <div class="kick dash-only"><a class="tl" href="/he/">EA Analytics</a> &middot; מדריך</div>
+    <h1 style="max-width:900px">איך מגדירים ICP (פרופיל לקוח אידיאלי) מתוך נתוני ה-CRM</h1>
+    <div class="meta"><span>מאת אלישע אמיר | EA Analytics &bull; 4 דקות קריאה</span><span>עודכן <time datetime="2026-12-08">8 בדצמבר 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+  <strong>בקצרה:</strong> מתחילים מהעסקאות שנסגרו (closed-won) ועובדים אחורה. משווים אחוז סגירה וגודל עסקה לפי תעשייה, גודל חברה, תפקיד הקונה, אזור ומקור הליד. מוסיפים את העסקאות שהפסדתם (closed-lost) כדי לראות איפה הצוות משקיע זמן שלא הופך להכנסה. התוצאה היא ICP בארבע שכבות, שאפשר להפעיל ישירות בתוך ה-CRM.
+</div>
+
+<h2 id="why">למה להתחיל מהדאטה</h2>
+<p>הרבה הגדרות ICP נכתבות מתחושת בטן, מועתקות ממתחרים או מוגדרות פעם אחת ונשכחות. בינתיים, ה-CRM שלכם מחזיק אלפי נקודות מידע על מי קונה ומי עוזב בלי לקנות. ניתוח של הדאטה הזה נותן ICP שהצוות יכול לבדוק ולעדכן.</p>
+
+<h2 id="steps">חמישה שלבים</h2>
+<ol>
+  <li><strong>שולפים שני סטים.</strong> עסקאות שנסגרו ועסקאות שהפסדתם מ-12 עד 24 החודשים האחרונים, עם גודל חברה, תעשייה, אזור, מקור, גודל עסקה, אורך מחזור וסיבת הפסד.</li>
+  <li><strong>מחשבים אחוז סגירה לכל ממד.</strong> לכל ערך (למשל תעשייה מסוימת או טווח גודל), מחלקים את העסקאות שנסגרו בכל העסקאות שהסתיימו. משווים גם גודל עסקה ממוצע ומהירות סגירה. הפערים בין סגמנטים הם הממצא.</li>
+  <li><strong>מסדרים את סיבות ההפסד.</strong> מקבצים טקסט חופשי לרשימה קצרה: מחיר, תזמון, אין החלטה, מתחרה, חוסר התאמה. "אין החלטה" ו"חוסר התאמה" הם סימני ה-ICP.</li>
+  <li><strong>כותבים את ה-ICP ככללים ובשכבות.</strong> למשל: 200 עד 2,000 עובדים, שלוש תעשיות מוגדרות ותפקיד קונה אחד. מחלקים לארבע שכבות: Prime ICP (התאמה בכל הממדים, אחוז הסגירה הגבוה ביותר), Strong ICP, Acceptable ו-Out of Scope. מוסיפים רשימת החרגה מפורשת מהסגמנטים שמפסידים.</li>
+  <li><strong>בודקים ומעדכנים.</strong> מדרגים עסקאות אחרונות ובודקים אם ה-ICP מנבא את מי שסגר. שואלים את צוות המכירות אם הדפוסים מתאימים לניסיון שלהם. מכיילים מחדש כל רבעון.</li>
+</ol>
+
+<h2 id="example">דוגמה</h2>
+<p>נניח שאחוז הסגירה הממוצע של צוות הוא 20%. חברות מתחת ל-50 עובדים הן שליש מהעסקאות שהסתיימו, אבל נסגרות רק ב-6% מהמקרים, ורוב ההפסדים שם מסומנים "אין החלטה" אחרי מחזור של חודשיים. הטווח הזה עובר לרשימת ההחרגה, לידים ממנו מקבלים ציון התאמה נמוך, והנציגים משקיעים את החודשיים האלה בסגמנטים שסוגרים.</p>
+
+<h2 id="after">מה מקבלים בסוף</h2>
+<ul>
+  <li><strong>ICP כתוב</strong> שנשען על דאטה.</li>
+  <li><strong>בסיס למודל דירוג לידים</strong> שאפשר להפעיל ב-CRM.</li>
+  <li><strong>קו בסיס לאיכות לידים</strong> כדי למדוד את השיווק מעכשיו והלאה.</li>
+  <li><strong>שפה משותפת:</strong> "זה ליד Prime", ומכירות ושיווק מבינים אותו דבר.</li>
+</ul>
+
+<h2 id="faq">שאלות נפוצות</h2>
+<h3>כמה עסקאות צריך כדי להגדיר ICP מהדאטה?</h3>
+<p>בערך 30 עסקאות שהסתיימו לכל סגמנט שרוצים לשפוט. עם פחות מזה, מאחדים סגמנטים או מאריכים את חלון הזמן.</p>
+<h3>עסקאות שהפסדנו בגלל "תזמון" הן חוסר התאמה?</h3>
+<p>לרוב הן התאמה טובה שהגיעה מוקדם מדי. משאירים אותן ברשימת טיפוח, מחוץ לכללי ההחרגה.</p>
+<h3>כל כמה זמן צריך לעדכן את ה-ICP?</h3>
+<p>פעם ברבעון, כשנכנסות עסקאות חדשות והדאטה גדל. שינוי גדול במוצר או בשוק הוא סיבה לבדוק מוקדם יותר.</p>
+<h3>מה עושים עם ה-ICP אחרי שהוא מוגדר?</h3>
+<p>מחברים אותו לדירוג הלידים: כל ליד חדש מקבל ציון על אותם ממדים, והנציגים רואים את רמת ההתאמה לפני השיחה הראשונה. המדריך על <a href="/he/lead-scoring">דירוג לידים</a> מסביר איך.</p>
+    <div class="article-callout">
+        <strong>באנגלית:</strong> <a href="/resources/finding-your-icp" hreflang="en">How to Find Your ICP Using Your Own Data</a>, המדריך המלא באתר באנגלית.
+    </div>
+    </article>
+    <aside class="toc" aria-label="בעמוד הזה"><b><span class="code-only">-- בעמוד הזה</span><span class="dash-only">בעמוד הזה</span></b><a href="#why">למה להתחיל מהדאטה</a><a href="#steps">חמישה שלבים</a><a href="#example">דוגמה</a><a href="#after">מה מקבלים בסוף</a><a href="#faq">שאלות נפוצות</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">רוצים שמישהו <em>ינהל את זה</em> בשבילכם?</p>
+    <p class="rv">30 דקות שבהן אנחנו מסתכלים יחד על ה-CRM והמשפך שלכם. יוצאים עם שלושת הדברים הראשונים ששווה לתקן, בכל מקרה.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">לקבוע זמן</a>
+    <div class="ways rv"><span><a href="/he/">עוד על העבודה שלי</a></span><span><a href="/resources" hreflang="en">כל המדריכים (באנגלית)</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="קישורים"><a href="/he/">בית</a><a href="/he/revops">מה זה RevOps</a><a href="/he/lead-scoring">דירוג לידים</a><a href="/he/marketing-attribution">ייחוס שיווקי</a><a href="/" hreflang="en" lang="en">English site</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy" lang="en">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">לקבוע זמן</a><a class="btn ghost" href="mailto:info@ea-analytics.com">הודעה</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

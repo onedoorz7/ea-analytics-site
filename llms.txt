@@ -38,6 +38,14 @@ Ways to work together: a free 30-minute call, a fixed-fee 21-day start, and the 
 - [Contact](https://ea-analytics.com/contact): form, email and booking calendar
 - [LinkedIn](https://www.linkedin.com/in/elisha-amir/)
 
+## In Hebrew (עברית)
+
+- [EA Analytics בעברית](https://ea-analytics.com/he/): RevOps ואנליטיקה במשרה חלקית לסטארטאפים B2B
+- [מה זה RevOps, ומתי סטארטאפ צריך את זה?](https://ea-analytics.com/he/revops)
+- [איך מגדירים ICP מתוך נתוני ה-CRM](https://ea-analytics.com/he/icp)
+- [דירוג לידים: איך בונים מודל שהצוות סומך עליו](https://ea-analytics.com/he/lead-scoring)
+- [ייחוס שיווקי: איך יודעים איזה ערוץ מביא לקוחות](https://ea-analytics.com/he/marketing-attribution)
+
 ## Optional
 
 - [Blog](https://ea-analytics.com/blog): data stories, mostly football (World Cup records, ticket prices, penalty shootouts)
