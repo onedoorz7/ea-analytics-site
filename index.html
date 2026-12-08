@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/css/site.css?v=3">
 <link rel="preload" as="image" href="/assets/profile-600.webp" type="image/webp">
 <style>
-#obj{position:fixed;inset:0;width:100%;height:100%;z-index:0;cursor:grab;touch-action:pan-y}
+#obj{position:fixed;inset:0;width:100%;height:100%;z-index:-1;cursor:grab;touch-action:pan-y}
 #obj.drag{cursor:grabbing}
 main{position:relative;z-index:1}
 main section{pointer-events:none}
@@ -44,7 +44,7 @@ main section .wrap>*{pointer-events:auto}
 .also b{color:var(--ink);font-weight:600}
 @media (min-width:1000px){
 .wrap{max-width:1240px}
-main .wrap>*{max-width:min(560px,46vw)}
+main .wrap>*,.final .big{max-width:min(560px,46vw)}
 .home-h{min-height:calc(100vh - 60px)}
 #work,#services,#faq{min-height:100vh}
 .quotes,.steps,#ways .cards,#reads .cards{grid-template-columns:1fr;gap:14px}
@@ -508,7 +508,7 @@ main .wrap>*{max-width:min(560px,46vw)}
 </footer>
 <div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
 <script src="/js/site.js?v=3" defer></script>
-<script src="/js/object.js?v=3" defer></script>
+<script src="/js/object.js?v=4" defer></script>
 <script src="/js/track.js" defer></script>
 <script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
