@@ -216,7 +216,7 @@
 
 <footer>
   <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
-  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a><a href="/he/" hreflang="he" lang="he">עברית</a></nav>
 </footer>
 <div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
 <script src="/js/site.js?v=3" defer></script>
@@ -227,7 +227,9 @@
   var $=function(id){return document.getElementById(id)};
   var REF={o:6.2,w:21}; // First Page Sage B2B SaaS lead to opp; HubSpot average win rate
   var q=new URLSearchParams(location.search);
-  Object.keys(F).forEach(function(k){var v=q.get(k);if(v!==null&&v!==''&&isFinite(+v)&&+v>=0)el[k].value=v});
+  var MAX={o:100,w:100,c:11};
+  function clamp(k){var v=parseFloat(el[k].value);if(MAX[k]&&isFinite(v)&&v>MAX[k])el[k].value=MAX[k];if(isFinite(v)&&v<0)el[k].value=0}
+  Object.keys(F).forEach(function(k){var v=q.get(k);if(v!==null&&v!==''&&isFinite(+v)&&+v>=0){el[k].value=v;clamp(k)}});
 
   function num(k){var x=parseFloat(el[k].value);return isFinite(x)&&x>0?x:0}
   function fmt(n,dp){return n.toLocaleString('en-US',{maximumFractionDigits:dp||0})}
@@ -268,6 +270,7 @@
     $('rp-legend').style.display=has?'':'none';
     $('rp-funnel').innerHTML=ok?bars('Leads',L,leads,has)+bars('Opportunities',tO,opps,has)+bars('Deals',tD,deals,has):'';
     $('rp-gapwrap').style.display=has?'':'none';
+    if(!has){$('o-gap').textContent='';$('o-levers').innerHTML='';$('o-combo').textContent=''}
     var key=ok?'none':'bad';
     if(has){
       var r=T/cur,cov=cur/T*100;
@@ -289,7 +292,7 @@
     }
     $('o-look').innerHTML=LOOK[key];
     if(ok&&C>0){var c=fmt(C,1);
-      $('o-time').innerHTML='Timing: with a '+c+'-month sales cycle, leads from the last '+c+' months of the year usually sign the year after. Starting from an empty pipeline, banking the full target within twelve months takes about <b>'+fmt(Math.ceil(leads*12/(12-C)))+' leads a month</b>.';
+      $('o-time').innerHTML='Timing: with a sales cycle of '+c+(C===1?' month':' months')+', leads from the last '+(C===1?'month':c+' months')+' of the year usually sign the year after. Starting from an empty pipeline, banking the full target within twelve months takes about <b>'+fmt(Math.ceil(leads*12/(12-C)))+' leads a month</b>.';
     }else $('o-time').textContent='';
     var p=new URLSearchParams();Object.keys(F).forEach(function(k){if(el[k].value!=='')p.set(k,el[k].value)});
     try{history.replaceState(null,'','?'+p.toString()+location.hash)}catch(e){}
@@ -297,7 +300,7 @@
   }
   function track(n){if(window.eaTrack)window.eaTrack('tool-revenue-plan-'+n)}
   var used=false;
-  Object.keys(F).forEach(function(k){el[k].addEventListener('input',function(){run();if(!used){used=true;track('used')}})});
+  Object.keys(F).forEach(function(k){el[k].addEventListener('input',function(){clamp(k);run();if(!used){used=true;track('used')}})});
   $('rp-reset').addEventListener('click',function(){Object.keys(DEF).forEach(function(k){el[k].value=DEF[k]});run()});
   $('rp-copy').addEventListener('click',function(){
     var b=this,u=location.href;
@@ -310,7 +313,7 @@
     var email=$('m-email').value.trim(),note=$('m-note'),btn=this;
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){note.textContent='That email does not look right. One more try?';$('m-email').focus();return}
     btn.disabled=true;btn.textContent='Sending...';
-    var lines=['Target / year: $'+fmt(num('t')),'Deal size: $'+fmt(num('d')),'Lead to opp: '+num('o')+'%','Win rate: '+num('w')+'%','Sales cycle: '+num('c')+' months','Leads / month today: '+fmt(num('l')),'Needed / month: '+$('o-leads').textContent+' leads, '+$('o-opps').textContent+' opps, '+$('o-deals').textContent+' deals','Gap: '+$('o-gap').textContent,'First place to look: '+lastKey,'Link: '+location.href,'Visitor email: '+email];
+    var lines=['Target / year: $'+fmt(num('t')),'Deal size: $'+fmt(num('d')),'Lead to opp: '+num('o')+'%','Win rate: '+num('w')+'%','Sales cycle: '+num('c')+' months','Leads / month today: '+fmt(num('l')),'Needed / month: '+$('o-leads').textContent+' leads, '+$('o-opps').textContent+' opps, '+$('o-deals').textContent+' deals','Gap: '+($('o-gap').textContent||'n/a (no current leads given)'),'First place to look: '+lastKey,'Link: '+location.href,'Visitor email: '+email];
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({access_key:'222acbc2-cfb5-4220-9954-fbd1d7c57043',subject:'Revenue plan tool: '+money(num('t'))+' target',from_name:'Revenue Plan Calculator',email:email,message:lines.join('\n')})
     }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.success===false)throw 0;$('rp-mail').innerHTML='<p class="ok">Sent. You will hear from me within a day.</p>';track('email')})
