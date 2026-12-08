@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Define Your ICP Using Closed-Lost Deals | EA Analytics</title>
+<meta name="description" content="Compare closed-lost and closed-won deals on the same attributes to see who sits outside your ICP. Steps, loss-reason cleanup, win rate by segment and exclude rules.">
+<meta property="og:title" content="How to Define Your ICP Using Closed-Lost Deals">
+<meta property="og:description" content="Closed-won shows who buys. Closed-lost shows where the team spends time without revenue. How to use both to sharpen your ICP.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/icp-from-closed-lost-deals">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/icp-from-closed-lost-deals">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to Define Your ICP Using Closed-Lost Deals",
+   "description": "Compare closed-lost and closed-won deals on the same attributes to see who sits outside your ICP. Steps, loss-reason cleanup, win rate by segment and exclude rules.",
+   "image": "https://ea-analytics.com/assets/og-image-v2.png",
+   "url": "https://ea-analytics.com/resources/icp-from-closed-lost-deals",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/icp-from-closed-lost-deals",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "inLanguage": "en",
+   "about": [
+    "Ideal customer profile",
+    "ICP",
+    "Win rate",
+    "Lead scoring",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How many closed-lost deals do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Around 30 closed deals per segment you want to judge. With fewer, merge segments or extend the time window."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are deals lost on \"timing\" bad fits?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often they are good fits that came early. Keep them in a nurture list and leave them out of the exclude rules."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I include leads that never became deals?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you can. Leads that never reached a demo are usually the largest group of non-buyers, and the same win-rate math applies."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Define Your ICP Using Closed-Lost Deals",
+     "item": "https://ea-analytics.com/resources/icp-from-closed-lost-deals"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat icp-from-closed-lost-deals.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">How to Define Your ICP Using Closed-Lost Deals</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 3 min read</span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> Compare closed-lost and closed-won deals on the same attributes, and the segments that lose most often show you who sits outside your ICP. Closed-won tells you who buys. Closed-lost tells you where the team spends time that never turns into revenue, which makes the ICP sharper and easier to act on.
+    </div>
+
+    <h2 id="six-steps">Six steps</h2>
+    <ol>
+        <li><strong>Pull both sets.</strong> Export closed-won and closed-lost deals from the last 12 to 24 months, with company size, industry, region, source, deal size, cycle length and loss reason.</li>
+        <li><strong>Clean the loss reasons.</strong> Group free text into a short list: price, timing, no decision, competitor, poor fit. "No decision" and "poor fit" are the ICP signals.</li>
+        <li><strong>Compute win rate by segment.</strong> For each attribute value, divide wins by all closed deals. Segments far below your average win rate are candidates to exclude.</li>
+        <li><strong>Check time spent.</strong> Add cycle length. A segment that loses after a long cycle costs more than one that loses fast.</li>
+        <li><strong>Write the ICP as rules.</strong> For example: 200 to 2,000 employees, three named industries, one buyer role. Add an explicit exclude list from the losing segments.</li>
+        <li><strong>Feed it into lead scoring.</strong> Score new leads on the same attributes, so reps see the fit before the first call.</li>
+    </ol>
+
+    <h2 id="an-example">An example</h2>
+    <p>Say a team's average win rate is 20%. Companies under 50 employees make up a third of its closed deals but win 6% of the time, and most of those losses say "no decision" after a two-month cycle. That band goes on the exclude list, leads from it get a low fit score, and reps spend those two months on segments that close.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>How many closed-lost deals do I need?</h3>
+    <p>Around 30 closed deals per segment you want to judge. With fewer, merge segments or extend the time window.</p>
+    <h3>Are deals lost on "timing" bad fits?</h3>
+    <p>Often they are good fits that came early. Keep them in a nurture list and leave them out of the exclude rules.</p>
+    <h3>Should I include leads that never became deals?</h3>
+    <p>Yes, if you can. Leads that never reached a demo are usually the largest group of non-buyers, and the same win-rate math applies.</p>
+
+    <div class="article-callout">
+        <strong>Related guide:</strong> <a href="/resources/finding-your-icp">How to find your ICP using your own data</a>. For a quick read on where your own funnel stands, the <a href="/funnel-score">Funnel Score</a> takes two minutes.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#six-steps">Six steps</a><a href="#an-example">An example</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

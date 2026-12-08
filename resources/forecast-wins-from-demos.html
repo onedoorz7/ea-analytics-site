@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Forecast Wins From Your Demo Data | EA Analytics</title>
+<meta name="description" content="Give every demo a win probability and a conservative deal-size estimate on the day it happens, then sum by month. Steps, recalibration and an example from a Series A team.">
+<meta property="og:title" content="How to Forecast Wins From Your Demo Data">
+<meta property="og:description" content="Every demo gets a win probability and a deal-size estimate the day it happens. How to forecast wins from demo data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/forecast-wins-from-demos">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/forecast-wins-from-demos">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to Forecast Wins From Your Demo Data",
+   "description": "Give every demo a win probability and a conservative deal-size estimate on the day it happens, then sum by month. Steps, recalibration and an example from a Series A team.",
+   "image": "https://ea-analytics.com/assets/og-image-v2.png",
+   "url": "https://ea-analytics.com/resources/forecast-wins-from-demos",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/forecast-wins-from-demos",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "inLanguage": "en",
+   "about": [
+    "Sales forecasting",
+    "Demo conversion",
+    "Win rate",
+    "Pipeline",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How is this different from a pipeline forecast?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pipeline forecast weights open opportunities by stage. A demo-based forecast starts earlier, from the demo itself, and suits teams where the demo is the main conversion step."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many past demos do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A few hundred with known outcomes keeps the group win rates stable. With fewer, use fewer groups."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should the estimate be conservative?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A number that lands at or above the estimate is one the team can commit to."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Forecast Wins From Your Demo Data",
+     "item": "https://ea-analytics.com/resources/forecast-wins-from-demos"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat forecast-wins-from-demos.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">How to Forecast Wins From Your Demo Data</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 3 min read</span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> Give every demo a win probability and a deal-size estimate on the day it happens, based on how similar past demos closed, then add them up by month. The sum is the expected wins and pipeline for that month's demos, available weeks or months before the deals close.
+    </div>
+
+    <h2 id="six-steps">Six steps</h2>
+    <ol>
+        <li><strong>Collect past demos with outcomes.</strong> You need the demo date, a few attributes known on the day (segment, lead tier, source, company size, a deal-size signal) and whether it closed.</li>
+        <li><strong>Compute win rates by group.</strong> Group past demos by the attributes that matter most and calculate each group's win rate. A lead-scoring tier is often the strongest single attribute.</li>
+        <li><strong>Estimate deal size conservatively.</strong> Use a signal you learn on the demo, such as seats or units discussed, times a price you are confident in.</li>
+        <li><strong>Score each new demo.</strong> Win probability times deal size gives an expected value. Sum by demo month for expected wins and expected ARR.</li>
+        <li><strong>Let results fill in.</strong> Track each month's estimate against what closes. Enterprise deals can take a year, so recent months stay open longer.</li>
+        <li><strong>Recalibrate quarterly.</strong> Update the win rates with new outcomes and check whether the estimate runs high or low.</li>
+    </ol>
+
+    <h2 id="when-to-start">When to start</h2>
+    <p>This needs a steady flow of demos and at least a year of outcomes. Earlier-stage teams usually get more from <a href="/resources/finding-your-icp">ICP definition</a>, lead scoring and channel measurement first.</p>
+
+    <h2 id="an-example-from-the-faddom-case">An example from the Faddom case</h2>
+    <p>At Faddom, a Series A company, every demo gets a win probability and a conservative ARR estimate the day it happens. Over the full-year test, the model estimated 56 wins and $3.47M, and 57 wins and $4.15M closed: off by one win, with revenue landing higher because the deals grew. The <a href="/case-studies/faddom">Faddom case</a> shows the estimates month by month.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>How is this different from a pipeline forecast?</h3>
+    <p>A pipeline forecast weights open opportunities by stage. A demo-based forecast starts earlier, from the demo itself, and suits teams where the demo is the main conversion step.</p>
+    <h3>How many past demos do I need?</h3>
+    <p>A few hundred with known outcomes keeps the group win rates stable. With fewer, use fewer groups.</p>
+    <h3>Should the estimate be conservative?</h3>
+    <p>Yes. A number that lands at or above the estimate is one the team can commit to.</p>
+
+    <div class="article-callout">
+        <strong>Related guide:</strong> <a href="/resources/sales-forecast-from-crm-data">How to build a sales forecast from your CRM data</a>. For a quick read on where your own funnel stands, the <a href="/funnel-score">Funnel Score</a> takes two minutes.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#six-steps">Six steps</a><a href="#when-to-start">When to start</a><a href="#an-example-from-the-faddom-case">An example from the Faddom case</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
