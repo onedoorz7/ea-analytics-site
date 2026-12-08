@@ -1,0 +1,67 @@
+/* Hebrew pages (/he/): right-to-left overrides on top of site.css.
+   Rubik carries Hebrew glyphs; Latin keeps Inter / JetBrains Mono, so the code view keeps its look. */
+:root{
+  --sans:'Rubik','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','Rubik',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --head:'Rubik','Inter',system-ui,sans-serif;
+}
+/* Hebrew headings read better in Rubik in both views; code bits and the brand keep the mono face */
+:root[data-theme="light"]{--head:'Rubik','Inter',system-ui,sans-serif}
+[dir=rtl] .brand,[data-theme="dark"] .tag,[data-theme="dark"] .mode button,[data-theme="dark"] .steps li::before{font-family:var(--mono)}
+[data-theme="light"] .brand{font-family:'Inter',system-ui,sans-serif}
+[dir=rtl] body{letter-spacing:0;line-height:1.7}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .final .big{letter-spacing:-.01em}
+[dir=rtl] .skip{left:auto;right:-999px}
+[dir=rtl] .skip:focus{right:12px}
+
+/* top bar */
+[dir=rtl] .brand{margin-right:0;margin-left:auto}
+[dir=rtl] .brand i{margin-left:0;margin-right:3px}
+.lang{font:500 13px var(--head);color:var(--dim);text-decoration:none;padding:6px 4px}
+.lang:hover{color:var(--kw)}
+
+/* arrows and underline motion follow the reading direction */
+[dir=rtl] .btn:hover .ar{transform:translateX(-3px)}
+[dir=rtl] .tl{background-position:100% 100%,100% 100%}
+[dir=rtl] .steps li::after,[dir=rtl] .progress,[dir=rtl] .ex-tabs .pg{transform-origin:right}
+
+/* lists, rules and side borders */
+[dir=rtl] .ul li{padding-left:0;padding-right:20px}
+[dir=rtl] .ul li::before{left:auto;right:2px}
+[dir=rtl] .sv:hover{padding-left:0;padding-right:8px}
+[dir=rtl] .split>div+div{border-left:0;border-right:1px solid var(--line)}
+[dir=rtl] .faq summary{padding:18px 0 18px 36px}
+[dir=rtl] .faq summary::after{right:auto;left:4px}
+[dir=rtl] .toc{border-left:0;padding-left:0;border-right:1px solid var(--line);padding-right:18px}
+[dir=rtl] .toc a:hover,[dir=rtl] .toc a.on{transform:translateX(-3px)}
+[dir=rtl] .prose ul,[dir=rtl] .prose ol{padding-left:0;padding-right:1.3em}
+[dir=rtl] .prose blockquote{border-left:0;border-right:3px solid var(--kw);padding:4px 20px 4px 0}
+[dir=rtl] .prose th,[dir=rtl] .prose td{text-align:right}
+[dir=rtl] .callout,[dir=rtl] .article-callout{border-left:1px solid var(--line);border-right:3px solid var(--kw)}
+[dir=rtl] .ex-tabs button{border-right:0;border-left:1px solid var(--line);text-align:right;align-items:flex-start}
+[dir=rtl] .ex-tabs button:last-child{border-left:0}
+[dir=rtl] .xr b{text-align:left}
+[dir=rtl] .xlg span::before{margin-right:0;margin-left:7px}
+
+/* Latin snippets inside Hebrew text */
+.en{direction:ltr;unicode-bidi:isolate}
+
+/* about block on the Hebrew home */
+.me{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:30px}
+.me img{width:clamp(120px,18vw,180px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--kw);filter:grayscale(1) sepia(.3) contrast(1.08);transition:filter .6s}
+.me img:hover{filter:none}
+[data-theme=light] .me img{filter:none;border-color:#fff;box-shadow:0 8px 30px -10px rgba(20,24,35,.35)}
+.me p{color:var(--dim);max-width:640px}
+.me p+p{margin-top:12px}
+.me .ctas{margin-top:22px}
+
+@media (max-width:640px){
+  [dir=rtl] .bar{padding:0 16px 0 10px}
+  [dir=rtl] .split>div+div{border-right:0;border-top:1px solid var(--line)}
+  .me{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:760px){
+  [dir=rtl] .ex-tabs button{align-items:center;text-align:center}
+}
+/* phone tools marquee: the track scrolls in screen direction */
+[dir=rtl] .stack .mqv{direction:ltr}
