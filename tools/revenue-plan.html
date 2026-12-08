@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Plan Calculator: How Many Leads Do You Need? | EA Analytics</title>
+<meta name="description" content="Free calculator for B2B teams: the leads, opportunities and deals you need each month to hit a revenue target, your gap today, and the stage to work on first.">
+<meta property="og:title" content="Revenue plan calculator: how many leads does your target take?">
+<meta property="og:description" content="Enter your target and funnel rates. See the leads you need each month, your gap, and the stage to work on first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ea-analytics.com/tools/revenue-plan">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/tools/revenue-plan">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com https://api.web3forms.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<style>
+.rp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.rp-card{padding:26px}
+.rp-card .field{margin-bottom:15px}
+.rp-in{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;transition:border-color .2s,box-shadow .2s}
+.rp-in:focus-within{border-color:var(--kw);box-shadow:0 0 0 3px rgba(var(--kwrgb),.18)}
+.rp-in span{padding:0 12px;color:var(--mute);font:14px var(--mono)}
+.rp-in span:first-child{padding-right:0}
+.rp-in input{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;font:600 16px var(--mono)!important;color:var(--ink);padding:12px 12px!important;-moz-appearance:textfield}
+.rp-in input::-webkit-outer-spin-button,.rp-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rp-opt{border-top:1px dashed var(--line2);padding-top:16px;margin-top:6px}
+.rp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 20px}
+.rp-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rp-stats b{display:block;font:800 26px/1.15 var(--head);color:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+[data-theme="light"] .rp-stats b{color:var(--ink)}
+.rp-stats span{font-size:13px;color:var(--dim)}
+.rp-legend{display:flex;gap:16px;font-size:12.5px;color:var(--dim);margin-bottom:10px}
+.rp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lt{background:rgba(var(--fg),.28)}.ln{background:var(--kw)}
+.rp-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.rp-row .nm{font:600 13px var(--head);color:var(--dim)}
+.rp-bars{display:flex;flex-direction:column;gap:2px}
+.rp-bar{display:flex;align-items:center;gap:8px;height:16px}
+.rp-bar div{height:100%;border-radius:0 4px 4px 0;min-width:2px;transition:width .45s var(--ease)}
+.rp-bar em{font:normal 12.5px var(--mono);color:var(--dim);white-space:nowrap}
+.rp-h{font:700 13px var(--mono);color:var(--mute);margin:24px 0 10px;letter-spacing:0}
+[data-theme="light"] .rp-h{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.rp-gap{border-left:3px solid var(--kw);background:rgba(var(--kwrgb),.08);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;color:var(--ink)}
+.rp-gap b{color:var(--kw)}
+[data-theme="light"] .rp-gap b{color:var(--ink)}
+.rp-tw{overflow-x:auto}
+.rp-t{width:100%;border-collapse:collapse;font-size:14px}
+.rp-t th{text-align:left;font:600 12px var(--head);color:var(--mute);padding:6px 8px 6px 0;border-bottom:1px solid var(--line2)}
+.rp-t td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums;color:var(--dim)}
+.rp-t td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.rp-t .pm{display:none}
+.rp-t td:nth-child(3){color:var(--ink);font-weight:600}
+.rp-t small{display:block;font-size:12px;color:var(--mute)}
+.pill{display:inline-block;font:600 11.5px var(--sans);border-radius:999px;padding:2px 9px;white-space:nowrap;border:1px solid currentColor}
+.p-a{color:var(--str)}.p-b{color:var(--kw)}.p-c{color:var(--num)}
+.rp-p{font-size:14.5px;color:var(--dim);margin-top:12px}
+.rp-p b{color:var(--ink)}
+.rp-look{margin-top:22px;background:var(--deep);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.rp-look .kick{margin-bottom:6px;color:var(--kw)}
+.rp-look p{font-size:15.5px;color:var(--ink)}
+.rp-look a{color:var(--kw)}
+.rp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rp-mail{margin-top:20px;border-top:1px dashed var(--line2);padding-top:16px}
+.rp-mail>p:first-child{font-size:14.5px;color:var(--dim);margin-bottom:10px}
+.rp-mrow{display:flex;gap:8px;align-items:stretch}
+.rp-mrow .field{flex:1;margin:0}
+.rp-mail .note{margin-top:6px}
+@media (max-width:900px){.rp-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .rp-card{padding:20px 16px}
+  .rp-stats{gap:6px}.rp-stats div{padding:10px}.rp-stats b{font-size:20px}
+  .rp-row{grid-template-columns:1fr;gap:4px}
+  .rp-mrow{flex-direction:column}
+  .rp-actions .btn{width:100%}
+  .rp-t{font-size:13px}
+  .rp-t .pc{display:none}
+  .rp-t .pm{display:block;margin-top:4px;font-weight:400}
+}
+@media (prefers-reduced-motion:reduce){.rp-bar div{transition:none}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Revenue plan calculator",
+ "url": "https://ea-analytics.com/tools/revenue-plan",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "description": "Runs a B2B funnel backwards from a revenue target: leads, opportunities and deals needed per month, the gap against today's funnel, and which stage to improve first.",
+ "creator": {
+  "@id": "https://ea-analytics.com/#elisha"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> ./revenue_plan <span class="cm">--from target --to leads</span></div>
+    <div class="kick dash-only">Free tool</div>
+    <h1>Revenue plan <em>calculator.</em></h1>
+    <p class="sub">Put in your revenue target and funnel rates. See the leads you need each month, how far today's funnel is from the plan, and which stage to work on first.</p>
+  </div>
+</section>
+
+<section class="rp" style="padding-top:36px">
+  <div class="wrap">
+    <div class="rp-grid">
+      <form class="panel rp-card" id="rp-in" novalidate onsubmit="return false">
+        <div class="kick"><span class="code-only">-- your numbers</span><span class="dash-only">Your numbers</span></div>
+        <p class="note" style="margin:-6px 0 18px">Rough numbers work. Everything runs in your browser.</p>
+        <div class="field"><label for="f-t">New revenue target <small>per year</small></label><div class="rp-in"><span>$</span><input id="f-t" type="number" inputmode="numeric" min="0" step="10000" value="1200000"></div></div>
+        <div class="field"><label for="f-d">Average deal size <small>first-year value</small></label><div class="rp-in"><span>$</span><input id="f-d" type="number" inputmode="numeric" min="0" step="1000" value="15000"></div></div>
+        <div class="field"><label for="f-o">Lead to opportunity rate</label><div class="rp-in"><input id="f-o" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8"><span>%</span></div></div>
+        <div class="field"><label for="f-w">Win rate <small>opportunity to closed-won</small></label><div class="rp-in"><input id="f-w" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20"><span>%</span></div></div>
+        <div class="field"><label for="f-c">Sales cycle <small>lead to signed, in months</small></label><div class="rp-in"><input id="f-c" type="number" inputmode="decimal" min="0" max="11" step="0.5" value="3"><span>mo</span></div></div>
+        <div class="field rp-opt"><label for="f-l">Leads per month today <small>optional</small></label><div class="rp-in"><input id="f-l" type="number" inputmode="numeric" min="0" step="10" value="300"><span>leads</span></div><p class="note" style="margin-top:6px">Add it to see your gap and where to start.</p></div>
+        <button class="btn ghost sm" type="button" id="rp-reset">Reset to the example</button>
+      </form>
+
+      <div class="panel rp-card" id="rp-out" aria-live="polite">
+        <div class="kick"><span class="code-only">-- what the target takes, every month</span><span class="dash-only">What the target takes, every month</span></div>
+        <div class="rp-stats">
+          <div><b id="o-leads">-</b><span>leads</span></div>
+          <div><b id="o-opps">-</b><span>opportunities</span></div>
+          <div><b id="o-deals">-</b><span>deals</span></div>
+        </div>
+        <div class="rp-legend" id="rp-legend"><span><i class="lt"></i>Today</span><span><i class="ln"></i>Needed for the target</span></div>
+        <div id="rp-funnel"></div>
+
+        <div id="rp-gapwrap">
+          <h2 class="rp-h">Your gap</h2>
+          <p class="rp-gap" id="o-gap"></p>
+          <h2 class="rp-h">Closing it with one lever</h2>
+          <div class="rp-tw"><table class="rp-t">
+            <thead><tr><th>Lever</th><th>Today</th><th>Needed</th><th class="pc">Compared with</th></tr></thead>
+            <tbody id="o-levers"></tbody>
+          </table></div>
+          <p class="rp-p" id="o-combo"></p>
+        </div>
+        <p class="rp-p" id="o-time"></p>
+
+        <div class="rp-look">
+          <div class="kick"><span class="code-only">&gt;&gt; first place I'd look</span><span class="dash-only">First place I'd look</span></div>
+          <p id="o-look"></p>
+        </div>
+
+        <div class="rp-actions">
+          <a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Talk it through on a free call</a>
+          <button class="btn ghost" type="button" id="rp-copy">Copy a link to this plan</button>
+        </div>
+
+        <div class="rp-mail" id="rp-mail">
+          <p>Prefer email? Send me this plan and I'll reply with a short read on where I'd start.</p>
+          <div class="rp-mrow">
+            <div class="field"><label class="sr" for="m-email">Your email</label><input type="email" id="m-email" placeholder="you@company.com" autocomplete="email"></div>
+            <button class="btn pri" type="button" id="m-send">Send my plan</button>
+          </div>
+          <p class="note" id="m-note">One reply from me, personally.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="prose">
+      <h2>How the calculator works</h2>
+      <p>It runs your funnel backwards. Monthly new revenue is the yearly target divided by 12. Deals needed is that amount divided by your average deal size. Opportunities needed is deals divided by your win rate, and leads needed is opportunities divided by your lead to opportunity rate.</p>
+      <p>The gap compares that plan with what today's leads produce: leads &times; lead to opportunity rate &times; win rate &times; deal size &times; 12. The four levers multiply, so small gains add up. A 12% lift on each of the four gives about 57% more revenue.</p>
+      <p>The reference points are published averages for B2B software. Lead to opportunity is 6.2% for B2B SaaS in <a href="https://firstpagesage.com/seo-blog/lead-to-opportunity-conversion-rate/" target="_blank" rel="noopener">First Page Sage's benchmarks</a>, where an opportunity is a lead that has received a proposal. Win rate is 21% in <a href="https://blog.hubspot.com/sales/sales-statistics" target="_blank" rel="noopener">HubSpot's sales statistics</a>. Your market, price point and lead definition can move both a lot, so the first step is usually checking them in your own CRM.</p>
+      <p>Sales cycle affects timing. Leads created in the last months of the year usually sign the year after, so a plan that starts from an empty pipeline needs more leads per month to bank the full target within twelve months.</p>
+      <h2>Related reads</h2>
+      <p><a href="/resources/finding-your-icp">How to find your ICP using your own data</a>, <a href="/resources/lead-quality-measurement">how to measure lead quality</a> and <a href="/resources/b2b-attribution-for-startups">B2B attribution for startups</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Rather have someone <em>run the plan</em> with you?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script>
+(function(){
+  var F={t:'f-t',d:'f-d',o:'f-o',w:'f-w',c:'f-c',l:'f-l'},DEF={t:1200000,d:15000,o:8,w:20,c:3,l:300},el={};
+  Object.keys(F).forEach(function(k){el[k]=document.getElementById(F[k])});
+  var $=function(id){return document.getElementById(id)};
+  var REF={o:6.2,w:21}; // First Page Sage B2B SaaS lead to opp; HubSpot average win rate
+  var q=new URLSearchParams(location.search);
+  Object.keys(F).forEach(function(k){var v=q.get(k);if(v!==null&&v!==''&&isFinite(+v)&&+v>=0)el[k].value=v});
+
+  function num(k){var x=parseFloat(el[k].value);return isFinite(x)&&x>0?x:0}
+  function fmt(n,dp){return n.toLocaleString('en-US',{maximumFractionDigits:dp||0})}
+  function small(n){return n<10?fmt(n,1):fmt(Math.round(n))}
+  function money(n){var a=Math.abs(n),s=n<0?'-$':'$';if(a>=1e6)return s+(a/1e6).toFixed(a>=1e7?0:1).replace(/\.0$/,'')+'M';if(a>=1e3)return s+Math.round(a/1e3)+'K';return s+Math.round(a)}
+  function pct(n){return fmt(n,1)+'%'}
+  function pill(c,t){return '<span class="pill '+c+'">'+t+'</span>'}
+  function bars(label,today,need,has){
+    var max=Math.max(today,need)||1,h='<div class="rp-row"><div class="nm">'+label+'</div><div class="rp-bars">';
+    if(has)h+='<div class="rp-bar"><div class="lt" style="width:'+(today/max*76)+'%"></div><em>'+small(today)+'</em></div>';
+    h+='<div class="rp-bar"><div class="ln" style="width:'+(need/max*76)+'%"></div><em>'+small(need)+'</em></div>';
+    return h+'</div></div>';
+  }
+  function vsRef(v,ref){
+    if(v>100)return pill('p-c','Above 100%, not possible');
+    if(v<=ref)return pill('p-a','At or below the '+ref+'% average');
+    if(v<=ref*2)return pill('p-b','Above the '+ref+'% average');
+    return pill('p-c','Over twice the '+ref+'% average');
+  }
+  function row(n,a,b,c){return '<tr><td>'+n+'</td><td>'+a+'</td><td>'+b+'<span class="pm">'+c+'</span></td><td class="pc">'+c+'</td></tr>'}
+  function vsChange(r){return r<=1.3?pill('p-a','A modest change'):r<=2?pill('p-b','A large change'):pill('p-c','A very large change')}
+
+  var LOOK={
+    o:'Lead quality. Most of your leads never become opportunities, and raising that share is often cheaper than buying more leads. Scoring and routing come first: send sales the leads that fit, and find out which sources bring them. <a href="/resources/lead-quality-measurement">How to measure lead quality</a> shows the method.',
+    w:'Qualification and ICP fit. A higher win rate comes from spending sales time on the accounts that close, and your closed-won and closed-lost deals usually show which ones those are. <a href="/resources/finding-your-icp">How to find your ICP using your own data</a> walks through it.',
+    d:'Deal size. Your conversion rates are healthy and the gap is small, so selling to larger accounts or packaging more per deal can close it. Splitting won deals by company size usually shows where the bigger contracts come from.',
+    l:'Channels and attribution. Your funnel converts well, so the next step is more of the right leads. Knowing which channels produce opportunities and revenue tells you where the next dollar should go. <a href="/resources/b2b-attribution-for-startups">B2B attribution for startups</a> covers what to measure first.',
+    ok:'Keeping it on track. Today\'s funnel covers the target, so the next step is checking each month that lead volume and conversion hold, and that sales has the capacity for the deals ahead.',
+    none:'Add your leads per month today to see your gap and where to start.',
+    bad:'Fill in the target, deal size and both rates to see the plan.'
+  };
+  var lastKey='';
+  function run(){
+    var T=num('t'),D=num('d'),O=Math.min(num('o'),100)/100,W=Math.min(num('w'),100)/100,C=Math.min(num('c'),11),L=num('l');
+    var ok=T>0&&D>0&&O>0&&W>0,deals=ok?T/12/D:0,opps=ok?deals/W:0,leads=ok?Math.ceil(opps/O):0;
+    $('o-leads').textContent=ok?fmt(leads):'-';$('o-opps').textContent=ok?small(opps):'-';$('o-deals').textContent=ok?small(deals):'-';
+    var has=ok&&L>0,tO=L*O,tD=tO*W,cur=tD*D*12;
+    $('rp-legend').style.display=has?'':'none';
+    $('rp-funnel').innerHTML=ok?bars('Leads',L,leads,has)+bars('Opportunities',tO,opps,has)+bars('Deals',tD,deals,has):'';
+    $('rp-gapwrap').style.display=has?'':'none';
+    var key=ok?'none':'bad';
+    if(has){
+      var r=T/cur,cov=cur/T*100;
+      if(r<=1){
+        $('o-gap').innerHTML='Today\'s funnel produces about <b>'+money(cur)+' a year</b>, '+pct(Math.min(cov,999))+' of the target. You are on plan with '+money(cur-T)+' to spare.';
+        $('o-levers').innerHTML='<tr><td colspan="4">No lever needs to move for this target.</td></tr>';$('o-combo').textContent='';key='ok';
+      }else{
+        $('o-gap').innerHTML='Today\'s funnel produces about <b>'+money(cur)+' a year</b>, '+pct(cov)+' of the target. The gap is <b>'+money(T-cur)+'</b>, or '+money((T-cur)/12)+' of new revenue a month.';
+        var Ov=O*100*r,Wv=W*100*r;
+        $('o-levers').innerHTML=
+          row('Leads a month',fmt(L),fmt(Math.ceil(L*r)),vsChange(r))+
+          row('Lead to opp',pct(O*100),Ov>100?'over 100%':pct(Ov),vsRef(Ov,REF.o))+
+          row('Win rate',pct(W*100),Wv>100?'over 100%':pct(Wv),vsRef(Wv,REF.w))+
+          row('Deal size',money(D),money(D*r),vsChange(r));
+        var each=(Math.pow(r,1/4)-1)*100;
+        $('o-combo').innerHTML='Or spread it: <b>+'+fmt(each,each<10?1:0)+'%</b> on each of the four levers gets you there, because the stages multiply.';
+        if(O*100<REF.o)key='o';else if(W*100<REF.w)key='w';else if(r<=1.3)key='d';else key='l';
+      }
+    }
+    $('o-look').innerHTML=LOOK[key];
+    if(ok&&C>0){var c=fmt(C,1);
+      $('o-time').innerHTML='Timing: with a '+c+'-month sales cycle, leads from the last '+c+' months of the year usually sign the year after. Starting from an empty pipeline, banking the full target within twelve months takes about <b>'+fmt(Math.ceil(leads*12/(12-C)))+' leads a month</b>.';
+    }else $('o-time').textContent='';
+    var p=new URLSearchParams();Object.keys(F).forEach(function(k){if(el[k].value!=='')p.set(k,el[k].value)});
+    try{history.replaceState(null,'','?'+p.toString()+location.hash)}catch(e){}
+    lastKey=key;
+  }
+  function track(n){if(window.eaTrack)window.eaTrack('tool-revenue-plan-'+n)}
+  var used=false;
+  Object.keys(F).forEach(function(k){el[k].addEventListener('input',function(){run();if(!used){used=true;track('used')}})});
+  $('rp-reset').addEventListener('click',function(){Object.keys(DEF).forEach(function(k){el[k].value=DEF[k]});run()});
+  $('rp-copy').addEventListener('click',function(){
+    var b=this,u=location.href;
+    function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy a link to this plan'},2200)}
+    function fallback(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var okc=false;try{okc=document.execCommand('copy')}catch(e){}document.body.removeChild(t);if(okc)done();else{b.textContent='Copy the address bar link'}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fallback);else fallback();
+    track('copy-link');
+  });
+  $('m-send').addEventListener('click',function(){
+    var email=$('m-email').value.trim(),note=$('m-note'),btn=this;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){note.textContent='That email does not look right. One more try?';$('m-email').focus();return}
+    btn.disabled=true;btn.textContent='Sending...';
+    var lines=['Target / year: $'+fmt(num('t')),'Deal size: $'+fmt(num('d')),'Lead to opp: '+num('o')+'%','Win rate: '+num('w')+'%','Sales cycle: '+num('c')+' months','Leads / month today: '+fmt(num('l')),'Needed / month: '+$('o-leads').textContent+' leads, '+$('o-opps').textContent+' opps, '+$('o-deals').textContent+' deals','Gap: '+$('o-gap').textContent,'First place to look: '+lastKey,'Link: '+location.href,'Visitor email: '+email];
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:'222acbc2-cfb5-4220-9954-fbd1d7c57043',subject:'Revenue plan tool: '+money(num('t'))+' target',from_name:'Revenue Plan Calculator',email:email,message:lines.join('\n')})
+    }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.success===false)throw 0;$('rp-mail').innerHTML='<p class="ok">Sent. You will hear from me within a day.</p>';track('email')})
+    .catch(function(){btn.disabled=false;btn.textContent='Send my plan';note.innerHTML='Something went wrong. Email me directly: <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a>'});
+  });
+  run();
+})();
+</script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
