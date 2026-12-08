@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>/* send .html and index addresses to the clean URL */(function(p){var c=p.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"");if(c!==p)location.replace(c+location.search+location.hash)})(location.pathname)</script>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("ea-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Quality vs Lead Volume: What to Measure | EA Analytics</title>
+<meta name="description" content="Measure good-fit leads and the pipeline they create, with total volume as context. Which numbers to report per channel, a weekly quality check, and cost per good lead.">
+<meta property="og:title" content="Lead Quality vs Lead Volume: What to Measure">
+<meta property="og:description" content="Good-fit leads and the pipeline they create: what to measure when lead volume and lead quality disagree.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ea-analytics.com/resources/lead-quality-vs-volume">
+<meta property="og:image" content="https://ea-analytics.com/assets/og-image-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ea-analytics.com/resources/lead-quality-vs-volume">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ea-analytics.goatcounter.com; frame-src https://calendar.app.google https://calendar.google.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Lead Quality vs Lead Volume: What to Measure",
+   "description": "Measure good-fit leads and the pipeline they create, with total volume as context. Which numbers to report per channel, a weekly quality check, and cost per good lead.",
+   "image": "https://ea-analytics.com/assets/og-image-v2.png",
+   "url": "https://ea-analytics.com/resources/lead-quality-vs-volume",
+   "mainEntityOfPage": "https://ea-analytics.com/resources/lead-quality-vs-volume",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "inLanguage": "en",
+   "about": [
+    "Lead quality",
+    "Lead scoring",
+    "Marketing ROI",
+    "Channel measurement",
+    "RevOps"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://ea-analytics.com/#elisha",
+    "name": "Elisha Amir",
+    "url": "https://ea-analytics.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ea-analytics.com/#business",
+    "name": "EA Analytics",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ea-analytics.com/assets/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does volume still matter?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as the base. Quality metrics tell you which part of the volume to grow."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if we have no lead score yet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with two or three fit rules from closed-won deals, such as company size and industry. That is enough to split good leads from the rest."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often should we review lead quality?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Weekly for the average score, monthly for channel decisions."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ea-analytics.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resources",
+     "item": "https://ea-analytics.com/resources"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Lead Quality vs Lead Volume: What to Measure",
+     "item": "https://ea-analytics.com/resources/lead-quality-vs-volume"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="EA Analytics home"><b>EA</b><span>&nbsp;Analytics</span><i aria-hidden="true"></i></a>
+  <nav class="links" aria-label="Main"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources" aria-current="page">Resources</a><a href="/blog">Blog</a><a href="/about">About</a></nav>
+  <div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div>
+  <a class="btn pri sm" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="/case-studies/">Work</a><a href="/#services">Services</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><div class="mode" role="group" aria-label="View"><button type="button" data-m="dark" aria-pressed="true">Code</button><button type="button" data-m="light" aria-pressed="false">Dashboard</button></div><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Book a free 30-minute call</a></nav>
+<main id="main">
+<div class="progress" aria-hidden="true"></div>
+<section class="hero" data-dots>
+  <div class="wrap">
+    <div class="cmd code-only" aria-hidden="true"><span class="p">$</span> cat lead-quality-vs-volume.md</div>
+    <div class="kick dash-only"><a class="tl" href="/resources">Resources</a> &middot; Guide</div>
+    <h1 style="max-width:900px">Lead Quality vs Lead Volume: What to Measure</h1>
+    <div class="meta"><span><a href="/resources" style="color:inherit">resources</a> / guide</span><span>By Elisha Amir | EA Analytics &bull; 3 min read</span><span>Updated <time datetime="2026-12-08">8 Dec 2026</time></span></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="doc">
+    <article class="prose">
+<div class="article-callout">
+        <strong>The short answer:</strong> Measure the number of good-fit leads and the pipeline they create, and track total volume only as context. A month with fewer leads and more of them in your top tiers is a better month, and only quality metrics show it.
+    </div>
+
+    <h2 id="five-steps">Five steps</h2>
+    <ol>
+        <li><strong>Define a good lead in numbers.</strong> Use a lead score built from closed-won data, and call the top one or two tiers "good leads".</li>
+        <li><strong>Report three numbers per channel.</strong> Good leads, demos from good leads, and pipeline from those demos. Total leads sits beside them as context.</li>
+        <li><strong>Watch the average score weekly.</strong> Plot the average score of each week's qualified leads against a normal band. A drop below the band flags a channel, campaign or form that started bringing in the wrong people.</li>
+        <li><strong>Judge spend by cost per good lead.</strong> Cost per lead rewards cheap volume. Cost per good lead and cost per pipeline dollar reward fit.</li>
+        <li><strong>Agree on it with marketing.</strong> Put the definition into the monthly report, so sales and marketing discuss the same number.</li>
+    </ol>
+
+    <h2 id="an-example-from-the-faddom-case">An example from the Faddom case</h2>
+    <p>Faddom's monthly metrics count "good leads" as the top two scoring tiers. A weekly check tracks the average ICP score of qualified leads against a normal band of 65 to 72. When the line broke below the band in early July, it was flagged the same week and back in the zone two weeks later. The <a href="/case-studies/faddom">Faddom case</a> shows the chart.</p>
+
+    <h2 id="common-questions">Common questions</h2>
+    <h3>Does volume still matter?</h3>
+    <p>Yes, as the base. Quality metrics tell you which part of the volume to grow.</p>
+    <h3>What if we have no lead score yet?</h3>
+    <p>Start with two or three fit rules from closed-won deals, such as company size and industry. That is enough to split good leads from the rest.</p>
+    <h3>How often should we review lead quality?</h3>
+    <p>Weekly for the average score, monthly for channel decisions.</p>
+
+    <div class="article-callout">
+        <strong>Related guide:</strong> <a href="/resources/lead-quality-measurement">How to measure lead quality</a>. For a quick read on where your own funnel stands, the <a href="/funnel-score">Funnel Score</a> takes two minutes.
+    </div>
+    </article>
+    <aside class="toc" aria-label="On this page"><b><span class="code-only">-- on this page</span><span class="dash-only">On this page</span></b><a href="#five-steps">Five steps</a><a href="#an-example-from-the-faddom-case">An example from the Faddom case</a><a href="#common-questions">Common questions</a></aside>
+  </div>
+</div>
+<section class="final">
+  <div class="wrap">
+    <p class="big rv">Want someone to <em>run this</em> for your team?</p>
+    <p class="rv">We look at your CRM and funnel together for 30 minutes. You leave with the first three things worth fixing, whichever way you go.</p>
+    <a class="btn pri rv" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a>
+    <div class="ways rv"><span><a href="/resources">More guides and frameworks</a></span><span><a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>&copy; 2026 EA Analytics &middot; <a href="mailto:info@ea-analytics.com">info@ea-analytics.com</a></span>
+  <nav aria-label="Footer"><a href="/case-studies/">Case studies</a><a href="/resources">Resources</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.linkedin.com/in/elisha-amir/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy-policy">Privacy</a></nav>
+</footer>
+<div class="mbar"><a class="btn pri" href="https://calendar.app.google/98h6wsskR4FHqk9q7" target="_blank" rel="noopener">Find a time</a><a class="btn ghost" href="/contact">Message</a></div>
+<script src="/js/site.js?v=3" defer></script>
+<script src="/js/track.js" defer></script>
+<script data-goatcounter="https://ea-analytics.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
