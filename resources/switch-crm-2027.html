@@ -218,14 +218,16 @@
     <p>Payback in months is the switching cost divided by the monthly saving:</p>
     <pre style="white-space:pre-wrap"><code>payback (months) = (hours &times; hourly cost + overlap) / (current monthly cost &minus; new monthly cost)</code></pre>
     <p>An illustration with round numbers. Your CRM costs $1,000 a month and an alternative that fits costs $500. Say the whole switch (planning, migration, rebuilding integrations and reports, training) takes an estimated 80 hours of your team's time at $75 an hour ($6,000), plus one month of overlap ($500).</p>
+    <style>@media (max-width:600px){.prose th,.prose td{padding:8px 6px;font-size:14px}}</style>
     <table>
-        <thead><tr><th>Scenario</th><th>Switching cost</th><th>Monthly saving</th><th>Payback</th></tr></thead>
+        <thead><tr><th>Scenario</th><th>Cost to switch</th><th>Monthly saving</th><th>Payback</th></tr></thead>
         <tbody>
-        <tr><td>Straight switch</td><td>$6,500</td><td>$500</td><td>about 13 months</td></tr>
-        <tr><td>A cleanup was due anyway (50 of the 80 hours happen regardless)</td><td>$2,750</td><td>$500</td><td>about 6 months</td></tr>
-        <tr><td>The alternative is only 10% cheaper</td><td>$6,500</td><td>$100</td><td>over 5 years</td></tr>
+        <tr><td>Straight switch</td><td>$6,500</td><td>$500</td><td>~13 months</td></tr>
+        <tr><td>A cleanup was due anyway</td><td>$2,750</td><td>$500</td><td>~6 months</td></tr>
+        <tr><td>The alternative is only 10% cheaper</td><td>$6,500</td><td>$100</td><td>5+ years</td></tr>
         </tbody>
     </table>
+    <p>In the cleanup row, 50 of the 80 hours would be spent anyway, so only 30 hours count toward the switch.</p>
     <p>The last row matters: when the saving is small, the reason to switch has to be fit and adoption. Other gains are harder to price but often larger: less admin time when the CRM fills itself, a data model that matches how you sell, and a team that keeps its deals in the CRM. If payback is under about a year, or the cleanup is happening anyway, the switch usually makes sense.</p>
 
     <h2 id="how-to-choose">How to choose the next CRM</h2>
