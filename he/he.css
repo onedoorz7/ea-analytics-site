@@ -345,3 +345,5 @@ footer .sp{margin-left:auto}
   .js .hero .intro>*,.js .stag>*{opacity:1;transform:none}
   .flow animateMotion{display:none}
 }
+
+.nw{white-space:nowrap}
