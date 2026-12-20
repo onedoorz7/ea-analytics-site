@@ -149,6 +149,11 @@ section.s{padding:112px 0 0}
 .g .go{display:inline-block;margin-top:14px;font-weight:700;font-size:14.5px;color:var(--blue);transition:transform .3s var(--ease)}
 .g:hover{transform:translateY(-3px);border-color:rgba(var(--bluergb),.4);box-shadow:0 18px 40px -26px rgba(20,23,31,.4)}
 .g:hover .go{transform:translateX(-4px)}
+.g.wide{grid-column:1/-1}
+.prose table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6;display:block;overflow-x:auto;margin:18px 0}
+.prose th,.prose td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-weight:600;font-size:14px;color:var(--mute)}
+.prose td{color:var(--dim)}
 .more{margin-top:22px;font-size:15.5px}
 
 /* about */
